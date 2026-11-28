@@ -22,8 +22,24 @@ extension AppColorScheme on ColorScheme {
   Color get neutralBg => AppTheme.neutralBg;
   Color get neutralFg => AppTheme.neutralFg;
 
+  // ** Menú lateral del comercio ** //
+  Color get menuText => AppTheme.menuText;
+  Color get menuActiveText => AppTheme.menuActiveText;
+  Color get menuActiveBg => AppTheme.menuActiveBg;
+  Color get menuHover => AppTheme.menuHover;
+  Color get menuSectionText => AppTheme.menuSectionText;
+  Color get menuTagBg => AppTheme.menuTagBg;
+
   // ** Panel Super Admin ** //
   Color get adminSidebar => AppTheme.adminSidebar;
+  Color get adminSidebarActive => AppTheme.adminSidebarActive;
+  Color get adminSidebarHover => AppTheme.adminSidebarHover;
+  Color get adminSidebarText => AppTheme.adminSidebarText;
+  Color get adminSidebarTextStrong => AppTheme.adminSidebarTextStrong;
+  Color get adminSidebarSectionText => AppTheme.adminSidebarSectionText;
+  Color get adminSidebarMuted => AppTheme.adminSidebarMuted;
+  Color get adminAccent => AppTheme.adminAccent;
+  Color get adminLogoBg => AppTheme.adminLogoBg;
 }
 
 class AppTheme {
@@ -47,8 +63,24 @@ class AppTheme {
   static const Color neutralBg = Color(0xFFECEEF0); // Duplicado
   static const Color neutralFg = Color(0xFF46525C);
 
+  // Menú lateral del comercio (tomados del prototipo)
+  static const Color menuText = Color(0xFF3E4A46);
+  static const Color menuActiveText = Color(0xFF2F5048);
+  static const Color menuActiveBg = brandPanel;
+  static const Color menuHover = Color(0xFFF3F5F4);
+  static const Color menuSectionText = Color(0xFF5E6964);
+  static const Color menuTagBg = Color(0xFFF0F2F1);
+
   // Panel Super Admin
   static const Color adminSidebar = Color(0xFF1C2422);
+  static const Color adminSidebarActive = Color(0xFF2E3B37); // Ítem activo y bordes
+  static const Color adminSidebarHover = Color(0xFF26302D);
+  static const Color adminSidebarText = Color(0xFFC8D0CC);
+  static const Color adminSidebarTextStrong = Color(0xFFE8ECEA);
+  static const Color adminSidebarSectionText = Color(0xFF8E9A95);
+  static const Color adminSidebarMuted = Color(0xFFA3ADA8);
+  static const Color adminAccent = Color(0xFFF2C66B); // Etiqueta ADMIN y contadores
+  static const Color adminLogoBg = Color(0xFF7FB3A6);
 
   // ** Radius ** //
   static const double radiusSm = 8;

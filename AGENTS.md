@@ -22,9 +22,18 @@ Si el SPEC y el prototipo difieren, manda el SPEC. **Si algo no está en ninguno
 
 ## 3. Fase actual del proyecto
 
-- **Solo frontend, sin backend.** No hay conexión a base de datos, Supabase, API ni repositorios concretos. No agregar `data/`, datasources, clientes HTTP ni inyección de dependencias a menos que se pida explícitamente.
+- **Solo frontend, sin backend.** No hay conexión a base de datos, Supabase ni API. Lo que en el futuro vendrá de la base se simula con **datos de prueba (mock)** en la capa `data/` (ver "Datos de prueba" en la sección 6). No agregar clientes HTTP ni conexiones reales a menos que se pida.
+- **Usuarios de prueba** (contraseña de todos: `123`), en `features/login/data/datasources/login_mock_datasource.dart`:
+  | Usuario | Rol | Quién es |
+  | --- | --- | --- |
+  | `superadmin` | Super Admin | Equipo de SINPE VERIFY (panel administrativo) |
+  | `admin` | Administrador | Dueño del comercio, ve todos los locales |
+  | `empleado` | Empleado | Empleado de un local |
 - Esto se aparta del orden del SPEC ("migración → funciones del servidor → pantallas"): aquí se construye primero la UI. Al conectar el backend se retomará el orden del SPEC.
-- **Gestión de estado: pendiente de decidir** (el SPEC sugiere Riverpod; `feature_template` usa Bloc). No introducir ninguna librería de estado hasta que se decida; preguntar si una tarea lo requiere.
+- **Gestión de estado: pendiente de decidir** (el SPEC sugiere Riverpod; `feature_template` usa Bloc). No introducir ninguna librería de estado hasta que se decida; preguntar si una tarea lo requiere. Mientras tanto:
+  - Estado local de una pantalla: `StatefulWidget`.
+  - Sesión global: `AppSession` (`core/session/app_session.dart`, un `ChangeNotifier`). El router la escucha.
+  - Dependencias: `Injector` (`application/injector.dart`), armado manual datasource → repositorio → caso de uso.
 - Paquete Dart: `sinpe_verify_admin_web`. Usar imports `package:sinpe_verify_admin_web/...`.
 
 ## 4. Reglas de negocio que afectan la UI
@@ -49,10 +58,11 @@ lib/
 │   ├── constants/    # assets.dart, endpoints (cuando existan)
 │   ├── localization/ # app_localizations_setup.dart
 │   ├── providers/    # providers globales (según la librería de estado que se elija)
+│   ├── injector.dart # Injector: arma datasource → repositorio → caso de uso
 │   ├── routes/       # routes.dart, route_names.dart (RouteNames / RoutePaths)
 │   ├── theme/        # theme.dart (AppTheme, AppColorScheme, AppText), context_extensions.dart
 │   └── application.dart  # barrel
-├── core/             # Transversal sin UI de feature: enums, errors, utils, states, network
+├── core/             # Transversal sin UI de feature: entities (AppUser), session (AppSession), enums, errors, utils, network
 │   └── core.dart     # barrel
 ├── features/         # Un directorio por feature
 │   └── features.dart # barrel
@@ -68,6 +78,10 @@ lib/
 
 ```
 lib/features/<feature_name>/
+├── data/                # solo si la feature consume datos (hoy mock, mañana la base)
+│   ├── datasources/     # <feature>_mock_datasource.dart (interfaz + implementación mock)
+│   ├── models/          # <name>_model.dart (fromJson con nombres de columnas del SPEC → toEntity)
+│   └── repositories/    # <feature>_repository_impl.dart
 ├── domain/
 │   ├── entities/        # <name>_entity.dart
 │   ├── errors/          # <feature>_failure.dart (sealed class + subclases)
@@ -91,7 +105,14 @@ Reglas:
 - Carpetas y archivos en `snake_case`; clases en `PascalCase`.
 - Reemplazar `template` / `example` por el nombre real de la feature; no dejar archivos de ejemplo.
 - La capa `domain` no importa nada de `presentation` ni de Flutter UI.
-- La capa `data/` (datasources, models, repositories impl) se agregará al conectar el backend — **no crearla todavía**.
+- `presentation` nunca importa `data/`: obtiene los casos de uso desde `Injector`.
+
+### Datos de prueba (mock)
+Todo lo que en el futuro vendrá de la base se implementa ya con la arquitectura final, para que conectar el backend solo cambie el datasource:
+- El datasource define una **interfaz** (`<Feature>DataSource`) y una implementación `<Feature>MockDataSource` con los datos en JSON usando **los nombres de columnas y valores del SPEC** (`full_name`, `role: 'super_admin'`, `perm_history`…), y una pequeña demora simulada.
+- El modelo (`fromJson` → `toEntity`) convierte a entidades de dominio; el repositorio aplica las reglas (filtros por rol/permisos, errores como `Failure`).
+- Las dependencias se arman en `Injector`. Al conectar el backend se crea `<Feature>RemoteDataSource` y se cambia solo en `Injector`.
+- La UI nunca tiene datos de prueba escritos en los widgets.
 - Exportar la página / API pública de la feature en `lib/features/features.dart`.
 - No modificar `feature_template/`: es la plantilla de referencia.
 - Las features se nombran según los módulos del SPEC (ej. `auth`, `dashboard`, `verification`, `history`, `customers`, `reports`, `employees`, `locations`, `settings`, `notifications`, `companies`, `licenses`, `platform_activity`). Confirmar el nombre antes de crear una feature nueva.
@@ -111,6 +132,18 @@ Widgets compartidos existentes:
 | `AppFieldLabel` | `shared/widgets/inputs/app_field_label.dart` | Etiqueta encima de un campo |
 | `AppPasswordField` | `shared/widgets/inputs/app_password_field.dart` | Campo de contraseña con mostrar/ocultar |
 | `AppLabeledCheckbox` | `shared/widgets/inputs/app_labeled_checkbox.dart` | Checkbox con texto tocable |
+| `AppAdminBadge` | `shared/widgets/brand/app_logo.dart` | Etiqueta "ADMIN" del panel Super Admin (`AppLogo.admin` la incluye) |
+| `AppAvatar` | `shared/widgets/display/app_avatar.dart` | Avatar circular con iniciales |
+| `AppCountBadge` | `shared/widgets/display/app_count_badge.dart` | Contador en pastilla (pendientes, avisos) |
+| `AppInlineAlert` | `shared/widgets/feedback/app_inline_alert.dart` | Aviso de error dentro de formularios |
+| `AppSkeletonBox` | `shared/widgets/loading/app_skeleton_box.dart` | Bloque con pulso para esqueletos de carga |
+
+### Menú lateral (`features/side_menu`)
+- Todas las pantallas con sesión van dentro del `ShellRoute` de `SideMenuShellPage`: escritorio = menú completo (248 px), tablet = solo íconos con tooltip, móvil = barra inferior con las opciones `showInBottomNav` (máx. 4) + "Más".
+- Panel del comercio: menú claro. Super Admin: menú oscuro con `AppLogo.admin`.
+- **El menú es data, no código:** viene del repositorio según el rol (hoy `SideMenuMockDataSource`, mañana la base) como secciones e ítems con `code`, `path`, `badge_count`, `tag`, `bottom_nav`, `required_permission` y `roles`. Un permiso de empleado apagado oculta la opción (y la sección si queda vacía).
+- Para agregar una opción: agregarla en el datasource → su texto, texto corto e ícono en `SideMenuLabels` (y en los `.arb`) → su ruta en `AppRouter` (y en `canAccess` si es exclusiva de un rol/permiso).
+- Mientras un módulo no exista, su ruta muestra `SideMenuModulePlaceholder`; al crearlo, se reemplaza el `builder` de esa ruta.
 
 ### Errores (failures)
 Seguir `feature_template/domain/errors/example_failure.dart`:
@@ -160,6 +193,8 @@ Tokens del SPEC, registrados en `AppTheme` y en `context.cs` con el mismo nombre
 | `adminSidebar` | Barra lateral del Super Admin | `#1C2422` |
 
 Las categorías de cliente (Nuevo, Bronce, Plata, Gold, VIP) usan el color que configura cada compañía.
+
+Colores del menú lateral (tomados del CSS del prototipo, no están en el SPEC): `menu*` para el panel del comercio y `adminSidebar*` / `adminAccent` / `adminLogoBg` para el Super Admin. Ver `theme.dart`.
 
 ### Tipografía y componentes
 - **Inter** para interfaz y datos; **Manrope** para títulos (paquete `google_fonts`). Escala 28 / 20 / 16 / 14 / 12 px.
@@ -223,12 +258,28 @@ Ninguna pantalla se entrega solo en su estado feliz: **carga, vacío, error y co
 - Parámetros de ruta para identificadores (`/customers/:customerId`), query params para filtros (`?status=pending`). Toda pantalla debe poder abrirse directamente desde su URL.
 - URLs limpias en web (`usePathUrlStrategy()` en `main.dart`): al desplegar, el servidor debe redirigir cualquier ruta a `index.html`.
 - Rutas desconocidas redirigen al login (`onException`). No crear una página 404 sin preguntar.
-- Pendiente: `redirect` global con las reglas de acceso del SPEC (sin sesión → login; `must_change_password` → cambio de contraseña; cada rol solo entra a sus rutas) y `ShellRoute` para los menús laterales de cada panel.
+- **Acceso** (`AppRouter._redirect`, escucha `AppSession`): sin sesión → `/login`; con sesión en `/login` o `/` → inicio del rol (`AppRouter.homeFor`); ruta de otro panel o sin permiso → inicio del rol (`AppRouter.canAccess`). Las rutas del Super Admin viven bajo `/admin/...`.
+- Pendiente: redirigir a la pantalla de cambio de contraseña cuando `mustChangePassword` sea verdadero (cuando exista esa pantalla).
 
-Rutas existentes:
-| Nombre | Path | Pantalla |
-| --- | --- | --- |
-| `login` | `/login` (también `/`) | `LoginPage` |
+Rutas existentes (las del menú muestran `SideMenuModulePlaceholder` hasta que exista su módulo):
+| Nombre | Path | Pantalla | Acceso |
+| --- | --- | --- | --- |
+| `login` | `/login` (también `/`) | `LoginPage` | Sin sesión |
+| `dashboard` | `/dashboard` | placeholder | Admin, Empleado |
+| `sinpeVerification` | `/sinpe-verification` | placeholder | Admin, Empleado |
+| `history` | `/history` | placeholder | Admin, Empleado con `perm_history` |
+| `customers` | `/customers` | placeholder | Admin, Empleado con `perm_customers` |
+| `campaigns` | `/campaigns` | placeholder | Admin |
+| `employees` | `/employees` | placeholder | Admin |
+| `reports` | `/reports` | placeholder | Admin, Empleado con `perm_reports` |
+| `settings` | `/settings` | placeholder | Admin, Empleado |
+| `adminDashboard` | `/admin/dashboard` | placeholder | Super Admin |
+| `adminCompanies` | `/admin/companies` | placeholder | Super Admin |
+| `adminCompanyCreate` | `/admin/companies/new` | placeholder | Super Admin |
+| `adminUsers` | `/admin/users` | placeholder | Super Admin |
+| `adminLicenses` | `/admin/licenses` | placeholder | Super Admin |
+| `adminActivity` | `/admin/activity` | placeholder | Super Admin |
+| `adminSettings` | `/admin/settings` | placeholder | Super Admin |
 
 ## 13. Barrels / exports
 
@@ -251,6 +302,7 @@ Cada capa tiene su barrel (`application.dart`, `core.dart`, `features.dart`, `sh
 ## 16. Pendiente de definir
 
 - Librería de gestión de estado (Riverpod vs Bloc) y, con ella, la carpeta `presentation/blocs/` del template.
-- Rutas por rol, guardas de acceso y `ShellRoute` de cada panel (ver sección 12).
-- Inyección de dependencias y capa de datos (Supabase) cuando se conecte el backend.
-- Limpieza del código heredado del proyecto anterior (`features/auth`, `features/app_shell`, `core/shared`, `injector.dart`, `routes.dart`, endpoints).
+- Pantalla de cambio obligatorio de contraseña y su guarda en el router.
+- Persistir la sesión al recargar la página (hoy se pierde) y "Recordarme en este equipo".
+- Datasources remotos (Supabase) que reemplacen a los mock en `Injector`.
+- Limpieza del código heredado del proyecto anterior (`features/auth`, `features/app_shell`, `core/shared`, `core/enums`, `core/network`, endpoints de `application/constants`).

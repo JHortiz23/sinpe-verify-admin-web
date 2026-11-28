@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sinpe_verify_admin_web/core/entities/app_user.dart';
+import 'package:sinpe_verify_admin_web/core/session/app_session.dart';
 import 'package:sinpe_verify_admin_web/features/features.dart';
 
 import 'route_names.dart';
@@ -8,8 +10,10 @@ import 'route_names.dart';
 ///
 /// Para agregar una pantalla:
 /// 1. Registrar su nombre y path en [RouteNames] / [RoutePaths].
-/// 2. Agregar su [GoRoute] en [AppRouter.routes].
-/// 3. Navegar con `context.goNamed(RouteNames.x)`; nunca con paths escritos a mano.
+/// 2. Agregar su [GoRoute] en [AppRouter.routes] (dentro del [ShellRoute] si
+///    lleva menú lateral).
+/// 3. Si es exclusiva de un rol o permiso, agregarla en [AppRouter.canAccess].
+/// 4. Navegar con `context.goNamed(RouteNames.x)`; nunca con paths escritos a mano.
 class AppRouter {
   AppRouter._();
 
@@ -19,14 +23,62 @@ class AppRouter {
   static final GoRouter router = GoRouter(
     navigatorKey: rootNavigatorKey,
     initialLocation: RoutePaths.login,
+    refreshListenable: AppSession.instance,
+    redirect: _redirect,
     routes: routes,
-    // Rutas desconocidas vuelven al ingreso.
-    // TODO: cuando exista sesión, enviar al inicio del rol en lugar del login.
+    // Rutas desconocidas: el redirect decide (login o inicio del rol).
     onException: (_, _, router) => router.go(RoutePaths.login),
-    // TODO: agregar `redirect` con las reglas de acceso del SPEC
-    // (sesión, cambio obligatorio de contraseña y rutas por rol)
-    // cuando exista la capa de autenticación.
   );
+
+  /// Pantalla de inicio de cada rol.
+  static String homeFor(UserRole role) =>
+      role.isPlatform ? RoutePaths.adminDashboard : RoutePaths.dashboard;
+
+  /// Reglas de acceso:
+  /// - Sin sesión → login.
+  /// - Con sesión en login → inicio de su rol.
+  /// - Ruta de otro panel o sin permiso → inicio de su rol.
+  /// TODO: cambio obligatorio de contraseña (`mustChangePassword`) cuando
+  /// exista esa pantalla.
+  static String? _redirect(BuildContext context, GoRouterState state) {
+    final user = AppSession.instance.user;
+    final path = state.matchedLocation;
+    final atLogin = path == RoutePaths.login;
+
+    if (user == null) return atLogin ? null : RoutePaths.login;
+    if (atLogin || path == '/') return homeFor(user.role);
+    if (!canAccess(user, path)) return homeFor(user.role);
+    return null;
+  }
+
+  /// Si el usuario puede abrir un path. Bloquea en la navegación lo mismo que
+  /// el menú oculta (SPEC: un permiso apagado oculta la sección y bloquea su acceso).
+  static bool canAccess(AppUser user, String path) {
+    final isAdminPath =
+        path == RoutePaths.adminRoot || path.startsWith('${RoutePaths.adminRoot}/');
+    if (user.role.isPlatform != isAdminPath) return false;
+    if (user.role != UserRole.employee) return true;
+
+    final p = user.permissions;
+    return switch (path) {
+      RoutePaths.employees || RoutePaths.campaigns => false,
+      RoutePaths.history => p.history,
+      RoutePaths.customers => p.customers,
+      RoutePaths.reports => p.reports,
+      _ => true,
+    };
+  }
+
+  /// Ruta de un módulo que todavía no tiene pantalla: muestra un contenido
+  /// temporal dentro del menú. Reemplazar `builder` al crear el módulo.
+  static GoRoute _module(String name, String path, String menuCode) => GoRoute(
+        name: name,
+        path: path,
+        pageBuilder: (_, state) => NoTransitionPage(
+          key: state.pageKey,
+          child: SideMenuModulePlaceholder(code: menuCode),
+        ),
+      );
 
   static final List<RouteBase> routes = [
     GoRoute(
@@ -37,6 +89,31 @@ class AppRouter {
       name: RouteNames.login,
       path: RoutePaths.login,
       builder: (_, _) => const LoginPage(),
+    ),
+    ShellRoute(
+      builder: (_, state, child) => SideMenuShellPage(
+        currentPath: state.matchedLocation,
+        child: child,
+      ),
+      routes: [
+        // Panel del comercio
+        _module(RouteNames.dashboard, RoutePaths.dashboard, 'dashboard'),
+        _module(RouteNames.sinpeVerification, RoutePaths.sinpeVerification, 'sinpe_verification'),
+        _module(RouteNames.history, RoutePaths.history, 'history'),
+        _module(RouteNames.customers, RoutePaths.customers, 'customer_directory'),
+        _module(RouteNames.campaigns, RoutePaths.campaigns, 'campaigns'),
+        _module(RouteNames.employees, RoutePaths.employees, 'employees'),
+        _module(RouteNames.reports, RoutePaths.reports, 'reports'),
+        _module(RouteNames.settings, RoutePaths.settings, 'settings'),
+        // Panel administrativo
+        _module(RouteNames.adminDashboard, RoutePaths.adminDashboard, 'admin_dashboard'),
+        _module(RouteNames.adminCompanies, RoutePaths.adminCompanies, 'company_list'),
+        _module(RouteNames.adminCompanyCreate, RoutePaths.adminCompanyCreate, 'company_create'),
+        _module(RouteNames.adminUsers, RoutePaths.adminUsers, 'platform_users'),
+        _module(RouteNames.adminLicenses, RoutePaths.adminLicenses, 'licenses'),
+        _module(RouteNames.adminActivity, RoutePaths.adminActivity, 'platform_activity'),
+        _module(RouteNames.adminSettings, RoutePaths.adminSettings, 'platform_settings'),
+      ],
     ),
   ];
 }

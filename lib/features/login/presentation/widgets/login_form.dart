@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:sinpe_verify_admin_web/application/injector.dart';
 import 'package:sinpe_verify_admin_web/application/theme/theme.dart';
+import 'package:sinpe_verify_admin_web/core/session/app_session.dart';
+import 'package:sinpe_verify_admin_web/features/login/domain/entities/login_credentials_entity.dart';
+import 'package:sinpe_verify_admin_web/features/login/domain/errors/login_failure.dart';
 import 'package:sinpe_verify_admin_web/features/login/domain/value_objects/username.dart';
+import 'package:sinpe_verify_admin_web/shared/widgets/feedback/app_inline_alert.dart';
 import 'package:sinpe_verify_admin_web/features/login/presentation/widgets/login_forgot_password_dialog.dart';
 import 'package:sinpe_verify_admin_web/l10n/app_localizations.dart';
 import 'package:sinpe_verify_admin_web/shared/widgets/inputs/app_field_label.dart';
@@ -21,6 +26,8 @@ class _LoginFormState extends State<LoginForm> {
   final _passwordController = TextEditingController();
 
   bool _rememberMe = false;
+  bool _isSubmitting = false;
+  String? _errorMessage;
 
   @override
   void dispose() {
@@ -40,10 +47,39 @@ class _LoginFormState extends State<LoginForm> {
     return null;
   }
 
-  void _submit() {
+  /// Mensaje específico por cada bloqueo de acceso (SPEC: nunca genérico).
+  String _messageFor(LoginFailure failure, AppLocalizations l10n) =>
+      switch (failure) {
+        LoginInvalidCredentialsFailure() => l10n.loginErrorInvalidCredentials,
+        // TODO: textos de usuario inactivo, compañía suspendida y licencia
+        // vencida cuando el backend los devuelva.
+        _ => l10n.loginErrorInvalidCredentials,
+      };
+
+  Future<void> _submit() async {
+    if (_isSubmitting) return;
+    setState(() => _errorMessage = null);
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    // TODO: conectar con LoginUseCase cuando se defina la librería de estado
-    // y exista la capa de datos.
+
+    final l10n = AppLocalizations.of(context);
+    setState(() => _isSubmitting = true);
+    try {
+      final user = await Injector.loginUseCase(
+        LoginCredentialsEntity(
+          username: Username(_usernameController.text),
+          password: _passwordController.text,
+          rememberMe: _rememberMe,
+        ),
+      );
+      // El router escucha la sesión y lleva al inicio del rol.
+      AppSession.instance.signIn(user);
+    } on LoginFailure catch (failure) {
+      if (!mounted) return;
+      setState(() {
+        _errorMessage = _messageFor(failure, l10n);
+        _isSubmitting = false;
+      });
+    }
   }
 
   @override
@@ -106,18 +142,34 @@ class _LoginFormState extends State<LoginForm> {
                 ),
               ],
             ),
+            if (_errorMessage != null) ...[
+              const SizedBox(height: 12),
+              AppInlineAlert(message: _errorMessage!),
+            ],
             const SizedBox(height: 20),
             SizedBox(
               height: 52,
               child: FilledButton(
-                onPressed: _submit,
-                child: Text(
-                  l10n.loginSubmit,
-                  style: AppText.button.copyWith(
-                    color: AppTheme.surface,
-                    fontSize: 16,
-                  ),
+                onPressed: _isSubmitting ? null : _submit,
+                style: FilledButton.styleFrom(
+                  disabledBackgroundColor: AppTheme.primary.withValues(alpha: 0.7),
                 ),
+                child: _isSubmitting
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: AppTheme.surface,
+                        ),
+                      )
+                    : Text(
+                        l10n.loginSubmit,
+                        style: AppText.button.copyWith(
+                          color: AppTheme.surface,
+                          fontSize: 16,
+                        ),
+                      ),
               ),
             ),
           ],

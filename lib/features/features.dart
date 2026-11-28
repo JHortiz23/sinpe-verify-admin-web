@@ -2,3 +2,7 @@
 
 // Login
 export 'login/presentation/pages/login_page.dart';
+
+// Menú lateral
+export 'side_menu/presentation/pages/side_menu_shell_page.dart';
+export 'side_menu/presentation/widgets/side_menu_module_placeholder.dart';

@@ -223,6 +223,240 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Ingresar'**
   String get loginSubmit;
+
+  /// No description provided for @loginErrorInvalidCredentials.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario o contraseña incorrectos.'**
+  String get loginErrorInvalidCredentials;
+
+  /// No description provided for @roleSuperAdmin.
+  ///
+  /// In es, this message translates to:
+  /// **'Super Admin'**
+  String get roleSuperAdmin;
+
+  /// No description provided for @roleAdmin.
+  ///
+  /// In es, this message translates to:
+  /// **'Administrador'**
+  String get roleAdmin;
+
+  /// No description provided for @roleEmployee.
+  ///
+  /// In es, this message translates to:
+  /// **'Empleado'**
+  String get roleEmployee;
+
+  /// No description provided for @sideMenuNavigationLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Menú principal'**
+  String get sideMenuNavigationLabel;
+
+  /// No description provided for @sideMenuAdminBadge.
+  ///
+  /// In es, this message translates to:
+  /// **'ADMIN'**
+  String get sideMenuAdminBadge;
+
+  /// No description provided for @sideMenuAdminEnvironmentTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Entorno de administración'**
+  String get sideMenuAdminEnvironmentTitle;
+
+  /// No description provided for @sideMenuAdminEnvironmentBody.
+  ///
+  /// In es, this message translates to:
+  /// **'No muestra datos personales de los clientes de los comercios.'**
+  String get sideMenuAdminEnvironmentBody;
+
+  /// No description provided for @sideMenuMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Más'**
+  String get sideMenuMore;
+
+  /// No description provided for @sideMenuMoreTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Más opciones'**
+  String get sideMenuMoreTitle;
+
+  /// No description provided for @sideMenuLogout.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar sesión'**
+  String get sideMenuLogout;
+
+  /// No description provided for @sideMenuLoadError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos cargar el menú.'**
+  String get sideMenuLoadError;
+
+  /// No description provided for @sideMenuRetry.
+  ///
+  /// In es, this message translates to:
+  /// **'Reintentar'**
+  String get sideMenuRetry;
+
+  /// No description provided for @sideMenuModuleNotAvailable.
+  ///
+  /// In es, this message translates to:
+  /// **'Este módulo todavía no está disponible.'**
+  String get sideMenuModuleNotAvailable;
+
+  /// No description provided for @sideMenuSectionOperations.
+  ///
+  /// In es, this message translates to:
+  /// **'Operaciones'**
+  String get sideMenuSectionOperations;
+
+  /// No description provided for @sideMenuSectionCustomers.
+  ///
+  /// In es, this message translates to:
+  /// **'Clientes'**
+  String get sideMenuSectionCustomers;
+
+  /// No description provided for @sideMenuSectionMarketing.
+  ///
+  /// In es, this message translates to:
+  /// **'Marketing'**
+  String get sideMenuSectionMarketing;
+
+  /// No description provided for @sideMenuSectionManagement.
+  ///
+  /// In es, this message translates to:
+  /// **'Gestión'**
+  String get sideMenuSectionManagement;
+
+  /// No description provided for @sideMenuSectionCompanies.
+  ///
+  /// In es, this message translates to:
+  /// **'Compañías'**
+  String get sideMenuSectionCompanies;
+
+  /// No description provided for @sideMenuSectionUsers.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuarios'**
+  String get sideMenuSectionUsers;
+
+  /// No description provided for @sideMenuSectionPlatform.
+  ///
+  /// In es, this message translates to:
+  /// **'Plataforma'**
+  String get sideMenuSectionPlatform;
+
+  /// No description provided for @sideMenuItemDashboard.
+  ///
+  /// In es, this message translates to:
+  /// **'Dashboard'**
+  String get sideMenuItemDashboard;
+
+  /// No description provided for @sideMenuItemSinpeVerification.
+  ///
+  /// In es, this message translates to:
+  /// **'Verificación SINPE'**
+  String get sideMenuItemSinpeVerification;
+
+  /// No description provided for @sideMenuItemHistory.
+  ///
+  /// In es, this message translates to:
+  /// **'Historial'**
+  String get sideMenuItemHistory;
+
+  /// No description provided for @sideMenuItemCustomerDirectory.
+  ///
+  /// In es, this message translates to:
+  /// **'Directorio'**
+  String get sideMenuItemCustomerDirectory;
+
+  /// No description provided for @sideMenuItemCampaigns.
+  ///
+  /// In es, this message translates to:
+  /// **'Campañas'**
+  String get sideMenuItemCampaigns;
+
+  /// No description provided for @sideMenuItemEmployees.
+  ///
+  /// In es, this message translates to:
+  /// **'Empleados'**
+  String get sideMenuItemEmployees;
+
+  /// No description provided for @sideMenuItemReports.
+  ///
+  /// In es, this message translates to:
+  /// **'Reportes'**
+  String get sideMenuItemReports;
+
+  /// No description provided for @sideMenuItemSettings.
+  ///
+  /// In es, this message translates to:
+  /// **'Configuración'**
+  String get sideMenuItemSettings;
+
+  /// No description provided for @sideMenuItemCompanyList.
+  ///
+  /// In es, this message translates to:
+  /// **'Listado'**
+  String get sideMenuItemCompanyList;
+
+  /// No description provided for @sideMenuItemCompanyCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear compañía'**
+  String get sideMenuItemCompanyCreate;
+
+  /// No description provided for @sideMenuItemPlatformUsers.
+  ///
+  /// In es, this message translates to:
+  /// **'Administradores y empleados'**
+  String get sideMenuItemPlatformUsers;
+
+  /// No description provided for @sideMenuItemLicenses.
+  ///
+  /// In es, this message translates to:
+  /// **'Licencias'**
+  String get sideMenuItemLicenses;
+
+  /// No description provided for @sideMenuItemPlatformActivity.
+  ///
+  /// In es, this message translates to:
+  /// **'Actividad'**
+  String get sideMenuItemPlatformActivity;
+
+  /// No description provided for @sideMenuShortHome.
+  ///
+  /// In es, this message translates to:
+  /// **'Inicio'**
+  String get sideMenuShortHome;
+
+  /// No description provided for @sideMenuShortVerify.
+  ///
+  /// In es, this message translates to:
+  /// **'Verificar'**
+  String get sideMenuShortVerify;
+
+  /// No description provided for @sideMenuShortCustomers.
+  ///
+  /// In es, this message translates to:
+  /// **'Clientes'**
+  String get sideMenuShortCustomers;
+
+  /// No description provided for @sideMenuShortCompanies.
+  ///
+  /// In es, this message translates to:
+  /// **'Compañías'**
+  String get sideMenuShortCompanies;
+
+  /// No description provided for @sideMenuTagPhase2.
+  ///
+  /// In es, this message translates to:
+  /// **'Fase 2'**
+  String get sideMenuTagPhase2;
 }
 
 class _AppLocalizationsDelegate

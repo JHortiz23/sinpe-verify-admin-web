@@ -77,4 +77,122 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loginSubmit => 'Sign in';
+
+  @override
+  String get loginErrorInvalidCredentials => 'Incorrect username or password.';
+
+  @override
+  String get roleSuperAdmin => 'Super Admin';
+
+  @override
+  String get roleAdmin => 'Administrator';
+
+  @override
+  String get roleEmployee => 'Employee';
+
+  @override
+  String get sideMenuNavigationLabel => 'Main menu';
+
+  @override
+  String get sideMenuAdminBadge => 'ADMIN';
+
+  @override
+  String get sideMenuAdminEnvironmentTitle => 'Administration environment';
+
+  @override
+  String get sideMenuAdminEnvironmentBody =>
+      'Does not show personal data of the merchants\' customers.';
+
+  @override
+  String get sideMenuMore => 'More';
+
+  @override
+  String get sideMenuMoreTitle => 'More options';
+
+  @override
+  String get sideMenuLogout => 'Sign out';
+
+  @override
+  String get sideMenuLoadError => 'We couldn\'t load the menu.';
+
+  @override
+  String get sideMenuRetry => 'Retry';
+
+  @override
+  String get sideMenuModuleNotAvailable => 'This module is not available yet.';
+
+  @override
+  String get sideMenuSectionOperations => 'Operations';
+
+  @override
+  String get sideMenuSectionCustomers => 'Customers';
+
+  @override
+  String get sideMenuSectionMarketing => 'Marketing';
+
+  @override
+  String get sideMenuSectionManagement => 'Management';
+
+  @override
+  String get sideMenuSectionCompanies => 'Companies';
+
+  @override
+  String get sideMenuSectionUsers => 'Users';
+
+  @override
+  String get sideMenuSectionPlatform => 'Platform';
+
+  @override
+  String get sideMenuItemDashboard => 'Dashboard';
+
+  @override
+  String get sideMenuItemSinpeVerification => 'SINPE verification';
+
+  @override
+  String get sideMenuItemHistory => 'History';
+
+  @override
+  String get sideMenuItemCustomerDirectory => 'Directory';
+
+  @override
+  String get sideMenuItemCampaigns => 'Campaigns';
+
+  @override
+  String get sideMenuItemEmployees => 'Employees';
+
+  @override
+  String get sideMenuItemReports => 'Reports';
+
+  @override
+  String get sideMenuItemSettings => 'Settings';
+
+  @override
+  String get sideMenuItemCompanyList => 'List';
+
+  @override
+  String get sideMenuItemCompanyCreate => 'Create company';
+
+  @override
+  String get sideMenuItemPlatformUsers => 'Administrators and employees';
+
+  @override
+  String get sideMenuItemLicenses => 'Licenses';
+
+  @override
+  String get sideMenuItemPlatformActivity => 'Activity';
+
+  @override
+  String get sideMenuShortHome => 'Home';
+
+  @override
+  String get sideMenuShortVerify => 'Verify';
+
+  @override
+  String get sideMenuShortCustomers => 'Customers';
+
+  @override
+  String get sideMenuShortCompanies => 'Companies';
+
+  @override
+  String get sideMenuTagPhase2 => 'Phase 2';
 }

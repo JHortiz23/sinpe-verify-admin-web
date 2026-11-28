@@ -1,150 +1,22 @@
+import 'package:sinpe_verify_admin_web/features/login/data/datasources/login_mock_datasource.dart';
+import 'package:sinpe_verify_admin_web/features/login/data/repositories/login_repository_impl.dart';
+import 'package:sinpe_verify_admin_web/features/login/domain/use_cases/login_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/side_menu/data/datasources/side_menu_mock_datasource.dart';
+import 'package:sinpe_verify_admin_web/features/side_menu/data/repositories/side_menu_repository_impl.dart';
+import 'package:sinpe_verify_admin_web/features/side_menu/domain/use_cases/get_side_menu_use_case.dart';
 
+/// Punto único donde se arman las dependencias (datasource → repositorio →
+/// caso de uso).
+///
+/// Por ahora usa datasources de prueba. Al conectar el backend, solo se
+/// cambia aquí el datasource mock por el remoto; las pantallas no cambian.
+/// Se reemplazará por la inyección de la librería de estado que se elija.
+abstract final class Injector {
+  // ** Login ** //
+  static const LoginUseCase loginUseCase =
+      LoginUseCase(LoginRepositoryImpl(LoginMockDataSource()));
 
-// import '../features/tables/domain/use_cases/tables_use_cases_export.dart';
-
-// final sl = GetIt.instance;
-
-// Future<void> initInjector() async {
-//   final sharedPreferences = await SharedPreferences.getInstance();
-
-//   sl.registerLazySingleton<SharedPreferences>(() => sharedPreferences);
-//   sl.registerLazySingleton<Dio>(() => Dio());
-//   sl.registerLazySingleton<AuthTokenStorage>(
-//     () => AuthTokenStorage(preferences: sl<SharedPreferences>()),
-//   );
-//   // ** Data Sources **
-//   /// AUTHENTICATION
-//   sl.registerLazySingleton<AuthLocalDataSource>(
-//     () => AuthLocalDataSourceImpl(tokenStorage: sl<AuthTokenStorage>()),
-//   );
-
-//   sl.registerLazySingleton<AuthRemoteDataSource>(
-//     () => AuthRemoteDataSourceImpl(client: sl<Dio>()),
-//   );
-
-//   /// PRODUCTS
-//   sl.registerLazySingleton<ProductsRemoteDataSource>(
-//     () => ProductsRemoteDataSourceImpl(
-//       client: sl<Dio>(),
-//       tokenStorage: sl<AuthTokenStorage>(),
-//     ),
-//   );
-
-//   /// TABLES
-//   sl.registerLazySingleton<TablesRemoteDataSource>(
-//     () => TablesRemoteDataSourceImpl(
-//       client: sl<Dio>(),
-//       tokenStorage: sl<AuthTokenStorage>(),
-//     ),
-//   );
-
-//   // ** Repositories **
-//   /// AUTHENTICATION
-//   sl.registerLazySingleton<AuthRepository>(
-//     () => AuthRepositoryImpl(
-//       remoteDataSource: sl<AuthRemoteDataSource>(),
-//       localDataSource: sl<AuthLocalDataSource>(),
-//     ),
-//   );
-
-//   /// PRODUCTS
-//   sl.registerLazySingleton<ProductsRepository>(
-//     () => ProductsRepositoryImpl(
-//       remoteDataSource: sl<ProductsRemoteDataSource>(),
-//     ),
-//   );
-
-//   /// TABLES
-//   sl.registerLazySingleton<TablesRepository>(
-//     () => TablesRepositoryImpl(remoteDataSource: sl<TablesRemoteDataSource>()),
-//   );
-
-//   // ** Use Cases **
-//   /// AUTHENTICATION
-//   sl.registerLazySingleton<LoginUseCase>(
-//     () => LoginUseCase(repository: sl<AuthRepository>()),
-//   );
-
-//   /// PRODUCTS
-//   sl.registerLazySingleton<AddProductUseCase>(
-//     () => AddProductUseCase(productsRepository: sl<ProductsRepository>()),
-//   );
-
-//   sl.registerLazySingleton<GetProductsUseCase>(
-//     () => GetProductsUseCase(productsRepository: sl<ProductsRepository>()),
-//   );
-
-//   sl.registerLazySingleton<GetProductCategoriesUseCase>(
-//     () => GetProductCategoriesUseCase(
-//       productsRepository: sl<ProductsRepository>(),
-//     ),
-//   );
-
-//   sl.registerLazySingleton<UpdateProductUseCase>(
-//     () => UpdateProductUseCase(productsRepository: sl<ProductsRepository>()),
-//   );
-
-//   sl.registerLazySingleton<DeleteProductUseCase>(
-//     () => DeleteProductUseCase(productsRepository: sl<ProductsRepository>()),
-//   );
-
-//   /// TABLES
-//   sl.registerLazySingleton<GetDiningAreasUseCase>(
-//     () => GetDiningAreasUseCase(tablesRepository: sl<TablesRepository>()),
-//   );
-
-//   sl.registerLazySingleton<AddTableUseCase>(
-//     () => AddTableUseCase(tablesRepository: sl<TablesRepository>()),
-//   );
-
-//   sl.registerLazySingleton<UpdateTableUseCase>(
-//     () => UpdateTableUseCase(tablesRepository: sl<TablesRepository>()),
-//   );
-
-//   sl.registerLazySingleton<DeleteTableUseCase>(
-//     () => DeleteTableUseCase(tablesRepository: sl<TablesRepository>()),
-//   );
-
-//   sl.registerLazySingleton<AddDiningAreaUseCase>(
-//     () => AddDiningAreaUseCase(tablesRepository: sl<TablesRepository>()),
-//   );
-
-//   sl.registerLazySingleton<UpdateDiningAreaUseCase>(
-//     () => UpdateDiningAreaUseCase(tablesRepository: sl<TablesRepository>()),
-//   );
-
-//   sl.registerLazySingleton<DeleteDiningAreaUseCase>(
-//     () => DeleteDiningAreaUseCase(tablesRepository: sl<TablesRepository>()),
-//   );
-
-//   // ** Cubits **
-//   /// AUTHENTICATION
-//   sl.registerFactory<LoginCubit>(
-//     () => LoginCubit(loginUseCase: sl<LoginUseCase>()),
-//   );
-
-//   // ** BLoCs **
-//   /// PRODUCTS
-//   sl.registerFactory<ProductsBloc>(
-//     () => ProductsBloc(
-//       addProductUseCase: sl(),
-//       getProductsUseCase: sl(),
-//       getProductCategoriesUseCase: sl(),
-//       updateProductUseCase: sl(),
-//       deleteProductUseCase: sl(),
-//     ),
-//   );
-
-//   /// TABLES
-//   sl.registerFactory<TablesBloc>(
-//     () => TablesBloc(
-//       getDiningAreasUseCase: sl(),
-//       addTableUseCase: sl(),
-//       updateTableUseCase: sl(),
-//       deleteTableUseCase: sl(),
-//       addDiningAreaUseCase: sl(),
-//       updateDiningAreaUseCase: sl(),
-//       deleteDiningAreaUseCase: sl(),
-//     ),
-//   );
-// }
+  // ** Menú lateral ** //
+  static const GetSideMenuUseCase getSideMenuUseCase =
+      GetSideMenuUseCase(SideMenuRepositoryImpl(SideMenuMockDataSource()));
+}
