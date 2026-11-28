@@ -3,5 +3,25 @@
   "appTitle": "Sinpe Verify Admin",
   "@appTitle": {
     "description": "Nombre principal de la aplicación."
-  }
+  },
+  "loginHeadline": "Verificación de pagos y gestión inteligente de clientes.",
+  "loginDescription": "Automatizá la verificación de tus SINPES, evitá comprobantes falsos y conocé mejor a tus clientes.",
+  "loginFeatureBankNotification": "Cada pago se confirma con la notificación del banco",
+  "loginFeatureAutoCustomers": "Tus clientes se registran solos con su primer SINPE",
+  "loginFeatureAlerts": "Alertas de duplicados y montos inusuales",
+  "loginTitle": "Iniciá sesión",
+  "loginSubtitle": "Usá el usuario que te entregó tu administrador.",
+  "loginUsernameLabel": "Usuario",
+  "loginUsernameHint": "Ej. ana",
+  "loginUsernameRequired": "Ingresá tu usuario",
+  "loginUsernameInvalid": "El usuario solo puede tener letras minúsculas, números y punto",
+  "loginPasswordLabel": "Contraseña",
+  "loginPasswordRequired": "Ingresá tu contraseña",
+  "commonShowPassword": "Mostrar contraseña",
+  "commonHidePassword": "Ocultar contraseña",
+  "loginRememberMe": "Recordarme en este equipo",
+  "loginForgotPassword": "¿Olvidaste tu contraseña?",
+  "loginForgotPasswordMessage": "Tu administrador puede restablecerla y entregarte una contraseña temporal. Tendrás que cambiarla al ingresar.",
+  "loginForgotPasswordClose": "Entendido",
+  "loginSubmit": "Ingresar"
 }

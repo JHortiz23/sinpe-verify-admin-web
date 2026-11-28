@@ -103,6 +103,126 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Sinpe Verify Admin'**
   String get appTitle;
+
+  /// No description provided for @loginHeadline.
+  ///
+  /// In es, this message translates to:
+  /// **'Verificación de pagos y gestión inteligente de clientes.'**
+  String get loginHeadline;
+
+  /// No description provided for @loginDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Automatizá la verificación de tus SINPES, evitá comprobantes falsos y conocé mejor a tus clientes.'**
+  String get loginDescription;
+
+  /// No description provided for @loginFeatureBankNotification.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada pago se confirma con la notificación del banco'**
+  String get loginFeatureBankNotification;
+
+  /// No description provided for @loginFeatureAutoCustomers.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus clientes se registran solos con su primer SINPE'**
+  String get loginFeatureAutoCustomers;
+
+  /// No description provided for @loginFeatureAlerts.
+  ///
+  /// In es, this message translates to:
+  /// **'Alertas de duplicados y montos inusuales'**
+  String get loginFeatureAlerts;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Iniciá sesión'**
+  String get loginTitle;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Usá el usuario que te entregó tu administrador.'**
+  String get loginSubtitle;
+
+  /// No description provided for @loginUsernameLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario'**
+  String get loginUsernameLabel;
+
+  /// No description provided for @loginUsernameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej. ana'**
+  String get loginUsernameHint;
+
+  /// No description provided for @loginUsernameRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresá tu usuario'**
+  String get loginUsernameRequired;
+
+  /// No description provided for @loginUsernameInvalid.
+  ///
+  /// In es, this message translates to:
+  /// **'El usuario solo puede tener letras minúsculas, números y punto'**
+  String get loginUsernameInvalid;
+
+  /// No description provided for @loginPasswordLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Contraseña'**
+  String get loginPasswordLabel;
+
+  /// No description provided for @loginPasswordRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresá tu contraseña'**
+  String get loginPasswordRequired;
+
+  /// No description provided for @commonShowPassword.
+  ///
+  /// In es, this message translates to:
+  /// **'Mostrar contraseña'**
+  String get commonShowPassword;
+
+  /// No description provided for @commonHidePassword.
+  ///
+  /// In es, this message translates to:
+  /// **'Ocultar contraseña'**
+  String get commonHidePassword;
+
+  /// No description provided for @loginRememberMe.
+  ///
+  /// In es, this message translates to:
+  /// **'Recordarme en este equipo'**
+  String get loginRememberMe;
+
+  /// No description provided for @loginForgotPassword.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Olvidaste tu contraseña?'**
+  String get loginForgotPassword;
+
+  /// No description provided for @loginForgotPasswordMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu administrador puede restablecerla y entregarte una contraseña temporal. Tendrás que cambiarla al ingresar.'**
+  String get loginForgotPasswordMessage;
+
+  /// No description provided for @loginForgotPasswordClose.
+  ///
+  /// In es, this message translates to:
+  /// **'Entendido'**
+  String get loginForgotPasswordClose;
+
+  /// No description provided for @loginSubmit.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresar'**
+  String get loginSubmit;
 }
 
 class _AppLocalizationsDelegate

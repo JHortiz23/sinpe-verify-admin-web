@@ -10,6 +10,7 @@ extension AppColorScheme on ColorScheme {
   Color get text => AppTheme.text;
   Color get textMuted => AppTheme.textMuted;
   Color get border => AppTheme.border;
+  Color get brandPanel => AppTheme.brandPanel;
 
   // ** Estados de transacción ** //
   Color get successBg => AppTheme.successBg;
@@ -34,6 +35,7 @@ class AppTheme {
   static const Color text = Color(0xFF26332F); // Texto principal
   static const Color textMuted = Color(0xFF87918C); // Texto secundario, etiquetas
   static const Color border = Color(0xFFE8ECE9); // Bordes y divisores
+  static const Color brandPanel = Color(0xFFE7EFEC); // Panel de marca (login). Tomado del prototipo
 
   // Estados de transacción
   static const Color successBg = Color(0xFFDDF3E5); // Verificado

@@ -81,8 +81,10 @@ lib/features/<feature_name>/
     │   │   ├── <feature>_event.dart
     │   │   └── <feature>_state.dart
     │   └── <feature>_bloc.dart   # barrel que exporta bloc/event/state
-    └── pages/
-        └── <feature>_page.dart
+    ├── pages/
+    │   └── <feature>_page.dart   # solo composición y layout de la pantalla
+    └── widgets/
+        └── <feature>_<nombre>.dart  # widgets exclusivos de esta feature
 ```
 
 Reglas:
@@ -93,6 +95,22 @@ Reglas:
 - Exportar la página / API pública de la feature en `lib/features/features.dart`.
 - No modificar `feature_template/`: es la plantilla de referencia.
 - Las features se nombran según los módulos del SPEC (ej. `auth`, `dashboard`, `verification`, `history`, `customers`, `reports`, `employees`, `locations`, `settings`, `notifications`, `companies`, `licenses`, `platform_activity`). Confirmar el nombre antes de crear una feature nueva.
+
+### Widgets: compartidos vs. de feature
+Al crear una pantalla, separar sus piezas en widgets; la página solo compone y define el layout.
+- **¿Lo puede usar otra pantalla o feature?** (inputs, botones, logo, tarjetas, pastillas de estado, diálogos genéricos, banners, esqueletos de carga…) → `lib/shared/widgets/<categoría>/app_<nombre>.dart`, prefijo `App`, y exportarlo en `lib/shared/shared.dart`.
+- **¿Es exclusivo de esta feature?** → `lib/features/<feature>/presentation/widgets/<feature>_<nombre>.dart`, prefijo con el nombre de la feature (ej. `LoginForm`, `LoginBrandPanel`).
+- Antes de crear un widget, revisar si ya existe uno en `lib/shared/widgets/` que sirva o que se pueda extender.
+- Si un widget de feature empieza a necesitarse en otra feature, se mueve a `shared/widgets/` (no se duplica).
+- Los widgets compartidos no dependen de ninguna feature.
+
+Widgets compartidos existentes:
+| Widget | Archivo | Uso |
+| --- | --- | --- |
+| `AppLogo` | `shared/widgets/brand/app_logo.dart` | Logo + nombre SINPE VERIFY |
+| `AppFieldLabel` | `shared/widgets/inputs/app_field_label.dart` | Etiqueta encima de un campo |
+| `AppPasswordField` | `shared/widgets/inputs/app_password_field.dart` | Campo de contraseña con mostrar/ocultar |
+| `AppLabeledCheckbox` | `shared/widgets/inputs/app_labeled_checkbox.dart` | Checkbox con texto tocable |
 
 ### Errores (failures)
 Seguir `feature_template/domain/errors/example_failure.dart`:
@@ -134,6 +152,7 @@ Tokens del SPEC, registrados en `AppTheme` y en `context.cs` con el mismo nombre
 | `text` | Texto principal | `#26332F` |
 | `textMuted` | Texto secundario, etiquetas | `#87918C` |
 | `border` | Bordes y divisores | `#E8ECE9` |
+| `brandPanel` | Panel de marca del login (tomado del prototipo, no está en el SPEC) | `#E7EFEC` |
 | `successBg` / `successFg` | Verificado | `#DDF3E5` / `#28734C` |
 | `pendingBg` / `pendingFg` | Pendiente | `#FFF1CE` / `#7A4E00` |
 | `alertBg` / `alertFg` | Observado y errores | `#FCE4E2` / `#A3241A` |
@@ -150,7 +169,7 @@ Las categorías de cliente (Nuevo, Bronce, Plata, Gold, VIP) usan el color que c
 - Montos con `AppText.amount(fontSize: …)`: cifras tabulares y semibold, es el dato más visible de cada pago.
 - Radios con `AppTheme.radiusSm` (8) / `radiusMd` (10) / `radiusLg` (12). Filas de tabla de 52 a 56 px.
 - Tarjetas con `elevation: 0` y borde `border`: el tema ya lo aplica en `CardTheme`; botones principales con `FilledButton`, secundarios con `OutlinedButton`.
-- Un solo set de íconos lineales: **Lucide**.
+- Un solo set de íconos lineales: **Lucide** (paquete `lucide_icons_flutter`, `LucideIcons.<nombre>`). No usar `Icons.*` de Material.
 - Estados como pastillas con fondo suave y texto oscuro, siempre con palabra.
 
 ### Estados de pantalla obligatorios
@@ -160,18 +179,31 @@ Ninguna pantalla se entrega solo en su estado feliz: **carga, vacío, error y co
 - Confirmación al verificar: aviso breve con "Deshacer".
 - Textos exactos de los estados vacíos: ver tabla "Estados de pantalla obligatorios" del SPEC.
 
-## 8. Formatos
+## 8. Diseño responsivo (obligatorio)
+
+**Toda pantalla debe ser 100% responsiva** y adaptarse de la mejor manera a cualquier dispositivo: móvil, tablet y escritorio, en vertical y horizontal.
+
+- Breakpoints únicos en `lib/core/utils/responsive.dart`: **móvil** `< 600`, **tablet** `600–1023`, **escritorio** `≥ 1024`. Usar `Breakpoints.of(width)` dentro de un `LayoutBuilder`, o `context.screenSize` / `context.isMobile` / `context.isDesktop`. No escribir anchos de corte sueltos en los widgets.
+- Cada pantalla define explícitamente su layout para los tres tamaños, no solo se encoge. Patrones del SPEC: la bandeja de verificación pasa de dos paneles (escritorio) a pantallas separadas (móvil); los menús laterales se colapsan en móvil.
+- Nada de anchos o altos fijos que rompan en pantallas pequeñas: usar `Expanded`, `Flexible`, `Wrap`, `ConstrainedBox(maxWidth: …)` y `SingleChildScrollView`.
+- Contenido de lectura y formularios con ancho máximo (ej. 440 px para formularios) y centrado en pantallas grandes.
+- Toda pantalla debe poder desplazarse si el alto no alcanza (pantallas bajas, teclado abierto). Usar `SafeArea` donde aplique.
+- Tablas densas: en móvil se transforman en listas o tarjetas, o se desplazan horizontalmente dentro de su contenedor; la página nunca se desborda.
+- Áreas táctiles de al menos 40×40 px en móvil.
+- **Sin overflows** (franjas amarillas/negras) en ningún tamaño. Antes de dar una pantalla por terminada, revisarla al menos a 360, 768, 1024 y 1440 px de ancho.
+
+## 9. Formatos
 
 - **Montos:** colones enteros (`int`, nunca `double`), formato `₡24.500` (punto de miles, sin decimales). Centralizar el formateo en un helper de `core/utils`; no formatear a mano en widgets.
 - **Fechas:** se guardan en UTC y se muestran en `America/Costa_Rica`.
 
-## 9. Assets
+## 10. Assets
 
 - Rutas centralizadas en `lib/application/constants/assets.dart` con los helpers `getSvgPath`, `getPngPath`, `getIconPath`, `getImagePath`, `getLottiePath`.
 - Carpetas: `assets/svgs`, `assets/pngs`, `assets/icons`, `assets/images`, `assets/lotties` (registradas en `pubspec.yaml`).
 - **Prohibido** escribir rutas de assets como strings en widgets.
 
-## 10. Localización (l10n)
+## 11. Localización (l10n)
 
 - Idiomas: **`es` (principal y plantilla)** y `en` (secundario). Configuración en `l10n.yaml`.
 - Español de **Costa Rica con voseo**: "Verificá", "Conectá tu correo", "Iniciá sesión". Frases cortas, verbos al inicio de los botones, sin jerga técnica.
@@ -180,26 +212,26 @@ Ninguna pantalla se entrega solo en su estado feliz: **carga, vacío, error y co
 - Tras editar los `.arb`, ejecutar `flutter gen-l10n`. **No editar a mano** `app_localizations*.dart`.
 - Delegates y locales se toman de `AppLocalizationsSetup`.
 
-## 11. Barrels / exports
+## 12. Barrels / exports
 
 Cada capa tiene su barrel (`application.dart`, `core.dart`, `features.dart`, `shared.dart`, `shared_blocs.dart`). Al crear un archivo público, agregar su `export` al barrel correspondiente.
 
-## 12. Git
+## 13. Git
 
 - No versionar archivos generados que cambian en cada `flutter pub get` (ya ignorados: `generated_plugin_registrant.*`, `generated_plugins.cmake`, `GeneratedPluginRegistrant.swift`).
 - `.env` nunca se versiona; solo `.env.example` con las claves vacías.
 
-## 13. Antes de terminar una tarea
+## 14. Antes de terminar una tarea
 
 - `flutter analyze` sin errores.
 - Si se tocaron `.arb`: `flutter gen-l10n`.
 - Si se tocó `pubspec.yaml`: `flutter pub get`.
 - Comparar la pantalla contra el prototipo / captura correspondiente.
+- Revisar la pantalla en móvil, tablet y escritorio sin overflows (sección 8).
 
-## 14. Pendiente de definir
+## 15. Pendiente de definir
 
 - Librería de gestión de estado (Riverpod vs Bloc) y, con ella, la carpeta `presentation/blocs/` del template.
 - Navegación (go_router según el SPEC), rutas por rol y nombres de rutas.
-- Conectar `AppTheme.build()` en `main.dart`.
 - Inyección de dependencias y capa de datos (Supabase) cuando se conecte el backend.
 - Limpieza del código heredado del proyecto anterior (`features/auth`, `features/app_shell`, `core/shared`, `injector.dart`, `routes.dart`, endpoints).

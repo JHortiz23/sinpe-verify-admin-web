@@ -3,5 +3,25 @@
   "appTitle": "Sinpe Verify Admin",
   "@appTitle": {
     "description": "Application title displayed in window titles and SEO metadata."
-  }
+  },
+  "loginHeadline": "Payment verification and smart customer management.",
+  "loginDescription": "Automate your SINPE verification, avoid fake receipts and get to know your customers better.",
+  "loginFeatureBankNotification": "Every payment is confirmed with the bank notification",
+  "loginFeatureAutoCustomers": "Your customers register themselves with their first SINPE",
+  "loginFeatureAlerts": "Duplicate and unusual amount alerts",
+  "loginTitle": "Sign in",
+  "loginSubtitle": "Use the username your administrator gave you.",
+  "loginUsernameLabel": "Username",
+  "loginUsernameHint": "E.g. ana",
+  "loginUsernameRequired": "Enter your username",
+  "loginUsernameInvalid": "Username can only contain lowercase letters, numbers and dots",
+  "loginPasswordLabel": "Password",
+  "loginPasswordRequired": "Enter your password",
+  "commonShowPassword": "Show password",
+  "commonHidePassword": "Hide password",
+  "loginRememberMe": "Remember me on this device",
+  "loginForgotPassword": "Forgot your password?",
+  "loginForgotPasswordMessage": "Your administrator can reset it and give you a temporary password. You will have to change it when you sign in.",
+  "loginForgotPasswordClose": "Got it",
+  "loginSubmit": "Sign in"
 }

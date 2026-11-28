@@ -1,2 +1,4 @@
-//Defiine your core exports here
-//Example: export 'package:gfyb_admin/core/states/tstateless.dart';
+//Define your core exports here
+
+// Utils
+export 'utils/responsive.dart';

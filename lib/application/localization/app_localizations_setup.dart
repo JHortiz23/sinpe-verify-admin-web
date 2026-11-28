@@ -12,5 +12,10 @@ abstract final class AppLocalizationsSetup {
     GlobalCupertinoLocalizations.delegate,
   ];
 
-  static const List<Locale> supportedLocales = AppLocalizations.supportedLocales;
+  /// El español va primero: es el idioma por defecto si el del navegador
+  /// no está soportado.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('es'),
+    Locale('en'),
+  ];
 }
