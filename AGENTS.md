@@ -212,26 +212,45 @@ Ninguna pantalla se entrega solo en su estado feliz: **carga, vacío, error y co
 - Tras editar los `.arb`, ejecutar `flutter gen-l10n`. **No editar a mano** `app_localizations*.dart`.
 - Delegates y locales se toman de `AppLocalizationsSetup`.
 
-## 12. Barrels / exports
+## 12. Rutas (go_router)
+
+- Toda la navegación usa **go_router**. Configuración en `lib/application/routes/`:
+  - `route_names.dart`: `RouteNames` (nombre) y `RoutePaths` (URL), agrupados por sección.
+  - `routes.dart`: `AppRouter.router` y la lista `AppRouter.routes`.
+- Para agregar una pantalla: registrar nombre y path en `RouteNames` / `RoutePaths` → agregar su `GoRoute` en `AppRouter.routes` → navegar con `context.goNamed(RouteNames.x)` (o `pushNamed` si debe poder volver atrás).
+- **Prohibido** escribir paths como strings en widgets o usar `Navigator.push` con `MaterialPageRoute` para pantallas. `Navigator.pop` solo para cerrar diálogos.
+- Paths en `kebab-case` y en inglés (ej. `/login`, `/sinpe-verification`); nombres en `camelCase`.
+- Parámetros de ruta para identificadores (`/customers/:customerId`), query params para filtros (`?status=pending`). Toda pantalla debe poder abrirse directamente desde su URL.
+- URLs limpias en web (`usePathUrlStrategy()` en `main.dart`): al desplegar, el servidor debe redirigir cualquier ruta a `index.html`.
+- Rutas desconocidas redirigen al login (`onException`). No crear una página 404 sin preguntar.
+- Pendiente: `redirect` global con las reglas de acceso del SPEC (sin sesión → login; `must_change_password` → cambio de contraseña; cada rol solo entra a sus rutas) y `ShellRoute` para los menús laterales de cada panel.
+
+Rutas existentes:
+| Nombre | Path | Pantalla |
+| --- | --- | --- |
+| `login` | `/login` (también `/`) | `LoginPage` |
+
+## 13. Barrels / exports
 
 Cada capa tiene su barrel (`application.dart`, `core.dart`, `features.dart`, `shared.dart`, `shared_blocs.dart`). Al crear un archivo público, agregar su `export` al barrel correspondiente.
 
-## 13. Git
+## 14. Git
 
 - No versionar archivos generados que cambian en cada `flutter pub get` (ya ignorados: `generated_plugin_registrant.*`, `generated_plugins.cmake`, `GeneratedPluginRegistrant.swift`).
 - `.env` nunca se versiona; solo `.env.example` con las claves vacías.
 
-## 14. Antes de terminar una tarea
+## 15. Antes de terminar una tarea
 
 - `flutter analyze` sin errores.
 - Si se tocaron `.arb`: `flutter gen-l10n`.
 - Si se tocó `pubspec.yaml`: `flutter pub get`.
 - Comparar la pantalla contra el prototipo / captura correspondiente.
 - Revisar la pantalla en móvil, tablet y escritorio sin overflows (sección 8).
+- Si se creó una pantalla: registrada en `RouteNames` / `RoutePaths` / `AppRouter.routes` y en la tabla de rutas (sección 12).
 
-## 15. Pendiente de definir
+## 16. Pendiente de definir
 
 - Librería de gestión de estado (Riverpod vs Bloc) y, con ella, la carpeta `presentation/blocs/` del template.
-- Navegación (go_router según el SPEC), rutas por rol y nombres de rutas.
+- Rutas por rol, guardas de acceso y `ShellRoute` de cada panel (ver sección 12).
 - Inyección de dependencias y capa de datos (Supabase) cuando se conecte el backend.
 - Limpieza del código heredado del proyecto anterior (`features/auth`, `features/app_shell`, `core/shared`, `injector.dart`, `routes.dart`, endpoints).

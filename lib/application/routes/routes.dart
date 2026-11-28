@@ -1,134 +1,42 @@
-// import 'package:flutter/material.dart';
-// import 'package:go_router/go_router.dart';
-// import 'package:nativus_pos_desktop/core/enums/sidebar_options_enum.dart';
-// import 'package:nativus_pos_desktop/features/app_shell/presentation/pages/app_shell_page.dart';
-// import 'package:nativus_pos_desktop/features/app_shell/presentation/pages/menu_placeholder_page.dart';
-// import 'package:nativus_pos_desktop/features/app_shell/presentation/pages/point_of_sale_page.dart';
-// import 'package:nativus_pos_desktop/features/auth/presentation/pages/login_page.dart';
-// import 'package:nativus_pos_desktop/features/products/presentation/pages/products_page.dart';
-// import 'package:nativus_pos_desktop/features/tables/presentation/pages/table_management_page.dart';
-// import 'package:nativus_pos_desktop/l10n/app_localizations.dart';
+import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
+import 'package:sinpe_verify_admin_web/features/features.dart';
 
-// import 'route_names.dart';
+import 'route_names.dart';
 
-// typedef RouteLabelBuilder = String Function(AppLocalizations localizations);
-// typedef AppRouteBuilder =
-//     Widget Function(BuildContext context, GoRouterState state);
+/// Configuración central de navegación (go_router).
+///
+/// Para agregar una pantalla:
+/// 1. Registrar su nombre y path en [RouteNames] / [RoutePaths].
+/// 2. Agregar su [GoRoute] en [AppRouter.routes].
+/// 3. Navegar con `context.goNamed(RouteNames.x)`; nunca con paths escritos a mano.
+class AppRouter {
+  AppRouter._();
 
-// class AppRouter {
-//   AppRouter._();
+  static final GlobalKey<NavigatorState> rootNavigatorKey =
+      GlobalKey<NavigatorState>(debugLabel: 'rootNavigator');
 
-//   static final GlobalKey<NavigatorState> rootNavigatorKey =
-//       GlobalKey<NavigatorState>(debugLabel: 'rootNavigator');
+  static final GoRouter router = GoRouter(
+    navigatorKey: rootNavigatorKey,
+    initialLocation: RoutePaths.login,
+    routes: routes,
+    // Rutas desconocidas vuelven al ingreso.
+    // TODO: cuando exista sesión, enviar al inicio del rol en lugar del login.
+    onException: (_, _, router) => router.go(RoutePaths.login),
+    // TODO: agregar `redirect` con las reglas de acceso del SPEC
+    // (sesión, cambio obligatorio de contraseña y rutas por rol)
+    // cuando exista la capa de autenticación.
+  );
 
-//   static final List<ShellNavigationItem> shellDestinations = [
-//     ShellNavigationItem(
-//       section: MenuSection.dashboard,
-//       routeName: RouteNames.dashboard,
-//       path: RoutePaths.dashboard,
-//       icon: Icons.home_outlined,
-//       label: (localizations) => localizations.sidebarDashboard,
-//       builder: (_, _) =>
-//           const MenuPlaceholderPage(section: MenuSection.dashboard),
-//     ),
-//     ShellNavigationItem(
-//       section: MenuSection.pointOfSale,
-//       routeName: RouteNames.pointOfSale,
-//       path: RoutePaths.pointOfSale,
-//       icon: Icons.attach_money_rounded,
-//       label: (localizations) => localizations.sidebarPointOfSale,
-//       builder: (_, _) => const PointOfSalePage(),
-//     ),
-//     ShellNavigationItem(
-//       section: MenuSection.tableManagement,
-//       routeName: RouteNames.tableManagement,
-//       path: RoutePaths.tableManagement,
-//       icon: Icons.table_bar_outlined,
-//       label: (localizations) => localizations.sidebarTableManagement,
-//       builder: (_, _) => const TableManagementPage(),
-//     ),
-//     ShellNavigationItem(
-//       section: MenuSection.products,
-//       routeName: RouteNames.products,
-//       path: RoutePaths.products,
-//       icon: Icons.inventory_2_outlined,
-//       label: (localizations) => localizations.sidebarProducts,
-//       builder: (_, _) => const ProductsPage(),
-//     ),
-//     ShellNavigationItem(
-//       section: MenuSection.reports,
-//       routeName: RouteNames.reports,
-//       path: RoutePaths.reports,
-//       icon: Icons.bar_chart_rounded,
-//       label: (localizations) => localizations.sidebarReports,
-//       builder: (_, _) =>
-//           const MenuPlaceholderPage(section: MenuSection.reports),
-//     ),
-//     ShellNavigationItem(
-//       section: MenuSection.settings,
-//       routeName: RouteNames.settings,
-//       path: RoutePaths.settings,
-//       icon: Icons.settings_outlined,
-//       label: (localizations) => localizations.sidebarSettings,
-//       builder: (_, _) =>
-//           const MenuPlaceholderPage(section: MenuSection.settings),
-//     ),
-//   ];
-
-//   static GoRouter createRouter() {
-//     return GoRouter(
-//       navigatorKey: rootNavigatorKey,
-//       initialLocation: RoutePaths.login,
-//       routes: [
-//         GoRoute(
-//           path: RoutePaths.login,
-//           name: RouteNames.login,
-//           builder: (context, state) => const LoginPage(),
-//         ),
-//         StatefulShellRoute.indexedStack(
-//           builder: (context, state, navigationShell) =>
-//               AppShellPage(navigationShell: navigationShell),
-//           branches: shellDestinations.map(_buildShellBranch).toList(),
-//         ),
-//       ],
-//     );
-//   }
-
-//   static StatefulShellBranch _buildShellBranch(
-//     ShellNavigationItem destination,
-//   ) {
-//     return StatefulShellBranch(
-//       navigatorKey: GlobalKey<NavigatorState>(
-//         debugLabel: '${destination.routeName}Navigator',
-//       ),
-//       routes: [
-//         GoRoute(
-//           path: destination.path,
-//           name: destination.routeName,
-//           builder: destination.builder,
-//           routes: destination.routes,
-//         ),
-//       ],
-//     );
-//   }
-// }
-
-// class ShellNavigationItem {
-//   const ShellNavigationItem({
-//     required this.section,
-//     required this.routeName,
-//     required this.path,
-//     required this.icon,
-//     required this.label,
-//     required this.builder,
-//     this.routes = const [],
-//   });
-
-//   final MenuSection section;
-//   final String routeName;
-//   final String path;
-//   final IconData icon;
-//   final RouteLabelBuilder label;
-//   final AppRouteBuilder builder;
-//   final List<RouteBase> routes;
-// }
+  static final List<RouteBase> routes = [
+    GoRoute(
+      path: '/',
+      redirect: (_, _) => RoutePaths.login,
+    ),
+    GoRoute(
+      name: RouteNames.login,
+      path: RoutePaths.login,
+      builder: (_, _) => const LoginPage(),
+    ),
+  ];
+}
