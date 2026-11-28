@@ -184,6 +184,9 @@ class _BottomNavButton extends StatelessWidget {
       excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
+        highlightColor: AppTheme.menuHover,
+        splashColor: AppTheme.menuActiveBg,
+        hoverColor: AppTheme.menuHover,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -191,7 +194,9 @@ class _BottomNavButton extends StatelessWidget {
               width: 48,
               height: 30,
               decoration: BoxDecoration(
-                color: isActive ? AppTheme.menuActiveBg : Colors.transparent,
+                color: isActive
+                    ? AppTheme.menuActiveBg
+                    : AppTheme.menuActiveBg.withValues(alpha: 0),
                 borderRadius: BorderRadius.circular(15),
               ),
               child: Stack(

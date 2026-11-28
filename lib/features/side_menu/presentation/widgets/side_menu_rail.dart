@@ -151,12 +151,19 @@ class _RailItem extends StatelessWidget {
         label: label,
         excludeSemantics: true,
         child: Material(
-          color: isActive ? palette.itemActiveBg : Colors.transparent,
+          // Ver SideMenuItemTile: evita que la animación pase por tonos oscuros.
+          color: isActive
+              ? palette.itemActiveBg
+              : palette.itemActiveBg.withValues(alpha: 0),
           borderRadius: BorderRadius.circular(AppTheme.radiusSm),
           child: InkWell(
             onTap: onTap,
             borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-            hoverColor: isActive ? Colors.transparent : palette.itemHover,
+            // Ver SideMenuItemTile: nunca Colors.transparent (se pinta negro).
+            hoverColor: isActive ? palette.itemActiveBg : palette.itemHover,
+            highlightColor: palette.itemHover,
+            splashColor: palette.itemActiveBg,
+            focusColor: palette.itemHover,
             child: SizedBox(
               width: 48,
               height: 44,

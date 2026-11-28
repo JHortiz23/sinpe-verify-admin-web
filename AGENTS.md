@@ -206,6 +206,8 @@ Colores del menú lateral (tomados del CSS del prototipo, no están en el SPEC):
 - Tarjetas con `elevation: 0` y borde `border`: el tema ya lo aplica en `CardTheme`; botones principales con `FilledButton`, secundarios con `OutlinedButton`.
 - Un solo set de íconos lineales: **Lucide** (paquete `lucide_icons_flutter`, `LucideIcons.<nombre>`). No usar `Icons.*` de Material.
 - Estados como pastillas con fondo suave y texto oscuro, siempre con palabra.
+- Estados de interacción (hover, presionado, foco) con los colores del tema (`menuHover`, `menuActiveBg`…), nunca los grises por defecto de Material.
+- **Prohibido `Colors.transparent` en colores de interacción y fondos que cambian de estado** (`hoverColor`, `highlightColor`, `splashColor`, `focusColor`, `Material.color`, `AnimatedContainer`…). Es negro con opacidad 0: en Flutter web el hover se pinta **negro opaco** y las animaciones pasan por tonos oscuros. Usar el color real del estado (ej. en un ítem activo, `hoverColor` = su mismo fondo) o el mismo color con opacidad 0 (`color.withValues(alpha: 0)`).
 
 ### Estados de pantalla obligatorios
 Ninguna pantalla se entrega solo en su estado feliz: **carga, vacío, error y confirmación**.

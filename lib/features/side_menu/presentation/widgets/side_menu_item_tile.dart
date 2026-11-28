@@ -35,12 +35,22 @@ class SideMenuItemTile extends StatelessWidget {
       label: label,
       excludeSemantics: true,
       child: Material(
-        color: isActive ? palette.itemActiveBg : Colors.transparent,
+        // Mismo color con opacidad 0 cuando no está activo: si se usara
+        // Colors.transparent (negro transparente), la animación de Material
+        // pasaría por tonos oscuros al cambiar de estado.
+        color: isActive
+            ? palette.itemActiveBg
+            : palette.itemActiveBg.withValues(alpha: 0),
         borderRadius: BorderRadius.circular(AppTheme.radiusSm),
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(AppTheme.radiusSm),
-          hoverColor: isActive ? Colors.transparent : palette.itemHover,
+          // Activa: el hover es el mismo verde, así no cambia al pasar el mouse.
+          // No usar Colors.transparent: Flutter web lo pinta negro opaco.
+          hoverColor: isActive ? palette.itemActiveBg : palette.itemHover,
+          highlightColor: palette.itemHover,
+          splashColor: palette.itemActiveBg,
+          focusColor: palette.itemHover,
           child: SizedBox(
             height: height,
             child: Padding(
