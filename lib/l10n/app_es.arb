@@ -1,0 +1,160 @@
+{
+  "@@locale": "es",
+  "appTitle": "Nativus POS",
+  "@appTitle": {
+    "description": "Nombre principal de la aplicación."
+  },
+  "loginBrandSubtitle": "Sistema de Punto de Venta",
+  "loginTitle": "Iniciar Sesión",
+  "loginSubtitle": "Ingresa tus credenciales para continuar",
+  "loginUsernameLabel": "Usuario",
+  "loginUsernameHint": "Ingresa tu usuario",
+  "loginPasswordLabel": "Contraseña",
+  "loginPasswordHint": "Ingresa tu contraseña",
+  "loginSubmitButton": "Iniciar Sesión",
+  "sidebarBrandSubtitle": "Sistema de Punto de Venta",
+  "sidebarDashboard": "Dashboard",
+  "sidebarPointOfSale": "Punto de Venta",
+  "sidebarTableManagement": "Gestión de Mesas",
+  "sidebarProducts": "Productos",
+  "sidebarReports": "Reportes",
+  "sidebarSettings": "Configuración",
+  "sidebarLogout": "Cerrar Sesión",
+  "sidebarAdminName": "Admin",
+  "sidebarAdminRole": "Administrador",
+  "sidebarCollapse": "Contraer menú",
+  "sidebarExpand": "Expandir menú",
+  "exampleEyebrow": "Vista de ejemplo",
+  "modulePlaceholderDescription": "Este módulo todavía está en construcción. El sidebar ya navega y renderiza el contenido en esta área.",
+  "modulePlaceholderCardText": "Aquí se mostrará la pantalla final cuando se implemente este módulo.",
+  "pointOfSaleExampleTitle": "Punto de Venta",
+  "pointOfSaleExampleDescription": "Pantalla base de ejemplo para demostrar cómo se renderiza el contenido principal al seleccionar una opción del menú lateral.",
+  "pointOfSaleMetricSales": "Ventas del día",
+  "pointOfSaleMetricRevenue": "Ingresos",
+  "pointOfSaleMetricTables": "Mesas activas",
+  "pointOfSaleRecentOrders": "Órdenes recientes",
+  "pointOfSaleQuickActions": "Acciones rápidas",
+  "pointOfSaleNewSale": "Crear nueva venta",
+  "pointOfSaleViewTickets": "Ver tickets",
+  "pointOfSaleAssignTable": "Asignar mesa",
+  "pointOfSaleOrderTable4": "Mesa 4",
+  "pointOfSaleOrderCounter": "Mostrador",
+  "pointOfSaleOrderTable2": "Mesa 2",
+  "orderStatusPaid": "Pagado",
+  "orderStatusPending": "Pendiente",
+  "orderStatusPreparing": "Preparando",
+  "search_product": "Buscar Producto...",
+  "no_products_found": "No hay productos para mostrar",
+  "empty_products_try_other_category": "Prueba con otra categoria para ver los elementos mock disponibles.",
+  "empty_products_no_matches": "No encontramos coincidencias para tu busqueda actual.",
+  "product_card_inactive_caps": "INACTIVO",
+  "product_card_status_active": "Activo",
+  "product_card_status_inactive": "Inactivo",
+  "all_label": "Todos",
+  "product_management": "Gestión de Productos",
+  "product_management_description": "Administra tu catalogo, categorias y estado de cada producto.",
+  "product_label": "Producto",
+  "new_product": "Nuevo Producto",
+  "add_product_name_label": "NOMBRE",
+  "add_product_name_hint": "Ej: Ceviche de Camarón",
+  "add_product_price_label": "PRECIO (₡)",
+  "add_product_price_hint": "0",
+  "add_product_category_label": "CATEGORÍA",
+  "add_product_category_drinks": "Bebidas",
+  "add_product_category_food": "Comidas",
+  "add_product_description_label": "DESCRIPCIÓN",
+  "add_product_description_hint": "Ej: Con papas fritas, salsa de la casa y guarnición del día",
+  "add_product_active_label": "Producto activo",
+  "add_product_cancel_button": "Cancelar",
+  "add_product_submit_button": "Crear Producto",
+  "message_product_added": "Producto Agregado Correctamente",
+  "message_table_added": "Mesa Agregada Correctamente",
+  "message_salon_added": "Salón Agregado Correctamente",
+  "no_description": "Sin descripción",
+  "message_save_changes": "Guardar Cambios",
+  "edit_product": "Editar Producto",
+  "message_product_updated": "Producto Actualizado Correctamente",
+  "message_table_updated": "Mesa Actualizada Correctamente",
+  "message_salon_updated": "Salón Actualizado Correctamente",
+  "message_product_deleted": "Producto Eliminado Correctamente",
+  "message_table_deleted": "Mesa Eliminada Correctamente",
+  "message_salon_deleted": "Salón Eliminado Correctamente",
+  "empty_table_in_salon": "Aún no hay mesas en este salón.",
+  "delete_action": "Eliminar",
+  "delete_product_dialog_title": "Eliminar Producto",
+  "delete_table_dialog_title": "Eliminar Mesa",
+  "delete_salon_dialog_title": "Eliminar Salón",
+  "delete_product_dialog_message": "¿Eliminar este producto? Esta acción no se puede deshacer.",
+  "delete_table_dialog_message": "¿Eliminar esta mesa? Esta acción no se puede deshacer.",
+  "delete_salon_dialog_message": "¿Eliminar esta salón? Esta acción no se puede deshacer.",
+  "table_management": "Gestión de Mesas",
+  "table_management_description": "Administra tus mesas, salones y el estado de cada una.",
+  "table_management_tables_tab": "Gestión de Mesas",
+  "table_management_salons_tab": "Salones",
+  "table_management_status_available": "Disponible",
+  "table_management_status_occupied": "Ocupada",
+  "table_management_new_table": "Nueva Mesa",
+  "table_management_new_salon": "Nuevo Salón",
+  "table_management_new_salon_description": "Agregar área al restaurante",
+  "table_management_all_salons": "Todos los Salones",
+  "table_management_salon_main": "Salón Principal",
+  "table_management_salon_vip": "Salón VIP",
+  "table_management_salon_terrace": "Terraza",
+  "table_management_tables_count": "{count, plural, =1{{count} mesa} other{{count} mesas}}",
+  "@table_management_tables_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "table_management_available_count": "{count, plural, =1{{count} disponible} other{{count} disponibles}}",
+  "@table_management_available_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "table_management_people_count": "{count, plural, =1{{count} persona} other{{count} personas}}",
+  "@table_management_people_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "table_management_table_name": "Mesa {number}",
+  "@table_management_table_name": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "table_management_salon_summary": "{totalTables, plural, =1{{totalTables} mesa} other{{totalTables} mesas}} · {occupiedTables, plural, =1{{occupiedTables} ocupada} other{{occupiedTables} ocupadas}}",
+  "@table_management_salon_summary": {
+    "placeholders": {
+      "totalTables": {
+        "type": "int"
+      },
+      "occupiedTables": {
+        "type": "int"
+      }
+    }
+  },
+  "edit_table": "Editar Mesa",
+  "dining_area": "Salon",
+  "seats": "Espacios",
+  "add_table_name_hint": "E.g.: Mesa VIP",
+  "table_management_active_label": "Activar Mesa",
+  "table_management_create_label": "Crear Mesa",
+  "cancel_label": "Cancelar",
+  "edit_dining_area": "Editar Salón",
+  "table_management_new_dining_area": "Nuevo Salón",
+  "active_dining_area_label": "Activar Salón",
+  "create_label": "Crear",
+  "tables_label": "Mesas",
+  "add_salon_name_hint": "E.g.: Salón VIP",
+  "table_name_label": "Mesa"
+}
