@@ -19,6 +19,7 @@ class RouteNames {
   static const adminDashboard = 'adminDashboard';
   static const adminCompanies = 'adminCompanies';
   static const adminCompanyCreate = 'adminCompanyCreate';
+  static const adminCompanyDetail = 'adminCompanyDetail';
   static const adminUsers = 'adminUsers';
   static const adminLicenses = 'adminLicenses';
   static const adminActivity = 'adminActivity';
@@ -45,9 +46,16 @@ class RoutePaths {
 
   // ** Panel administrativo (Super Admin) ** //
   static const adminRoot = '/admin';
+
+  // Parámetros y query params
+  static const companyIdParam = 'companyId';
+  static const tabQuery = 'tab';
+  static const searchQuery = 'q';
+
   static const adminDashboard = '$adminRoot/dashboard';
   static const adminCompanies = '$adminRoot/companies';
   static const adminCompanyCreate = '$adminRoot/companies/new';
+  static const adminCompanyDetail = '$adminRoot/companies/:$companyIdParam';
   static const adminUsers = '$adminRoot/users';
   static const adminLicenses = '$adminRoot/licenses';
   static const adminActivity = '$adminRoot/activity';

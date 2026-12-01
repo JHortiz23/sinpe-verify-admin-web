@@ -1,5 +1,8 @@
 // exports
 
+// Dashboard del Super Admin
+export 'admin_dashboard/presentation/pages/admin_dashboard_page.dart';
+
 // Login
 export 'login/presentation/pages/login_page.dart';
 

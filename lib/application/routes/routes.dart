@@ -55,7 +55,8 @@ class AppRouter {
   /// el menú oculta (SPEC: un permiso apagado oculta la sección y bloquea su acceso).
   static bool canAccess(AppUser user, String path) {
     final isAdminPath =
-        path == RoutePaths.adminRoot || path.startsWith('${RoutePaths.adminRoot}/');
+        path == RoutePaths.adminRoot ||
+        path.startsWith('${RoutePaths.adminRoot}/');
     if (user.role.isPlatform != isAdminPath) return false;
     if (user.role != UserRole.employee) return true;
 
@@ -72,47 +73,80 @@ class AppRouter {
   /// Ruta de un módulo que todavía no tiene pantalla: muestra un contenido
   /// temporal dentro del menú. Reemplazar `builder` al crear el módulo.
   static GoRoute _module(String name, String path, String menuCode) => GoRoute(
-        name: name,
-        path: path,
-        pageBuilder: (_, state) => NoTransitionPage(
-          key: state.pageKey,
-          child: SideMenuModulePlaceholder(code: menuCode),
-        ),
-      );
+    name: name,
+    path: path,
+    pageBuilder: (_, state) => NoTransitionPage(
+      key: state.pageKey,
+      child: SideMenuModulePlaceholder(code: menuCode),
+    ),
+  );
 
   static final List<RouteBase> routes = [
-    GoRoute(
-      path: '/',
-      redirect: (_, _) => RoutePaths.login,
-    ),
+    GoRoute(path: '/', redirect: (_, _) => RoutePaths.login),
     GoRoute(
       name: RouteNames.login,
       path: RoutePaths.login,
       builder: (_, _) => const LoginPage(),
     ),
     ShellRoute(
-      builder: (_, state, child) => SideMenuShellPage(
-        currentPath: state.matchedLocation,
-        child: child,
-      ),
+      builder: (_, state, child) =>
+          SideMenuShellPage(currentPath: state.matchedLocation, child: child),
       routes: [
         // Panel del comercio
         _module(RouteNames.dashboard, RoutePaths.dashboard, 'dashboard'),
-        _module(RouteNames.sinpeVerification, RoutePaths.sinpeVerification, 'sinpe_verification'),
+        _module(
+          RouteNames.sinpeVerification,
+          RoutePaths.sinpeVerification,
+          'sinpe_verification',
+        ),
         _module(RouteNames.history, RoutePaths.history, 'history'),
-        _module(RouteNames.customers, RoutePaths.customers, 'customer_directory'),
+        _module(
+          RouteNames.customers,
+          RoutePaths.customers,
+          'customer_directory',
+        ),
         _module(RouteNames.campaigns, RoutePaths.campaigns, 'campaigns'),
         _module(RouteNames.employees, RoutePaths.employees, 'employees'),
         _module(RouteNames.reports, RoutePaths.reports, 'reports'),
         _module(RouteNames.settings, RoutePaths.settings, 'settings'),
         // Panel administrativo
-        _module(RouteNames.adminDashboard, RoutePaths.adminDashboard, 'admin_dashboard'),
-        _module(RouteNames.adminCompanies, RoutePaths.adminCompanies, 'company_list'),
-        _module(RouteNames.adminCompanyCreate, RoutePaths.adminCompanyCreate, 'company_create'),
+        GoRoute(
+          name: RouteNames.adminDashboard,
+          path: RoutePaths.adminDashboard,
+          pageBuilder: (_, state) => NoTransitionPage(
+            key: state.pageKey,
+            child: const AdminDashboardPage(),
+          ),
+        ),
+        _module(
+          RouteNames.adminCompanies,
+          RoutePaths.adminCompanies,
+          'company_list',
+        ),
+        _module(
+          RouteNames.adminCompanyCreate,
+          RoutePaths.adminCompanyCreate,
+          'company_create',
+        ),
+        // Va después de "new" para que /admin/companies/new no se tome como un ID.
+        // Query `tab`: pestaña inicial del detalle (ej. `license`, `bank_connections`).
+        _module(
+          RouteNames.adminCompanyDetail,
+          RoutePaths.adminCompanyDetail,
+          'company_list',
+        ),
         _module(RouteNames.adminUsers, RoutePaths.adminUsers, 'platform_users'),
         _module(RouteNames.adminLicenses, RoutePaths.adminLicenses, 'licenses'),
-        _module(RouteNames.adminActivity, RoutePaths.adminActivity, 'platform_activity'),
-        _module(RouteNames.adminSettings, RoutePaths.adminSettings, 'platform_settings'),
+        _module(
+          RouteNames.adminActivity,
+          RoutePaths.adminActivity,
+          'platform_activity',
+        ),
+        _module(
+          RouteNames.adminSettings,
+          RoutePaths.adminSettings,
+          'platform_settings',
+        ),
       ],
     ),
   ];

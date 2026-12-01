@@ -36,7 +36,7 @@ class SideMenuAdminTopBar extends StatelessWidget {
     final query = text.trim();
     context.goNamed(
       RouteNames.adminCompanies,
-      queryParameters: query.isEmpty ? const {} : {'q': query},
+      queryParameters: query.isEmpty ? const {} : {RoutePaths.searchQuery: query},
     );
   }
 

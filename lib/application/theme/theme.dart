@@ -41,6 +41,16 @@ extension AppColorScheme on ColorScheme {
   Color get adminAccent => AppTheme.adminAccent;
   Color get adminLogoBg => AppTheme.adminLogoBg;
   Color get overlayShadow => AppTheme.overlayShadow;
+  Color get textSubtle => AppTheme.textSubtle;
+  Color get borderStrong => AppTheme.borderStrong;
+  Color get primaryHover => AppTheme.primaryHover;
+  Color get successDot => AppTheme.successDot;
+  Color get warningDot => AppTheme.warningDot;
+  Color get dangerDot => AppTheme.dangerDot;
+  Color get warningSurface => AppTheme.warningSurface;
+  Color get warningBorder => AppTheme.warningBorder;
+  Color get dangerSurface => AppTheme.dangerSurface;
+  Color get dangerBorder => AppTheme.dangerBorder;
 }
 
 class AppTheme {
@@ -48,11 +58,27 @@ class AppTheme {
   // Base
   static const Color bg = Color(0xFFF7F8F6); // Fondo general
   static const Color surface = Color(0xFFFFFFFF); // Tarjetas, tablas, modales
-  static const Color primary = Color(0xFF426B62); // Acciones principales, ítem activo
+  static const Color primary = Color(
+    0xFF426B62,
+  ); // Acciones principales, ítem activo
   static const Color text = Color(0xFF26332F); // Texto principal
-  static const Color textMuted = Color(0xFF87918C); // Texto secundario, etiquetas
+  static const Color textMuted = Color(
+    0xFF87918C,
+  ); // Texto secundario, etiquetas
   static const Color border = Color(0xFFE8ECE9); // Bordes y divisores
-  static const Color brandPanel = Color(0xFFE7EFEC); // Panel de marca (login). Tomado del prototipo
+  // Tomados del prototipo (no están en el SPEC):
+  static const Color textSubtle = Color(
+    0xFF5E6964,
+  ); // Texto secundario sobre blanco (.mu)
+  static const Color borderStrong = Color(
+    0xFFD5DBD7,
+  ); // Borde de botones secundarios
+  static const Color primaryHover = Color(
+    0xFFEEF4F2,
+  ); // Hover de botones de texto verdes
+  static const Color brandPanel = Color(
+    0xFFE7EFEC,
+  ); // Panel de marca (login). Tomado del prototipo
 
   // Estados de transacción
   static const Color successBg = Color(0xFFDDF3E5); // Verificado
@@ -64,6 +90,15 @@ class AppTheme {
   static const Color neutralBg = Color(0xFFECEEF0); // Duplicado
   static const Color neutralFg = Color(0xFF46525C);
 
+  // Indicadores (puntos de estado) y tarjetas resaltadas. Tomados del prototipo.
+  static const Color successDot = Color(0xFF2E9A62);
+  static const Color warningDot = Color(0xFFD99A1E);
+  static const Color dangerDot = Color(0xFFC2362B);
+  static const Color warningSurface = Color(0xFFFFFBF0);
+  static const Color warningBorder = Color(0xFFF2D891);
+  static const Color dangerSurface = Color(0xFFFDF5F4);
+  static const Color dangerBorder = Color(0xFFF3C4BF);
+
   // Menú lateral del comercio (tomados del prototipo)
   static const Color menuText = Color(0xFF3E4A46);
   static const Color menuActiveText = Color(0xFF2F5048);
@@ -74,13 +109,17 @@ class AppTheme {
 
   // Panel Super Admin
   static const Color adminSidebar = Color(0xFF1C2422);
-  static const Color adminSidebarActive = Color(0xFF2E3B37); // Ítem activo y bordes
+  static const Color adminSidebarActive = Color(
+    0xFF2E3B37,
+  ); // Ítem activo y bordes
   static const Color adminSidebarHover = Color(0xFF26302D);
   static const Color adminSidebarText = Color(0xFFC8D0CC);
   static const Color adminSidebarTextStrong = Color(0xFFE8ECEA);
   static const Color adminSidebarSectionText = Color(0xFF8E9A95);
   static const Color adminSidebarMuted = Color(0xFFA3ADA8);
-  static const Color adminAccent = Color(0xFFF2C66B); // Etiqueta ADMIN y contadores
+  static const Color adminAccent = Color(
+    0xFFF2C66B,
+  ); // Etiqueta ADMIN y contadores
   static const Color adminLogoBg = Color(0xFF7FB3A6);
 
   // Capas flotantes (menús desplegables). Tomado del prototipo: rgba(20,30,27,.14)
@@ -95,57 +134,57 @@ class AppTheme {
   // Manrope para títulos; Inter para interfaz y datos.
   // Escala: 28 / 20 / 16 / 14 / 12.
   static TextTheme get textTheme => TextTheme(
-        // Títulos (Manrope)
-        headlineMedium: GoogleFonts.manrope(
-          fontSize: 28,
-          height: 36 / 28,
-          fontWeight: FontWeight.w700,
-          color: text,
-        ),
-        titleLarge: GoogleFonts.manrope(
-          fontSize: 20,
-          height: 28 / 20,
-          fontWeight: FontWeight.w700,
-          color: text,
-        ),
-        titleMedium: GoogleFonts.manrope(
-          fontSize: 16,
-          height: 24 / 16,
-          fontWeight: FontWeight.w600,
-          color: text,
-        ),
-        // Interfaz y datos (Inter)
-        bodyLarge: GoogleFonts.inter(
-          fontSize: 16,
-          height: 24 / 16,
-          fontWeight: FontWeight.w400,
-          color: text,
-        ),
-        bodyMedium: GoogleFonts.inter(
-          fontSize: 14,
-          height: 20 / 14,
-          fontWeight: FontWeight.w400,
-          color: text,
-        ),
-        bodySmall: GoogleFonts.inter(
-          fontSize: 12,
-          height: 16 / 12,
-          fontWeight: FontWeight.w400,
-          color: textMuted,
-        ),
-        labelLarge: GoogleFonts.inter(
-          fontSize: 14,
-          height: 20 / 14,
-          fontWeight: FontWeight.w600,
-          color: text,
-        ),
-        labelMedium: GoogleFonts.inter(
-          fontSize: 12,
-          height: 16 / 12,
-          fontWeight: FontWeight.w500,
-          color: textMuted,
-        ),
-      );
+    // Títulos (Manrope)
+    headlineMedium: GoogleFonts.manrope(
+      fontSize: 28,
+      height: 36 / 28,
+      fontWeight: FontWeight.w700,
+      color: text,
+    ),
+    titleLarge: GoogleFonts.manrope(
+      fontSize: 20,
+      height: 28 / 20,
+      fontWeight: FontWeight.w700,
+      color: text,
+    ),
+    titleMedium: GoogleFonts.manrope(
+      fontSize: 16,
+      height: 24 / 16,
+      fontWeight: FontWeight.w600,
+      color: text,
+    ),
+    // Interfaz y datos (Inter)
+    bodyLarge: GoogleFonts.inter(
+      fontSize: 16,
+      height: 24 / 16,
+      fontWeight: FontWeight.w400,
+      color: text,
+    ),
+    bodyMedium: GoogleFonts.inter(
+      fontSize: 14,
+      height: 20 / 14,
+      fontWeight: FontWeight.w400,
+      color: text,
+    ),
+    bodySmall: GoogleFonts.inter(
+      fontSize: 12,
+      height: 16 / 12,
+      fontWeight: FontWeight.w400,
+      color: textMuted,
+    ),
+    labelLarge: GoogleFonts.inter(
+      fontSize: 14,
+      height: 20 / 14,
+      fontWeight: FontWeight.w600,
+      color: text,
+    ),
+    labelMedium: GoogleFonts.inter(
+      fontSize: 12,
+      height: 16 / 12,
+      fontWeight: FontWeight.w500,
+      color: textMuted,
+    ),
+  );
 
   // ** Theme ** //
   static ThemeData build() {
@@ -170,7 +209,11 @@ class AppTheme {
       colorScheme: colorScheme,
       scaffoldBackgroundColor: bg,
       textTheme: textTheme,
-      dividerTheme: const DividerThemeData(color: border, thickness: 1, space: 1),
+      dividerTheme: const DividerThemeData(
+        color: border,
+        thickness: 1,
+        space: 1,
+      ),
       // Separación con bordes, no con sombras.
       cardTheme: CardThemeData(
         color: surface,
@@ -184,7 +227,10 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: surface,
-        contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+        contentPadding: const EdgeInsets.symmetric(
+          vertical: 14,
+          horizontal: 16,
+        ),
         hintStyle: textTheme.bodyMedium!.copyWith(color: textMuted),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusSm),
@@ -250,9 +296,9 @@ class AppText {
   // ** Montos ** //
   // Cifras tabulares y semibold: el monto es el dato más visible de cada pago.
   static TextStyle amount({double fontSize = 16}) => GoogleFonts.inter(
-        fontSize: fontSize,
-        fontWeight: FontWeight.w600,
-        color: AppTheme.text,
-        fontFeatures: const [FontFeature.tabularFigures()],
-      );
+    fontSize: fontSize,
+    fontWeight: FontWeight.w600,
+    color: AppTheme.text,
+    fontFeatures: const [FontFeature.tabularFigures()],
+  );
 }

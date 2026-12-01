@@ -1,0 +1,60 @@
+import 'package:flutter/material.dart';
+import 'package:sinpe_verify_admin_web/application/theme/theme.dart';
+
+/// Botón secundario: fondo blanco, borde gris y texto oscuro en negrita.
+///
+/// [small] = 36 px de alto y texto de 13 px (acciones dentro de filas y
+/// tarjetas). Normal = 44 px.
+class AppSecondaryButton extends StatelessWidget {
+  const AppSecondaryButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.icon,
+    this.small = false,
+  });
+
+  final String label;
+  final VoidCallback? onPressed;
+  final IconData? icon;
+  final bool small;
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedButton(
+      onPressed: onPressed,
+      style: ButtonStyle(
+        minimumSize: WidgetStatePropertyAll(Size(0, small ? 36 : 44)),
+        padding: WidgetStatePropertyAll(
+          EdgeInsets.symmetric(horizontal: small ? 12 : 16),
+        ),
+        foregroundColor: const WidgetStatePropertyAll(AppTheme.text),
+        backgroundColor: const WidgetStatePropertyAll(AppTheme.surface),
+        overlayColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.pressed)
+              ? AppTheme.border
+              : AppTheme.menuHover,
+        ),
+        side: const WidgetStatePropertyAll(
+          BorderSide(color: AppTheme.borderStrong),
+        ),
+        textStyle: WidgetStatePropertyAll(
+          AppText.button.copyWith(fontSize: small ? 13 : 14),
+        ),
+        shape: WidgetStatePropertyAll(
+          RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppTheme.radiusSm),
+          ),
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 8,
+        children: [
+          if (icon != null) Icon(icon, size: small ? 16 : 18),
+          Text(label),
+        ],
+      ),
+    );
+  }
+}

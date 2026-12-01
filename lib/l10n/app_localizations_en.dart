@@ -207,4 +207,168 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sideMenuProfileMenu => 'Profile menu';
+
+  @override
+  String get commonRetry => 'Retry';
+
+  @override
+  String get commonSystem => 'System';
+
+  @override
+  String get commonLicensePlanBasic => 'Basic';
+
+  @override
+  String get commonLicensePlanPro => 'Pro';
+
+  @override
+  String get commonLicensePlanEnterprise => 'Enterprise';
+
+  @override
+  String get adminDashboardTitle => 'Admin panel';
+
+  @override
+  String adminDashboardSubtitle(String date) {
+    return 'Platform status · $date';
+  }
+
+  @override
+  String get adminDashboardDatePattern => 'EEEE, MMMM d';
+
+  @override
+  String get adminDashboardLoadError =>
+      'We couldn\'t load the panel. Check your connection and try again.';
+
+  @override
+  String get adminDashboardStatCompanies => 'Registered companies';
+
+  @override
+  String adminDashboardStatCompaniesDetail(String active, String suspended) {
+    return '$active active · $suspended suspended';
+  }
+
+  @override
+  String get adminDashboardStatUsers => 'Active users';
+
+  @override
+  String get adminDashboardStatUsersDetail => 'Across all companies';
+
+  @override
+  String get adminDashboardStatTransactions => 'Processed transactions';
+
+  @override
+  String get adminDashboardStatTransactionsDetail => 'Platform total';
+
+  @override
+  String get adminDashboardStatNewCompanies => 'New companies';
+
+  @override
+  String get adminDashboardStatNewCompaniesDetail => 'This month';
+
+  @override
+  String get adminDashboardStatExpiringLicenses =>
+      'Licenses expiring (30 days)';
+
+  @override
+  String get adminDashboardStatExpiringLicensesAction => 'View licenses';
+
+  @override
+  String get adminDashboardStatBankDown => 'Bank connection down';
+
+  @override
+  String get adminDashboardStatBankDownDetail =>
+      'Active companies without monitoring';
+
+  @override
+  String get adminDashboardFollowUpsTitle => 'Needs follow-up';
+
+  @override
+  String get adminDashboardFollowUpsEmpty => 'All good.';
+
+  @override
+  String get adminDashboardFollowUpViewCompany => 'View company';
+
+  @override
+  String adminDashboardFollowUpLicenseExpiring(
+    int days,
+    String plan,
+    String date,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$plan license expires in $days days · $date',
+      one: '$plan license expires in 1 day · $date',
+      zero: '$plan license expires today · $date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminDashboardFollowUpLicenseExpired =>
+      'License expired: its users can\'t sign in';
+
+  @override
+  String get adminDashboardFollowUpLicenseCancelled =>
+      'License cancelled: its users can\'t sign in';
+
+  @override
+  String adminDashboardFollowUpBank(String status) {
+    return 'Bank connection: $status';
+  }
+
+  @override
+  String get adminDashboardBankExpired => 'authorization expired';
+
+  @override
+  String get adminDashboardBankDisconnected => 'disconnected';
+
+  @override
+  String get adminDashboardBankSyncError => 'sync error';
+
+  @override
+  String get adminDashboardBankNotConnected => 'not connected';
+
+  @override
+  String get adminDashboardActivityTitle => 'Recent activity';
+
+  @override
+  String get adminDashboardActivityViewAudit => 'View audit log';
+
+  @override
+  String get adminDashboardActivityEmpty => 'No activity yet.';
+
+  @override
+  String adminDashboardActivityToday(String time) {
+    return 'Today $time';
+  }
+
+  @override
+  String get auditActionLogin => 'Signed in';
+
+  @override
+  String get auditActionCompanyCreated => 'Company created';
+
+  @override
+  String get auditActionCompanySuspended => 'Company suspended';
+
+  @override
+  String get auditActionCompanyReactivated => 'Company reactivated';
+
+  @override
+  String get auditActionAccessRevoked => 'Access revoked';
+
+  @override
+  String get auditActionUserCreated => 'User created';
+
+  @override
+  String get auditActionPasswordReset => 'Password reset';
+
+  @override
+  String get auditActionLicenseUpdated => 'License updated';
+
+  @override
+  String get auditActionLicenseExpired => 'License expired';
+
+  @override
+  String get auditActionOther => 'Action recorded';
 }

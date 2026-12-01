@@ -481,6 +481,286 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Menú de perfil'**
   String get sideMenuProfileMenu;
+
+  /// No description provided for @commonRetry.
+  ///
+  /// In es, this message translates to:
+  /// **'Reintentar'**
+  String get commonRetry;
+
+  /// No description provided for @commonSystem.
+  ///
+  /// In es, this message translates to:
+  /// **'Sistema'**
+  String get commonSystem;
+
+  /// No description provided for @commonLicensePlanBasic.
+  ///
+  /// In es, this message translates to:
+  /// **'Básica'**
+  String get commonLicensePlanBasic;
+
+  /// No description provided for @commonLicensePlanPro.
+  ///
+  /// In es, this message translates to:
+  /// **'Pro'**
+  String get commonLicensePlanPro;
+
+  /// No description provided for @commonLicensePlanEnterprise.
+  ///
+  /// In es, this message translates to:
+  /// **'Empresa'**
+  String get commonLicensePlanEnterprise;
+
+  /// No description provided for @adminDashboardTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Panel administrativo'**
+  String get adminDashboardTitle;
+
+  /// No description provided for @adminDashboardSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Estado de la plataforma · {date}'**
+  String adminDashboardSubtitle(String date);
+
+  /// Patrón de DateFormat para la fecha de hoy en el subtítulo. No se traduce palabra por palabra: es un formato.
+  ///
+  /// In es, this message translates to:
+  /// **'EEEE d \'de\' MMMM'**
+  String get adminDashboardDatePattern;
+
+  /// No description provided for @adminDashboardLoadError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos cargar el panel. Revisá tu conexión e intentá de nuevo.'**
+  String get adminDashboardLoadError;
+
+  /// No description provided for @adminDashboardStatCompanies.
+  ///
+  /// In es, this message translates to:
+  /// **'Compañías registradas'**
+  String get adminDashboardStatCompanies;
+
+  /// No description provided for @adminDashboardStatCompaniesDetail.
+  ///
+  /// In es, this message translates to:
+  /// **'{active} activas · {suspended} suspendidas'**
+  String adminDashboardStatCompaniesDetail(String active, String suspended);
+
+  /// No description provided for @adminDashboardStatUsers.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuarios activos'**
+  String get adminDashboardStatUsers;
+
+  /// No description provided for @adminDashboardStatUsersDetail.
+  ///
+  /// In es, this message translates to:
+  /// **'En todas las compañías'**
+  String get adminDashboardStatUsersDetail;
+
+  /// No description provided for @adminDashboardStatTransactions.
+  ///
+  /// In es, this message translates to:
+  /// **'Transacciones procesadas'**
+  String get adminDashboardStatTransactions;
+
+  /// No description provided for @adminDashboardStatTransactionsDetail.
+  ///
+  /// In es, this message translates to:
+  /// **'Acumulado de la plataforma'**
+  String get adminDashboardStatTransactionsDetail;
+
+  /// No description provided for @adminDashboardStatNewCompanies.
+  ///
+  /// In es, this message translates to:
+  /// **'Compañías nuevas'**
+  String get adminDashboardStatNewCompanies;
+
+  /// No description provided for @adminDashboardStatNewCompaniesDetail.
+  ///
+  /// In es, this message translates to:
+  /// **'Este mes'**
+  String get adminDashboardStatNewCompaniesDetail;
+
+  /// No description provided for @adminDashboardStatExpiringLicenses.
+  ///
+  /// In es, this message translates to:
+  /// **'Licencias por vencer (30 días)'**
+  String get adminDashboardStatExpiringLicenses;
+
+  /// No description provided for @adminDashboardStatExpiringLicensesAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver licencias'**
+  String get adminDashboardStatExpiringLicensesAction;
+
+  /// No description provided for @adminDashboardStatBankDown.
+  ///
+  /// In es, this message translates to:
+  /// **'Conexión bancaria caída'**
+  String get adminDashboardStatBankDown;
+
+  /// No description provided for @adminDashboardStatBankDownDetail.
+  ///
+  /// In es, this message translates to:
+  /// **'Compañías activas sin monitoreo'**
+  String get adminDashboardStatBankDownDetail;
+
+  /// No description provided for @adminDashboardFollowUpsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Requieren seguimiento'**
+  String get adminDashboardFollowUpsTitle;
+
+  /// No description provided for @adminDashboardFollowUpsEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo en orden.'**
+  String get adminDashboardFollowUpsEmpty;
+
+  /// No description provided for @adminDashboardFollowUpViewCompany.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver compañía'**
+  String get adminDashboardFollowUpViewCompany;
+
+  /// No description provided for @adminDashboardFollowUpLicenseExpiring.
+  ///
+  /// In es, this message translates to:
+  /// **'{days, plural, =0{Licencia {plan} vence hoy · {date}} =1{Licencia {plan} vence en 1 día · {date}} other{Licencia {plan} vence en {days} días · {date}}}'**
+  String adminDashboardFollowUpLicenseExpiring(
+    int days,
+    String plan,
+    String date,
+  );
+
+  /// No description provided for @adminDashboardFollowUpLicenseExpired.
+  ///
+  /// In es, this message translates to:
+  /// **'Licencia vencida: sus usuarios no pueden ingresar'**
+  String get adminDashboardFollowUpLicenseExpired;
+
+  /// No description provided for @adminDashboardFollowUpLicenseCancelled.
+  ///
+  /// In es, this message translates to:
+  /// **'Licencia cancelada: sus usuarios no pueden ingresar'**
+  String get adminDashboardFollowUpLicenseCancelled;
+
+  /// No description provided for @adminDashboardFollowUpBank.
+  ///
+  /// In es, this message translates to:
+  /// **'Conexión bancaria: {status}'**
+  String adminDashboardFollowUpBank(String status);
+
+  /// No description provided for @adminDashboardBankExpired.
+  ///
+  /// In es, this message translates to:
+  /// **'autorización vencida'**
+  String get adminDashboardBankExpired;
+
+  /// No description provided for @adminDashboardBankDisconnected.
+  ///
+  /// In es, this message translates to:
+  /// **'desconectada'**
+  String get adminDashboardBankDisconnected;
+
+  /// No description provided for @adminDashboardBankSyncError.
+  ///
+  /// In es, this message translates to:
+  /// **'error de sincronización'**
+  String get adminDashboardBankSyncError;
+
+  /// No description provided for @adminDashboardBankNotConnected.
+  ///
+  /// In es, this message translates to:
+  /// **'sin conectar'**
+  String get adminDashboardBankNotConnected;
+
+  /// No description provided for @adminDashboardActivityTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Actividad reciente'**
+  String get adminDashboardActivityTitle;
+
+  /// No description provided for @adminDashboardActivityViewAudit.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver auditoría'**
+  String get adminDashboardActivityViewAudit;
+
+  /// No description provided for @adminDashboardActivityEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no hay actividad registrada.'**
+  String get adminDashboardActivityEmpty;
+
+  /// No description provided for @adminDashboardActivityToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy {time}'**
+  String adminDashboardActivityToday(String time);
+
+  /// No description provided for @auditActionLogin.
+  ///
+  /// In es, this message translates to:
+  /// **'Inició sesión'**
+  String get auditActionLogin;
+
+  /// No description provided for @auditActionCompanyCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Compañía creada'**
+  String get auditActionCompanyCreated;
+
+  /// No description provided for @auditActionCompanySuspended.
+  ///
+  /// In es, this message translates to:
+  /// **'Compañía suspendida'**
+  String get auditActionCompanySuspended;
+
+  /// No description provided for @auditActionCompanyReactivated.
+  ///
+  /// In es, this message translates to:
+  /// **'Compañía reactivada'**
+  String get auditActionCompanyReactivated;
+
+  /// No description provided for @auditActionAccessRevoked.
+  ///
+  /// In es, this message translates to:
+  /// **'Acceso revocado'**
+  String get auditActionAccessRevoked;
+
+  /// No description provided for @auditActionUserCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario creado'**
+  String get auditActionUserCreated;
+
+  /// No description provided for @auditActionPasswordReset.
+  ///
+  /// In es, this message translates to:
+  /// **'Contraseña restablecida'**
+  String get auditActionPasswordReset;
+
+  /// No description provided for @auditActionLicenseUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Licencia modificada'**
+  String get auditActionLicenseUpdated;
+
+  /// No description provided for @auditActionLicenseExpired.
+  ///
+  /// In es, this message translates to:
+  /// **'Licencia vencida'**
+  String get auditActionLicenseExpired;
+
+  /// No description provided for @auditActionOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Acción registrada'**
+  String get auditActionOther;
 }
 
 class _AppLocalizationsDelegate

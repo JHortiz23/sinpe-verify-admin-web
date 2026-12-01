@@ -132,15 +132,28 @@ Widgets compartidos existentes:
 | `AppFieldLabel` | `shared/widgets/inputs/app_field_label.dart` | Etiqueta encima de un campo |
 | `AppPasswordField` | `shared/widgets/inputs/app_password_field.dart` | Campo de contraseña con mostrar/ocultar |
 | `AppLabeledCheckbox` | `shared/widgets/inputs/app_labeled_checkbox.dart` | Checkbox con texto tocable |
-| `AppAdminBadge` | `shared/widgets/brand/app_logo.dart` | Etiqueta "ADMIN" del panel Super Admin (`AppLogo.admin` la incluye) |
+| `AppAdminBadge` | `shared/widgets/brand/app_logo.dart` | Etiqueta "ADMIN" del panel Super Admin (`AppLogo.admin` la incluye; `onLight: true` sobre fondo blanco) |
 | `AppAvatar` | `shared/widgets/display/app_avatar.dart` | Avatar circular con iniciales |
 | `AppCountBadge` | `shared/widgets/display/app_count_badge.dart` | Contador en pastilla (pendientes, avisos) |
 | `AppInlineAlert` | `shared/widgets/feedback/app_inline_alert.dart` | Aviso de error dentro de formularios |
 | `AppSkeletonBox` | `shared/widgets/loading/app_skeleton_box.dart` | Bloque con pulso para esqueletos de carga |
+| `AppCard` | `shared/widgets/layout/app_card.dart` | Tarjeta blanca con borde y radio 12 (secciones) |
+| `AppResponsiveGrid` | `shared/widgets/layout/app_responsive_grid.dart` | Grilla de columnas automáticas por ancho mínimo, filas de igual alto |
+| `AppStatCard` | `shared/widgets/display/app_stat_card.dart` | Tarjeta de métrica (neutral / warning / danger), opcionalmente tocable |
+| `AppStatusDot` | `shared/widgets/display/app_status_dot.dart` | Punto de color junto a un texto de estado |
+| `AppSecondaryButton` | `shared/widgets/buttons/app_secondary_button.dart` | Botón blanco con borde (`small`: 36 px) |
+| `AppLinkButton` | `shared/widgets/buttons/app_link_button.dart` | Botón de texto verde con flecha ("Ver auditoría →") |
+| `AppEmptyState` | `shared/widgets/feedback/app_empty_state.dart` | Mensaje de lista vacía |
+| `AppLoadError` | `shared/widgets/feedback/app_load_error.dart` | Error al cargar una pantalla con "Reintentar" |
+| `AppSearchField` | `shared/widgets/inputs/app_search_field.dart` | Buscador de 40 px con lupa y botón para limpiar |
+| `AppTopBar` | `shared/widgets/layout/app_top_bar.dart` | Barra superior blanca (64 px, borde inferior) |
+| `AppUserMenuButton` | `shared/widgets/navigation/app_user_menu_button.dart` | Avatar + nombre y rol con menú desplegable de perfil |
 
 ### Menú lateral (`features/side_menu`)
 - Todas las pantallas con sesión van dentro del `ShellRoute` de `SideMenuShellPage`: escritorio = menú completo (248 px), tablet = solo íconos con tooltip, móvil = barra inferior con las opciones `showInBottomNav` (máx. 4) + "Más".
 - Panel del comercio: menú claro. Super Admin: menú oscuro con `AppLogo.admin`.
+- **Barra superior** (dentro del shell, arriba del contenido): hoy solo el Super Admin, con `SideMenuAdminTopBar` (buscador de compañías → `/admin/companies?q=…` y menú de perfil). En móvil muestra la etiqueta ADMIN, el buscador y solo el avatar.
+- **Un solo "Cerrar sesión"** por panel. Si el rol tiene barra superior, el perfil y "Cerrar sesión" van en su menú de perfil y el menú lateral, el riel y la hoja "Más" no los muestran (`showAccount: false`, lo decide `SideMenuShellPage`). Al crear la barra superior del comercio, se aplica lo mismo.
 - **El menú es data, no código:** viene del repositorio según el rol (hoy `SideMenuMockDataSource`, mañana la base) como secciones e ítems con `code`, `path`, `badge_count`, `tag`, `bottom_nav`, `required_permission` y `roles`. Un permiso de empleado apagado oculta la opción (y la sección si queda vacía).
 - Para agregar una opción: agregarla en el datasource → su texto, texto corto e ícono en `SideMenuLabels` (y en los `.arb`) → su ruta en `AppRouter` (y en `canAccess` si es exclusiva de un rol/permiso).
 - Mientras un módulo no exista, su ruta muestra `SideMenuModulePlaceholder`; al crearlo, se reemplaza el `builder` de esa ruta.
@@ -194,6 +207,8 @@ Tokens del SPEC, registrados en `AppTheme` y en `context.cs` con el mismo nombre
 
 Las categorías de cliente (Nuevo, Bronce, Plata, Gold, VIP) usan el color que configura cada compañía.
 
+Otros tokens tomados del prototipo: `textSubtle` (texto secundario sobre blanco), `borderStrong` (borde de botones secundarios), `primaryHover`, puntos de estado `successDot` / `warningDot` / `dangerDot` y tarjetas resaltadas `warningSurface`/`warningBorder`, `dangerSurface`/`dangerBorder`.
+
 Colores del menú lateral (tomados del CSS del prototipo, no están en el SPEC): `menu*` para el panel del comercio y `adminSidebar*` / `adminAccent` / `adminLogoBg` para el Super Admin. Ver `theme.dart`.
 
 ### Tipografía y componentes
@@ -233,6 +248,7 @@ Ninguna pantalla se entrega solo en su estado feliz: **carga, vacío, error y co
 
 - **Montos:** colones enteros (`int`, nunca `double`), formato `₡24.500` (punto de miles, sin decimales). Centralizar el formateo en un helper de `core/utils`; no formatear a mano en widgets.
 - **Fechas:** se guardan en UTC y se muestran en `America/Costa_Rica`.
+- Helper: `AppFormatters` (`core/utils/formatters.dart`): `count` (`15.077`), `shortDate` (`4 dic`), `time`, `shortDateTime` (`20 nov 16:00`), `isSameCostaRicaDay` y `pattern`. Patrones de fecha que cambian por idioma van en los `.arb` (ej. `adminDashboardDatePattern`).
 
 ## 10. Assets
 
@@ -275,9 +291,10 @@ Rutas existentes (las del menú muestran `SideMenuModulePlaceholder` hasta que e
 | `employees` | `/employees` | placeholder | Admin |
 | `reports` | `/reports` | placeholder | Admin, Empleado con `perm_reports` |
 | `settings` | `/settings` | placeholder | Admin, Empleado |
-| `adminDashboard` | `/admin/dashboard` | placeholder | Super Admin |
+| `adminDashboard` | `/admin/dashboard` | `AdminDashboardPage` | Super Admin |
 | `adminCompanies` | `/admin/companies` | placeholder | Super Admin |
 | `adminCompanyCreate` | `/admin/companies/new` | placeholder | Super Admin |
+| `adminCompanyDetail` | `/admin/companies/:companyId?tab=license\|bank_connections` | placeholder | Super Admin |
 | `adminUsers` | `/admin/users` | placeholder | Super Admin |
 | `adminLicenses` | `/admin/licenses` | placeholder | Super Admin |
 | `adminActivity` | `/admin/activity` | placeholder | Super Admin |

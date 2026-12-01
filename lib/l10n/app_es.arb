@@ -66,5 +66,98 @@
   "commonClearSearch": "Limpiar búsqueda",
   "sideMenuSearchCompaniesHint": "Buscar compañías por nombre o ID",
   "sideMenuSearchCompaniesLabel": "Buscar compañías",
-  "sideMenuProfileMenu": "Menú de perfil"
+  "sideMenuProfileMenu": "Menú de perfil",
+  "commonRetry": "Reintentar",
+  "commonSystem": "Sistema",
+  "commonLicensePlanBasic": "Básica",
+  "commonLicensePlanPro": "Pro",
+  "commonLicensePlanEnterprise": "Empresa",
+  "adminDashboardTitle": "Panel administrativo",
+  "adminDashboardSubtitle": "Estado de la plataforma · {date}",
+  "@adminDashboardSubtitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDashboardDatePattern": "EEEE d 'de' MMMM",
+  "@adminDashboardDatePattern": {
+    "description": "Patrón de DateFormat para la fecha de hoy en el subtítulo. No se traduce palabra por palabra: es un formato."
+  },
+  "adminDashboardLoadError": "No pudimos cargar el panel. Revisá tu conexión e intentá de nuevo.",
+  "adminDashboardStatCompanies": "Compañías registradas",
+  "adminDashboardStatCompaniesDetail": "{active} activas · {suspended} suspendidas",
+  "@adminDashboardStatCompaniesDetail": {
+    "placeholders": {
+      "active": {
+        "type": "String"
+      },
+      "suspended": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDashboardStatUsers": "Usuarios activos",
+  "adminDashboardStatUsersDetail": "En todas las compañías",
+  "adminDashboardStatTransactions": "Transacciones procesadas",
+  "adminDashboardStatTransactionsDetail": "Acumulado de la plataforma",
+  "adminDashboardStatNewCompanies": "Compañías nuevas",
+  "adminDashboardStatNewCompaniesDetail": "Este mes",
+  "adminDashboardStatExpiringLicenses": "Licencias por vencer (30 días)",
+  "adminDashboardStatExpiringLicensesAction": "Ver licencias",
+  "adminDashboardStatBankDown": "Conexión bancaria caída",
+  "adminDashboardStatBankDownDetail": "Compañías activas sin monitoreo",
+  "adminDashboardFollowUpsTitle": "Requieren seguimiento",
+  "adminDashboardFollowUpsEmpty": "Todo en orden.",
+  "adminDashboardFollowUpViewCompany": "Ver compañía",
+  "adminDashboardFollowUpLicenseExpiring": "{days, plural, =0{Licencia {plan} vence hoy · {date}} =1{Licencia {plan} vence en 1 día · {date}} other{Licencia {plan} vence en {days} días · {date}}}",
+  "@adminDashboardFollowUpLicenseExpiring": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "plan": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDashboardFollowUpLicenseExpired": "Licencia vencida: sus usuarios no pueden ingresar",
+  "adminDashboardFollowUpLicenseCancelled": "Licencia cancelada: sus usuarios no pueden ingresar",
+  "adminDashboardFollowUpBank": "Conexión bancaria: {status}",
+  "@adminDashboardFollowUpBank": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDashboardBankExpired": "autorización vencida",
+  "adminDashboardBankDisconnected": "desconectada",
+  "adminDashboardBankSyncError": "error de sincronización",
+  "adminDashboardBankNotConnected": "sin conectar",
+  "adminDashboardActivityTitle": "Actividad reciente",
+  "adminDashboardActivityViewAudit": "Ver auditoría",
+  "adminDashboardActivityEmpty": "Todavía no hay actividad registrada.",
+  "adminDashboardActivityToday": "Hoy {time}",
+  "@adminDashboardActivityToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "auditActionLogin": "Inició sesión",
+  "auditActionCompanyCreated": "Compañía creada",
+  "auditActionCompanySuspended": "Compañía suspendida",
+  "auditActionCompanyReactivated": "Compañía reactivada",
+  "auditActionAccessRevoked": "Acceso revocado",
+  "auditActionUserCreated": "Usuario creado",
+  "auditActionPasswordReset": "Contraseña restablecida",
+  "auditActionLicenseUpdated": "Licencia modificada",
+  "auditActionLicenseExpired": "Licencia vencida",
+  "auditActionOther": "Acción registrada"
 }
