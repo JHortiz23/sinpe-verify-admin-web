@@ -44,6 +44,10 @@ extension AppColorScheme on ColorScheme {
   Color get textSubtle => AppTheme.textSubtle;
   Color get borderStrong => AppTheme.borderStrong;
   Color get primaryHover => AppTheme.primaryHover;
+  Color get borderHover => AppTheme.borderHover;
+  Color get rowHover => AppTheme.rowHover;
+  Color get overlayBarrier => AppTheme.overlayBarrier;
+  Color get toastBg => AppTheme.toastBg;
   Color get successDot => AppTheme.successDot;
   Color get warningDot => AppTheme.warningDot;
   Color get dangerDot => AppTheme.dangerDot;
@@ -58,27 +62,29 @@ class AppTheme {
   // Base
   static const Color bg = Color(0xFFF7F8F6); // Fondo general
   static const Color surface = Color(0xFFFFFFFF); // Tarjetas, tablas, modales
-  static const Color primary = Color(
-    0xFF426B62,
-  ); // Acciones principales, ítem activo
+  /// Acciones principales, ítem activo
+  static const Color primary = Color(0xFF426B62);
   static const Color text = Color(0xFF26332F); // Texto principal
-  static const Color textMuted = Color(
-    0xFF87918C,
-  ); // Texto secundario, etiquetas
+  /// Texto secundario, etiquetas
+  static const Color textMuted = Color(0xFF87918C);
   static const Color border = Color(0xFFE8ECE9); // Bordes y divisores
   // Tomados del prototipo (no están en el SPEC):
-  static const Color textSubtle = Color(
-    0xFF5E6964,
-  ); // Texto secundario sobre blanco (.mu)
-  static const Color borderStrong = Color(
-    0xFFD5DBD7,
-  ); // Borde de botones secundarios
-  static const Color primaryHover = Color(
-    0xFFEEF4F2,
-  ); // Hover de botones de texto verdes
-  static const Color brandPanel = Color(
-    0xFFE7EFEC,
-  ); // Panel de marca (login). Tomado del prototipo
+  /// Texto secundario sobre blanco (.mu)
+  static const Color textSubtle = Color(0xFF5E6964);
+  /// Borde de botones secundarios
+  static const Color borderStrong = Color(0xFFD5DBD7);
+  /// Hover de botones de texto verdes
+  static const Color primaryHover = Color(0xFFEEF4F2);
+  /// Borde de chips con el mouse encima
+  static const Color borderHover = Color(0xFFC9D1CC);
+  /// Fila de tabla con el mouse encima
+  static const Color rowHover = Color(0xFFFAFBFA);
+  /// Fondo detrás de los diálogos: rgba(38,51,47,.38)
+  static const Color overlayBarrier = Color(0x6126332F);
+  /// Avisos breves (toasts)
+  static const Color toastBg = Color(0xFF26332F);
+  /// Panel de marca (login). Tomado del prototipo
+  static const Color brandPanel = Color(0xFFE7EFEC);
 
   // Estados de transacción
   static const Color successBg = Color(0xFFDDF3E5); // Verificado
@@ -109,17 +115,15 @@ class AppTheme {
 
   // Panel Super Admin
   static const Color adminSidebar = Color(0xFF1C2422);
-  static const Color adminSidebarActive = Color(
-    0xFF2E3B37,
-  ); // Ítem activo y bordes
+  /// Ítem activo y bordes
+  static const Color adminSidebarActive = Color(0xFF2E3B37);
   static const Color adminSidebarHover = Color(0xFF26302D);
   static const Color adminSidebarText = Color(0xFFC8D0CC);
   static const Color adminSidebarTextStrong = Color(0xFFE8ECEA);
   static const Color adminSidebarSectionText = Color(0xFF8E9A95);
   static const Color adminSidebarMuted = Color(0xFFA3ADA8);
-  static const Color adminAccent = Color(
-    0xFFF2C66B,
-  ); // Etiqueta ADMIN y contadores
+  /// Etiqueta ADMIN y contadores
+  static const Color adminAccent = Color(0xFFF2C66B);
   static const Color adminLogoBg = Color(0xFF7FB3A6);
 
   // Capas flotantes (menús desplegables). Tomado del prototipo: rgba(20,30,27,.14)
@@ -208,6 +212,9 @@ class AppTheme {
     return ThemeData(
       colorScheme: colorScheme,
       scaffoldBackgroundColor: bg,
+      // En escritorio Flutter usa densidad compacta (botones 8 px más bajos).
+      // Se fija la estándar para respetar los altos del diseño (36 / 44 px).
+      visualDensity: VisualDensity.standard,
       textTheme: textTheme,
       dividerTheme: const DividerThemeData(
         color: border,

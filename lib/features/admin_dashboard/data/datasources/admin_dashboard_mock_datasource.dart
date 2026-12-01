@@ -57,7 +57,7 @@ class AdminDashboardMockDataSource implements AdminDashboardDataSource {
       'follow_ups': [
         {
           'type': 'license_expiring',
-          'company_id': 'co-0142',
+          'company_id': 'co-05',
           'company_name': 'Café Montaña',
           'license_plan': 'enterprise',
           'license_ends_at': inDays(12),
@@ -65,7 +65,7 @@ class AdminDashboardMockDataSource implements AdminDashboardDataSource {
         },
         {
           'type': 'license_expiring',
-          'company_id': 'co-0157',
+          'company_id': 'co-06',
           'company_name': 'Salón Bella Vista',
           'license_plan': 'basic',
           'license_ends_at': inDays(28),
@@ -73,19 +73,19 @@ class AdminDashboardMockDataSource implements AdminDashboardDataSource {
         },
         {
           'type': 'bank_connection',
-          'company_id': 'co-0133',
+          'company_id': 'co-04',
           'company_name': 'Farmacia San Rafael',
           'bank_status': 'expired',
         },
         {
           'type': 'bank_connection',
-          'company_id': 'co-0142',
+          'company_id': 'co-05',
           'company_name': 'Café Montaña',
           'bank_status': 'sync_error',
         },
         {
           'type': 'license_inactive',
-          'company_id': 'co-0133',
+          'company_id': 'co-04',
           'company_name': 'Farmacia San Rafael',
           'license_status': 'expired',
         },

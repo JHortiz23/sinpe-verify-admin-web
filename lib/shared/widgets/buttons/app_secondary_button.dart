@@ -5,6 +5,9 @@ import 'package:sinpe_verify_admin_web/application/theme/theme.dart';
 ///
 /// [small] = 36 px de alto y texto de 13 px (acciones dentro de filas y
 /// tarjetas). Normal = 44 px.
+///
+/// [destructive]: texto rojo y borde rojo suave (ej. "Suspender"). La acción
+/// igual debe pedir confirmación.
 class AppSecondaryButton extends StatelessWidget {
   const AppSecondaryButton({
     super.key,
@@ -12,12 +15,14 @@ class AppSecondaryButton extends StatelessWidget {
     required this.onPressed,
     this.icon,
     this.small = false,
+    this.destructive = false,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
   final bool small;
+  final bool destructive;
 
   @override
   Widget build(BuildContext context) {
@@ -28,15 +33,21 @@ class AppSecondaryButton extends StatelessWidget {
         padding: WidgetStatePropertyAll(
           EdgeInsets.symmetric(horizontal: small ? 12 : 16),
         ),
-        foregroundColor: const WidgetStatePropertyAll(AppTheme.text),
+        foregroundColor: WidgetStatePropertyAll(
+          destructive ? AppTheme.alertFg : AppTheme.text,
+        ),
         backgroundColor: const WidgetStatePropertyAll(AppTheme.surface),
         overlayColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.pressed)
+          (states) => destructive
+              ? AppTheme.dangerSurface
+              : states.contains(WidgetState.pressed)
               ? AppTheme.border
               : AppTheme.menuHover,
         ),
-        side: const WidgetStatePropertyAll(
-          BorderSide(color: AppTheme.borderStrong),
+        side: WidgetStatePropertyAll(
+          BorderSide(
+            color: destructive ? AppTheme.dangerBorder : AppTheme.borderStrong,
+          ),
         ),
         textStyle: WidgetStatePropertyAll(
           AppText.button.copyWith(fontSize: small ? 13 : 14),

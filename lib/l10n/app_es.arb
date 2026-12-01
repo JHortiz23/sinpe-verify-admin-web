@@ -135,10 +135,6 @@
       }
     }
   },
-  "adminDashboardBankExpired": "autorización vencida",
-  "adminDashboardBankDisconnected": "desconectada",
-  "adminDashboardBankSyncError": "error de sincronización",
-  "adminDashboardBankNotConnected": "sin conectar",
   "adminDashboardActivityTitle": "Actividad reciente",
   "adminDashboardActivityViewAudit": "Ver auditoría",
   "adminDashboardActivityEmpty": "Todavía no hay actividad registrada.",
@@ -159,5 +155,198 @@
   "auditActionPasswordReset": "Contraseña restablecida",
   "auditActionLicenseUpdated": "Licencia modificada",
   "auditActionLicenseExpired": "Licencia vencida",
-  "auditActionOther": "Acción registrada"
+  "auditActionOther": "Acción registrada",
+  "commonCancel": "Cancelar",
+  "commonLicenseStatusActive": "Activa",
+  "commonLicenseStatusSuspended": "Suspendida",
+  "commonLicenseStatusExpired": "Vencida",
+  "commonLicenseStatusCancelled": "Cancelada",
+  "commonBankConnected": "Conectada",
+  "commonBankSyncError": "Error de sincronización",
+  "commonBankExpired": "Autorización vencida",
+  "commonBankDisconnected": "Desconectada",
+  "commonBankNotConnected": "Sin conectar",
+  "commonRelativeNow": "Ahora",
+  "commonRelativeMinutes": "Hace {minutes} min",
+  "@commonRelativeMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "commonRelativeToday": "Hoy {time}",
+  "@commonRelativeToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "commonRelativeYesterday": "Ayer {time}",
+  "@commonRelativeYesterday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "companiesTitle": "Compañías",
+  "companiesCount": "{count, plural, =1{1 compañía} other{{count} compañías}}",
+  "@companiesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companiesActiveCount": "{count, plural, =1{1 activa} other{{count} activas}}",
+  "@companiesActiveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companiesCreate": "Crear compañía",
+  "companiesFilterLabel": "Filtrar por estado",
+  "companiesFilterAll": "Todas",
+  "companiesFilterActive": "Activas",
+  "companiesFilterSuspended": "Suspendidas",
+  "companiesSearchChip": "Búsqueda: {query}",
+  "@companiesSearchChip": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "companiesColumnCompany": "Compañía",
+  "companiesColumnId": "ID",
+  "companiesColumnStatus": "Estado",
+  "companiesColumnLicense": "Licencia",
+  "companiesColumnExpires": "Vence",
+  "companiesColumnUsers": "Usuarios",
+  "companiesColumnBank": "Conexión bancaria",
+  "companiesColumnActivity": "Actividad",
+  "companiesColumnActions": "Acciones",
+  "companiesStatusActive": "Activa",
+  "companiesStatusSuspended": "Suspendida",
+  "companiesLicenseExpiresIn": "{days, plural, =0{Vence hoy} =1{Vence en 1 día} other{Vence en {days} días}}",
+  "@companiesLicenseExpiresIn": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "companiesBankLocations": "{count} locales",
+  "@companiesBankLocations": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companiesUsersCount": "{count, plural, =1{1 usuario} other{{count} usuarios}}",
+  "@companiesUsersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companiesNoActivity": "Sin actividad",
+  "companiesActionView": "Ver",
+  "companiesActionSuspend": "Suspender",
+  "companiesActionReactivate": "Reactivar",
+  "companiesActionRevoke": "Revocar accesos",
+  "companiesMoreActions": "Más acciones",
+  "companiesSuspendTitle": "¿Suspender {name}?",
+  "@companiesSuspendTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companiesSuspendBody": "{count, plural, =0{Nadie de {name} podrá ingresar. La verificación de SINPES se detiene hasta que la reactivés. Los datos se conservan.} =1{El usuario de {name} perderá acceso de inmediato. La verificación de SINPES se detiene hasta que la reactivés. Los datos se conservan.} other{Los {count} usuarios de {name} perderán acceso de inmediato. La verificación de SINPES se detiene hasta que la reactivés. Los datos se conservan.}}",
+  "@companiesSuspendBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companiesSuspendConfirm": "Suspender compañía",
+  "companiesReactivateTitle": "¿Reactivar {name}?",
+  "@companiesReactivateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companiesReactivateBody": "{count, plural, =0{La compañía podrá volver a operar y se reanuda el monitoreo de SINPES.} =1{Su usuario podrá volver a ingresar y se reanuda el monitoreo de SINPES.} other{Sus {count} usuarios podrán volver a ingresar y se reanuda el monitoreo de SINPES.}}",
+  "@companiesReactivateBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companiesReactivateConfirm": "Reactivar compañía",
+  "companiesRevokeTitle": "¿Revocar los accesos de {name}?",
+  "@companiesRevokeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companiesRevokeBody": "{count, plural, =1{El usuario de {name} cerrará sesión de inmediato en todos sus dispositivos y deberá volver a ingresar.} other{Los {count} usuarios de {name} cerrarán sesión de inmediato en todos sus dispositivos y deberán volver a ingresar.}}",
+  "@companiesRevokeBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companiesRevokeConfirm": "Revocar accesos",
+  "companiesSuspended": "{name} fue suspendida.",
+  "@companiesSuspended": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companiesReactivated": "{name} fue reactivada.",
+  "@companiesReactivated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companiesRevoked": "{count, plural, =0{{name} no tenía sesiones abiertas.} =1{Se cerró la sesión de 1 usuario de {name}.} other{Se cerraron las sesiones de {count} usuarios de {name}.}}",
+  "@companiesRevoked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companiesActionError": "No pudimos completar la acción. Intentá de nuevo.",
+  "companiesEmpty": "No hay compañías con estos filtros.",
+  "companiesLoadError": "No pudimos cargar las compañías. Revisá tu conexión e intentá de nuevo."
 }

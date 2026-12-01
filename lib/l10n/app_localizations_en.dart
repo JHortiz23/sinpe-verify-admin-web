@@ -317,18 +317,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get adminDashboardBankExpired => 'authorization expired';
-
-  @override
-  String get adminDashboardBankDisconnected => 'disconnected';
-
-  @override
-  String get adminDashboardBankSyncError => 'sync error';
-
-  @override
-  String get adminDashboardBankNotConnected => 'not connected';
-
-  @override
   String get adminDashboardActivityTitle => 'Recent activity';
 
   @override
@@ -371,4 +359,267 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get auditActionOther => 'Action recorded';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get commonLicenseStatusActive => 'Active';
+
+  @override
+  String get commonLicenseStatusSuspended => 'Suspended';
+
+  @override
+  String get commonLicenseStatusExpired => 'Expired';
+
+  @override
+  String get commonLicenseStatusCancelled => 'Cancelled';
+
+  @override
+  String get commonBankConnected => 'Connected';
+
+  @override
+  String get commonBankSyncError => 'Sync error';
+
+  @override
+  String get commonBankExpired => 'Authorization expired';
+
+  @override
+  String get commonBankDisconnected => 'Disconnected';
+
+  @override
+  String get commonBankNotConnected => 'Not connected';
+
+  @override
+  String get commonRelativeNow => 'Now';
+
+  @override
+  String commonRelativeMinutes(int minutes) {
+    return '$minutes min ago';
+  }
+
+  @override
+  String commonRelativeToday(String time) {
+    return 'Today $time';
+  }
+
+  @override
+  String commonRelativeYesterday(String time) {
+    return 'Yesterday $time';
+  }
+
+  @override
+  String get companiesTitle => 'Companies';
+
+  @override
+  String companiesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count companies',
+      one: '1 company',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String companiesActiveCount(int count) {
+    return '$count active';
+  }
+
+  @override
+  String get companiesCreate => 'Create company';
+
+  @override
+  String get companiesFilterLabel => 'Filter by status';
+
+  @override
+  String get companiesFilterAll => 'All';
+
+  @override
+  String get companiesFilterActive => 'Active';
+
+  @override
+  String get companiesFilterSuspended => 'Suspended';
+
+  @override
+  String companiesSearchChip(String query) {
+    return 'Search: $query';
+  }
+
+  @override
+  String get companiesColumnCompany => 'Company';
+
+  @override
+  String get companiesColumnId => 'ID';
+
+  @override
+  String get companiesColumnStatus => 'Status';
+
+  @override
+  String get companiesColumnLicense => 'License';
+
+  @override
+  String get companiesColumnExpires => 'Expires';
+
+  @override
+  String get companiesColumnUsers => 'Users';
+
+  @override
+  String get companiesColumnBank => 'Bank connection';
+
+  @override
+  String get companiesColumnActivity => 'Activity';
+
+  @override
+  String get companiesColumnActions => 'Actions';
+
+  @override
+  String get companiesStatusActive => 'Active';
+
+  @override
+  String get companiesStatusSuspended => 'Suspended';
+
+  @override
+  String companiesLicenseExpiresIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Expires in $days days',
+      one: 'Expires in 1 day',
+      zero: 'Expires today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String companiesBankLocations(int count) {
+    return '$count locations';
+  }
+
+  @override
+  String companiesUsersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count users',
+      one: '1 user',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get companiesNoActivity => 'No activity';
+
+  @override
+  String get companiesActionView => 'View';
+
+  @override
+  String get companiesActionSuspend => 'Suspend';
+
+  @override
+  String get companiesActionReactivate => 'Reactivate';
+
+  @override
+  String get companiesActionRevoke => 'Revoke access';
+
+  @override
+  String get companiesMoreActions => 'More actions';
+
+  @override
+  String companiesSuspendTitle(String name) {
+    return 'Suspend $name?';
+  }
+
+  @override
+  String companiesSuspendBody(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The $count users at $name will lose access immediately. SINPE verification stops until you reactivate it. Data is kept.',
+      one:
+          'The user at $name will lose access immediately. SINPE verification stops until you reactivate it. Data is kept.',
+      zero:
+          'No one at $name will be able to sign in. SINPE verification stops until you reactivate it. Data is kept.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get companiesSuspendConfirm => 'Suspend company';
+
+  @override
+  String companiesReactivateTitle(String name) {
+    return 'Reactivate $name?';
+  }
+
+  @override
+  String companiesReactivateBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Its $count users can sign in again and SINPE monitoring resumes.',
+      one: 'Its user can sign in again and SINPE monitoring resumes.',
+      zero: 'The company can operate again and SINPE monitoring resumes.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get companiesReactivateConfirm => 'Reactivate company';
+
+  @override
+  String companiesRevokeTitle(String name) {
+    return 'Revoke access for $name?';
+  }
+
+  @override
+  String companiesRevokeBody(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The $count users at $name will be signed out immediately on every device and must sign in again.',
+      one:
+          'The user at $name will be signed out immediately on every device and must sign in again.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get companiesRevokeConfirm => 'Revoke access';
+
+  @override
+  String companiesSuspended(String name) {
+    return '$name was suspended.';
+  }
+
+  @override
+  String companiesReactivated(String name) {
+    return '$name was reactivated.';
+  }
+
+  @override
+  String companiesRevoked(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Signed out $count users at $name.',
+      one: 'Signed out 1 user at $name.',
+      zero: '$name had no open sessions.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get companiesActionError =>
+      'We couldn\'t complete the action. Try again.';
+
+  @override
+  String get companiesEmpty => 'No companies match these filters.';
+
+  @override
+  String get companiesLoadError =>
+      'We couldn\'t load the companies. Check your connection and try again.';
 }

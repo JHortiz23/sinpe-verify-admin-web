@@ -125,6 +125,8 @@ Al crear una pantalla, separar sus piezas en widgets; la página solo compone y 
 - Si un widget de feature empieza a necesitarse en otra feature, se mueve a `shared/widgets/` (no se duplica).
 - Los widgets compartidos no dependen de ninguna feature.
 
+Textos compartidos de valores de dominio (plan y estado de licencia, estado bancario, fechas relativas "Hace 3 min" / "Ayer 12:00"): `AppLabels` (`shared/labels/app_labels.dart`). Enums usados por varias features (`LicensePlan`, `LicenseStatus`, `BankConnectionStatus`) viven en `core/entities/`.
+
 Widgets compartidos existentes:
 | Widget | Archivo | Uso |
 | --- | --- | --- |
@@ -141,10 +143,16 @@ Widgets compartidos existentes:
 | `AppResponsiveGrid` | `shared/widgets/layout/app_responsive_grid.dart` | Grilla de columnas automáticas por ancho mínimo, filas de igual alto |
 | `AppStatCard` | `shared/widgets/display/app_stat_card.dart` | Tarjeta de métrica (neutral / warning / danger), opcionalmente tocable |
 | `AppStatusDot` | `shared/widgets/display/app_status_dot.dart` | Punto de color junto a un texto de estado |
-| `AppSecondaryButton` | `shared/widgets/buttons/app_secondary_button.dart` | Botón blanco con borde (`small`: 36 px) |
+| `AppSecondaryButton` | `shared/widgets/buttons/app_secondary_button.dart` | Botón blanco con borde (`small`: 36 px, `destructive`: rojo) |
 | `AppLinkButton` | `shared/widgets/buttons/app_link_button.dart` | Botón de texto verde con flecha ("Ver auditoría →") |
 | `AppEmptyState` | `shared/widgets/feedback/app_empty_state.dart` | Mensaje de lista vacía |
 | `AppLoadError` | `shared/widgets/feedback/app_load_error.dart` | Error al cargar una pantalla con "Reintentar" |
+| `AppStatusPill` | `shared/widgets/display/app_status_pill.dart` | Pastilla de estado (success / warning / danger / neutral), ícono opcional |
+| `AppBankStatus` | `shared/widgets/display/app_bank_status.dart` | Punto + estado de la conexión bancaria |
+| `AppFilterChips` | `shared/widgets/inputs/app_filter_chips.dart` | Filtros de selección única en pastillas ("Todas", "Activas"…) |
+| `AppConfirmDialog` | `shared/widgets/feedback/app_confirm_dialog.dart` | Confirmación con consecuencia concreta (`destructive` = botón rojo) |
+| `AppToast` | `shared/widgets/feedback/app_toast.dart` | Aviso breve oscuro tras una acción |
+| `AppOverflowMenuButton` | `shared/widgets/navigation/app_overflow_menu_button.dart` | Botón "⋯" con acciones secundarias |
 | `AppSearchField` | `shared/widgets/inputs/app_search_field.dart` | Buscador de 40 px con lupa y botón para limpiar |
 | `AppTopBar` | `shared/widgets/layout/app_top_bar.dart` | Barra superior blanca (64 px, borde inferior) |
 | `AppUserMenuButton` | `shared/widgets/navigation/app_user_menu_button.dart` | Avatar + nombre y rol con menú desplegable de perfil |
@@ -241,6 +249,8 @@ Ninguna pantalla se entrega solo en su estado feliz: **carga, vacío, error y co
 - Contenido de lectura y formularios con ancho máximo (ej. 440 px para formularios) y centrado en pantallas grandes.
 - Toda pantalla debe poder desplazarse si el alto no alcanza (pantallas bajas, teclado abierto). Usar `SafeArea` donde aplique.
 - Tablas densas: en móvil se transforman en listas o tarjetas, o se desplazan horizontalmente dentro de su contenedor; la página nunca se desborda.
+  - Patrón de referencia: `CompaniesPage`. Según el ancho del **contenido** (no de la pantalla): tabla completa → tabla con acciones secundarias en "⋯" → tarjetas en grilla.
+- El tema fija `VisualDensity.standard`: en escritorio Flutter usaría la compacta y los botones quedarían 8 px más bajos que en el diseño. No cambiarlo por widget.
 - Áreas táctiles de al menos 40×40 px en móvil.
 - **Sin overflows** (franjas amarillas/negras) en ningún tamaño. Antes de dar una pantalla por terminada, revisarla al menos a 360, 768, 1024 y 1440 px de ancho.
 
@@ -292,7 +302,7 @@ Rutas existentes (las del menú muestran `SideMenuModulePlaceholder` hasta que e
 | `reports` | `/reports` | placeholder | Admin, Empleado con `perm_reports` |
 | `settings` | `/settings` | placeholder | Admin, Empleado |
 | `adminDashboard` | `/admin/dashboard` | `AdminDashboardPage` | Super Admin |
-| `adminCompanies` | `/admin/companies` | placeholder | Super Admin |
+| `adminCompanies` | `/admin/companies?status=active\|suspended&q=` | `CompaniesPage` | Super Admin |
 | `adminCompanyCreate` | `/admin/companies/new` | placeholder | Super Admin |
 | `adminCompanyDetail` | `/admin/companies/:companyId?tab=license\|bank_connections` | placeholder | Super Admin |
 | `adminUsers` | `/admin/users` | placeholder | Super Admin |

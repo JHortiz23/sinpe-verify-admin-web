@@ -1,45 +1,5 @@
-/// Planes de licencia (`licenses.plan`).
-enum LicensePlan {
-  basic,
-  pro,
-  enterprise;
-
-  static LicensePlan? fromDb(String? value) => switch (value) {
-    'basic' => LicensePlan.basic,
-    'pro' => LicensePlan.pro,
-    'enterprise' => LicensePlan.enterprise,
-    _ => null,
-  };
-}
-
-/// Estados de licencia que impiden el ingreso (`licenses.status`).
-enum InactiveLicenseStatus {
-  expired,
-  cancelled;
-
-  static InactiveLicenseStatus? fromDb(String? value) => switch (value) {
-    'expired' => InactiveLicenseStatus.expired,
-    'cancelled' => InactiveLicenseStatus.cancelled,
-    _ => null,
-  };
-}
-
-/// Estados de una conexión bancaria con problemas (`bank_connections.status`,
-/// más `not_connected` cuando el local no tiene conexión activa).
-enum BankConnectionIssue {
-  expired,
-  disconnected,
-  syncError,
-  notConnected;
-
-  static BankConnectionIssue? fromDb(String? value) => switch (value) {
-    'expired' => BankConnectionIssue.expired,
-    'disconnected' => BankConnectionIssue.disconnected,
-    'sync_error' => BankConnectionIssue.syncError,
-    'not_connected' => BankConnectionIssue.notConnected,
-    _ => null,
-  };
-}
+import 'package:sinpe_verify_admin_web/core/entities/bank_connection_status.dart';
+import 'package:sinpe_verify_admin_web/core/entities/license.dart';
 
 /// Qué tan urgente es un seguimiento: define el color del indicador.
 enum FollowUpSeverity { warning, critical }
@@ -75,7 +35,8 @@ class LicenseExpiringFollowUp extends FollowUpEntity {
 
 /// Licencia vencida o cancelada: los usuarios de la compañía no pueden ingresar.
 class LicenseInactiveFollowUp extends FollowUpEntity {
-  final InactiveLicenseStatus status;
+  /// `expired` o `cancelled`.
+  final LicenseStatus status;
 
   const LicenseInactiveFollowUp({
     required super.companyId,
@@ -89,7 +50,7 @@ class LicenseInactiveFollowUp extends FollowUpEntity {
 
 /// Conexión bancaria con problemas: los pagos de ese local no se verifican.
 class BankConnectionFollowUp extends FollowUpEntity {
-  final BankConnectionIssue issue;
+  final BankConnectionStatus issue;
 
   const BankConnectionFollowUp({
     required super.companyId,
@@ -97,9 +58,7 @@ class BankConnectionFollowUp extends FollowUpEntity {
     required this.issue,
   });
 
-  /// Un error de sincronización puede resolverse solo; lo demás requiere acción.
   @override
-  FollowUpSeverity get severity => issue == BankConnectionIssue.syncError
-      ? FollowUpSeverity.warning
-      : FollowUpSeverity.critical;
+  FollowUpSeverity get severity =>
+      issue.isCritical ? FollowUpSeverity.critical : FollowUpSeverity.warning;
 }

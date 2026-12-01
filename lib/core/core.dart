@@ -2,6 +2,8 @@
 
 // Entities
 export 'entities/app_user.dart';
+export 'entities/bank_connection_status.dart';
+export 'entities/license.dart';
 // Session
 export 'session/app_session.dart';
 // Utils

@@ -654,30 +654,6 @@ abstract class AppLocalizations {
   /// **'Conexión bancaria: {status}'**
   String adminDashboardFollowUpBank(String status);
 
-  /// No description provided for @adminDashboardBankExpired.
-  ///
-  /// In es, this message translates to:
-  /// **'autorización vencida'**
-  String get adminDashboardBankExpired;
-
-  /// No description provided for @adminDashboardBankDisconnected.
-  ///
-  /// In es, this message translates to:
-  /// **'desconectada'**
-  String get adminDashboardBankDisconnected;
-
-  /// No description provided for @adminDashboardBankSyncError.
-  ///
-  /// In es, this message translates to:
-  /// **'error de sincronización'**
-  String get adminDashboardBankSyncError;
-
-  /// No description provided for @adminDashboardBankNotConnected.
-  ///
-  /// In es, this message translates to:
-  /// **'sin conectar'**
-  String get adminDashboardBankNotConnected;
-
   /// No description provided for @adminDashboardActivityTitle.
   ///
   /// In es, this message translates to:
@@ -761,6 +737,354 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Acción registrada'**
   String get auditActionOther;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get commonCancel;
+
+  /// No description provided for @commonLicenseStatusActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Activa'**
+  String get commonLicenseStatusActive;
+
+  /// No description provided for @commonLicenseStatusSuspended.
+  ///
+  /// In es, this message translates to:
+  /// **'Suspendida'**
+  String get commonLicenseStatusSuspended;
+
+  /// No description provided for @commonLicenseStatusExpired.
+  ///
+  /// In es, this message translates to:
+  /// **'Vencida'**
+  String get commonLicenseStatusExpired;
+
+  /// No description provided for @commonLicenseStatusCancelled.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelada'**
+  String get commonLicenseStatusCancelled;
+
+  /// No description provided for @commonBankConnected.
+  ///
+  /// In es, this message translates to:
+  /// **'Conectada'**
+  String get commonBankConnected;
+
+  /// No description provided for @commonBankSyncError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error de sincronización'**
+  String get commonBankSyncError;
+
+  /// No description provided for @commonBankExpired.
+  ///
+  /// In es, this message translates to:
+  /// **'Autorización vencida'**
+  String get commonBankExpired;
+
+  /// No description provided for @commonBankDisconnected.
+  ///
+  /// In es, this message translates to:
+  /// **'Desconectada'**
+  String get commonBankDisconnected;
+
+  /// No description provided for @commonBankNotConnected.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin conectar'**
+  String get commonBankNotConnected;
+
+  /// No description provided for @commonRelativeNow.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahora'**
+  String get commonRelativeNow;
+
+  /// No description provided for @commonRelativeMinutes.
+  ///
+  /// In es, this message translates to:
+  /// **'Hace {minutes} min'**
+  String commonRelativeMinutes(int minutes);
+
+  /// No description provided for @commonRelativeToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy {time}'**
+  String commonRelativeToday(String time);
+
+  /// No description provided for @commonRelativeYesterday.
+  ///
+  /// In es, this message translates to:
+  /// **'Ayer {time}'**
+  String commonRelativeYesterday(String time);
+
+  /// No description provided for @companiesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Compañías'**
+  String get companiesTitle;
+
+  /// No description provided for @companiesCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 compañía} other{{count} compañías}}'**
+  String companiesCount(int count);
+
+  /// No description provided for @companiesActiveCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 activa} other{{count} activas}}'**
+  String companiesActiveCount(int count);
+
+  /// No description provided for @companiesCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear compañía'**
+  String get companiesCreate;
+
+  /// No description provided for @companiesFilterLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Filtrar por estado'**
+  String get companiesFilterLabel;
+
+  /// No description provided for @companiesFilterAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas'**
+  String get companiesFilterAll;
+
+  /// No description provided for @companiesFilterActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Activas'**
+  String get companiesFilterActive;
+
+  /// No description provided for @companiesFilterSuspended.
+  ///
+  /// In es, this message translates to:
+  /// **'Suspendidas'**
+  String get companiesFilterSuspended;
+
+  /// No description provided for @companiesSearchChip.
+  ///
+  /// In es, this message translates to:
+  /// **'Búsqueda: {query}'**
+  String companiesSearchChip(String query);
+
+  /// No description provided for @companiesColumnCompany.
+  ///
+  /// In es, this message translates to:
+  /// **'Compañía'**
+  String get companiesColumnCompany;
+
+  /// No description provided for @companiesColumnId.
+  ///
+  /// In es, this message translates to:
+  /// **'ID'**
+  String get companiesColumnId;
+
+  /// No description provided for @companiesColumnStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'Estado'**
+  String get companiesColumnStatus;
+
+  /// No description provided for @companiesColumnLicense.
+  ///
+  /// In es, this message translates to:
+  /// **'Licencia'**
+  String get companiesColumnLicense;
+
+  /// No description provided for @companiesColumnExpires.
+  ///
+  /// In es, this message translates to:
+  /// **'Vence'**
+  String get companiesColumnExpires;
+
+  /// No description provided for @companiesColumnUsers.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuarios'**
+  String get companiesColumnUsers;
+
+  /// No description provided for @companiesColumnBank.
+  ///
+  /// In es, this message translates to:
+  /// **'Conexión bancaria'**
+  String get companiesColumnBank;
+
+  /// No description provided for @companiesColumnActivity.
+  ///
+  /// In es, this message translates to:
+  /// **'Actividad'**
+  String get companiesColumnActivity;
+
+  /// No description provided for @companiesColumnActions.
+  ///
+  /// In es, this message translates to:
+  /// **'Acciones'**
+  String get companiesColumnActions;
+
+  /// No description provided for @companiesStatusActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Activa'**
+  String get companiesStatusActive;
+
+  /// No description provided for @companiesStatusSuspended.
+  ///
+  /// In es, this message translates to:
+  /// **'Suspendida'**
+  String get companiesStatusSuspended;
+
+  /// No description provided for @companiesLicenseExpiresIn.
+  ///
+  /// In es, this message translates to:
+  /// **'{days, plural, =0{Vence hoy} =1{Vence en 1 día} other{Vence en {days} días}}'**
+  String companiesLicenseExpiresIn(int days);
+
+  /// No description provided for @companiesBankLocations.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} locales'**
+  String companiesBankLocations(int count);
+
+  /// No description provided for @companiesUsersCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 usuario} other{{count} usuarios}}'**
+  String companiesUsersCount(int count);
+
+  /// No description provided for @companiesNoActivity.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin actividad'**
+  String get companiesNoActivity;
+
+  /// No description provided for @companiesActionView.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver'**
+  String get companiesActionView;
+
+  /// No description provided for @companiesActionSuspend.
+  ///
+  /// In es, this message translates to:
+  /// **'Suspender'**
+  String get companiesActionSuspend;
+
+  /// No description provided for @companiesActionReactivate.
+  ///
+  /// In es, this message translates to:
+  /// **'Reactivar'**
+  String get companiesActionReactivate;
+
+  /// No description provided for @companiesActionRevoke.
+  ///
+  /// In es, this message translates to:
+  /// **'Revocar accesos'**
+  String get companiesActionRevoke;
+
+  /// No description provided for @companiesMoreActions.
+  ///
+  /// In es, this message translates to:
+  /// **'Más acciones'**
+  String get companiesMoreActions;
+
+  /// No description provided for @companiesSuspendTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Suspender {name}?'**
+  String companiesSuspendTitle(String name);
+
+  /// No description provided for @companiesSuspendBody.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Nadie de {name} podrá ingresar. La verificación de SINPES se detiene hasta que la reactivés. Los datos se conservan.} =1{El usuario de {name} perderá acceso de inmediato. La verificación de SINPES se detiene hasta que la reactivés. Los datos se conservan.} other{Los {count} usuarios de {name} perderán acceso de inmediato. La verificación de SINPES se detiene hasta que la reactivés. Los datos se conservan.}}'**
+  String companiesSuspendBody(int count, String name);
+
+  /// No description provided for @companiesSuspendConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Suspender compañía'**
+  String get companiesSuspendConfirm;
+
+  /// No description provided for @companiesReactivateTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Reactivar {name}?'**
+  String companiesReactivateTitle(String name);
+
+  /// No description provided for @companiesReactivateBody.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{La compañía podrá volver a operar y se reanuda el monitoreo de SINPES.} =1{Su usuario podrá volver a ingresar y se reanuda el monitoreo de SINPES.} other{Sus {count} usuarios podrán volver a ingresar y se reanuda el monitoreo de SINPES.}}'**
+  String companiesReactivateBody(int count);
+
+  /// No description provided for @companiesReactivateConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Reactivar compañía'**
+  String get companiesReactivateConfirm;
+
+  /// No description provided for @companiesRevokeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Revocar los accesos de {name}?'**
+  String companiesRevokeTitle(String name);
+
+  /// No description provided for @companiesRevokeBody.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{El usuario de {name} cerrará sesión de inmediato en todos sus dispositivos y deberá volver a ingresar.} other{Los {count} usuarios de {name} cerrarán sesión de inmediato en todos sus dispositivos y deberán volver a ingresar.}}'**
+  String companiesRevokeBody(int count, String name);
+
+  /// No description provided for @companiesRevokeConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Revocar accesos'**
+  String get companiesRevokeConfirm;
+
+  /// No description provided for @companiesSuspended.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} fue suspendida.'**
+  String companiesSuspended(String name);
+
+  /// No description provided for @companiesReactivated.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} fue reactivada.'**
+  String companiesReactivated(String name);
+
+  /// No description provided for @companiesRevoked.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{{name} no tenía sesiones abiertas.} =1{Se cerró la sesión de 1 usuario de {name}.} other{Se cerraron las sesiones de {count} usuarios de {name}.}}'**
+  String companiesRevoked(int count, String name);
+
+  /// No description provided for @companiesActionError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos completar la acción. Intentá de nuevo.'**
+  String get companiesActionError;
+
+  /// No description provided for @companiesEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay compañías con estos filtros.'**
+  String get companiesEmpty;
+
+  /// No description provided for @companiesLoadError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos cargar las compañías. Revisá tu conexión e intentá de nuevo.'**
+  String get companiesLoadError;
 }
 
 class _AppLocalizationsDelegate

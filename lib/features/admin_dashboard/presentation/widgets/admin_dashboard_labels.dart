@@ -1,24 +1,12 @@
+import 'package:sinpe_verify_admin_web/core/entities/license.dart';
 import 'package:sinpe_verify_admin_web/core/utils/formatters.dart';
 import 'package:sinpe_verify_admin_web/features/admin_dashboard/domain/entities/follow_up_entity.dart';
 import 'package:sinpe_verify_admin_web/features/admin_dashboard/domain/value_objects/audit_action.dart';
 import 'package:sinpe_verify_admin_web/l10n/app_localizations.dart';
+import 'package:sinpe_verify_admin_web/shared/labels/app_labels.dart';
 
 /// Textos del dashboard que dependen de los datos (códigos → texto traducido).
 abstract final class AdminDashboardLabels {
-  static String plan(AppLocalizations l10n, LicensePlan plan) => switch (plan) {
-    LicensePlan.basic => l10n.commonLicensePlanBasic,
-    LicensePlan.pro => l10n.commonLicensePlanPro,
-    LicensePlan.enterprise => l10n.commonLicensePlanEnterprise,
-  };
-
-  static String bankIssue(AppLocalizations l10n, BankConnectionIssue issue) =>
-      switch (issue) {
-        BankConnectionIssue.expired => l10n.adminDashboardBankExpired,
-        BankConnectionIssue.disconnected => l10n.adminDashboardBankDisconnected,
-        BankConnectionIssue.syncError => l10n.adminDashboardBankSyncError,
-        BankConnectionIssue.notConnected => l10n.adminDashboardBankNotConnected,
-      };
-
   /// Segunda línea de un seguimiento (ej. "Licencia Empresa vence en 12 días · 4 dic").
   static String followUp(
     AppLocalizations l10n,
@@ -27,15 +15,15 @@ abstract final class AdminDashboardLabels {
   ) => switch (item) {
     LicenseExpiringFollowUp() => l10n.adminDashboardFollowUpLicenseExpiring(
       item.daysRemaining,
-      plan(l10n, item.plan),
+      AppLabels.licensePlan(l10n, item.plan),
       AppFormatters.shortDate(item.endsAt, locale),
     ),
-    LicenseInactiveFollowUp(status: InactiveLicenseStatus.expired) =>
-      l10n.adminDashboardFollowUpLicenseExpired,
-    LicenseInactiveFollowUp(status: InactiveLicenseStatus.cancelled) =>
+    LicenseInactiveFollowUp(status: LicenseStatus.cancelled) =>
       l10n.adminDashboardFollowUpLicenseCancelled,
+    LicenseInactiveFollowUp() => l10n.adminDashboardFollowUpLicenseExpired,
     BankConnectionFollowUp() => l10n.adminDashboardFollowUpBank(
-      bankIssue(l10n, item.issue),
+      // En medio de la frase va en minúscula: "Conexión bancaria: autorización vencida".
+      AppLabels.bankStatus(l10n, item.issue).toLowerCase(),
     ),
   };
 

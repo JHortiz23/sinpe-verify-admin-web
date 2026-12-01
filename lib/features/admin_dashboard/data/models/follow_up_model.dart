@@ -1,3 +1,5 @@
+import 'package:sinpe_verify_admin_web/core/entities/bank_connection_status.dart';
+import 'package:sinpe_verify_admin_web/core/entities/license.dart';
 import 'package:sinpe_verify_admin_web/features/admin_dashboard/domain/entities/follow_up_entity.dart';
 
 class FollowUpModel {
@@ -52,16 +54,16 @@ class FollowUpModel {
           daysRemaining: daysRemaining!,
         );
       case 'license_inactive':
-        final status = InactiveLicenseStatus.fromDb(licenseStatus);
-        if (status == null) return null;
+        final status = LicenseStatus.fromDb(licenseStatus);
+        if (status == null || !status.blocksAccess) return null;
         return LicenseInactiveFollowUp(
           companyId: companyId,
           companyName: companyName,
           status: status,
         );
       case 'bank_connection':
-        final issue = BankConnectionIssue.fromDb(bankStatus);
-        if (issue == null) return null;
+        final issue = BankConnectionStatus.fromDb(bankStatus);
+        if (issue == null || !issue.isDown) return null;
         return BankConnectionFollowUp(
           companyId: companyId,
           companyName: companyName,

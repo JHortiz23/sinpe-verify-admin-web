@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sinpe_verify_admin_web/core/entities/app_user.dart';
 import 'package:sinpe_verify_admin_web/core/session/app_session.dart';
+import 'package:sinpe_verify_admin_web/features/companies/domain/entities/company_entity.dart';
 import 'package:sinpe_verify_admin_web/features/features.dart';
 
 import 'route_names.dart';
@@ -118,10 +119,20 @@ class AppRouter {
             child: const AdminDashboardPage(),
           ),
         ),
-        _module(
-          RouteNames.adminCompanies,
-          RoutePaths.adminCompanies,
-          'company_list',
+        GoRoute(
+          name: RouteNames.adminCompanies,
+          path: RoutePaths.adminCompanies,
+          // pageKey no incluye los query params: al filtrar se actualiza la
+          // misma página en lugar de crear otra.
+          pageBuilder: (_, state) => NoTransitionPage(
+            key: state.pageKey,
+            child: CompaniesPage(
+              status: CompanyStatus.fromDb(
+                state.uri.queryParameters[RoutePaths.statusQuery],
+              ),
+              query: state.uri.queryParameters[RoutePaths.searchQuery] ?? '',
+            ),
+          ),
         ),
         _module(
           RouteNames.adminCompanyCreate,

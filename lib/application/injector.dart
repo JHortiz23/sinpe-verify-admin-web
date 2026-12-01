@@ -1,6 +1,11 @@
 import 'package:sinpe_verify_admin_web/features/admin_dashboard/data/datasources/admin_dashboard_mock_datasource.dart';
 import 'package:sinpe_verify_admin_web/features/admin_dashboard/data/repositories/admin_dashboard_repository_impl.dart';
 import 'package:sinpe_verify_admin_web/features/admin_dashboard/domain/use_cases/get_admin_dashboard_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/companies/data/datasources/companies_mock_datasource.dart';
+import 'package:sinpe_verify_admin_web/features/companies/data/repositories/companies_repository_impl.dart';
+import 'package:sinpe_verify_admin_web/features/companies/domain/use_cases/change_company_status_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/companies/domain/use_cases/get_companies_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/companies/domain/use_cases/revoke_company_access_use_case.dart';
 import 'package:sinpe_verify_admin_web/features/login/data/datasources/login_mock_datasource.dart';
 import 'package:sinpe_verify_admin_web/features/login/data/repositories/login_repository_impl.dart';
 import 'package:sinpe_verify_admin_web/features/login/domain/use_cases/login_use_case.dart';
@@ -30,4 +35,15 @@ abstract final class Injector {
       GetAdminDashboardUseCase(
         AdminDashboardRepositoryImpl(AdminDashboardMockDataSource()),
       );
+
+  // ** Compañías ** //
+  static const CompaniesRepositoryImpl _companiesRepository =
+      CompaniesRepositoryImpl(CompaniesMockDataSource());
+  static const GetCompaniesUseCase getCompaniesUseCase = GetCompaniesUseCase(
+    _companiesRepository,
+  );
+  static const ChangeCompanyStatusUseCase changeCompanyStatusUseCase =
+      ChangeCompanyStatusUseCase(_companiesRepository);
+  static const RevokeCompanyAccessUseCase revokeCompanyAccessUseCase =
+      RevokeCompanyAccessUseCase(_companiesRepository);
 }

@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sinpe_verify_admin_web/core/entities/bank_connection_status.dart';
+import 'package:sinpe_verify_admin_web/core/entities/license.dart';
 import 'package:sinpe_verify_admin_web/features/admin_dashboard/data/datasources/admin_dashboard_mock_datasource.dart';
 import 'package:sinpe_verify_admin_web/features/admin_dashboard/data/models/admin_dashboard_model.dart';
 import 'package:sinpe_verify_admin_web/features/admin_dashboard/data/repositories/admin_dashboard_repository_impl.dart';
@@ -8,7 +10,8 @@ import 'package:sinpe_verify_admin_web/features/admin_dashboard/domain/value_obj
 
 class _FailingDataSource implements AdminDashboardDataSource {
   @override
-  Future<AdminDashboardModel> getDashboard() async => throw Exception('network');
+  Future<AdminDashboardModel> getDashboard() async =>
+      throw Exception('network');
 }
 
 class _JsonDataSource implements AdminDashboardDataSource {
@@ -16,12 +19,15 @@ class _JsonDataSource implements AdminDashboardDataSource {
   final Map<String, dynamic> json;
 
   @override
-  Future<AdminDashboardModel> getDashboard() async => AdminDashboardModel.fromJson(json);
+  Future<AdminDashboardModel> getDashboard() async =>
+      AdminDashboardModel.fromJson(json);
 }
 
 void main() {
   final now = DateTime.utc(2026, 11, 30, 16, 50); // 10:50 en Costa Rica
-  final repository = AdminDashboardRepositoryImpl(AdminDashboardMockDataSource(now: () => now));
+  final repository = AdminDashboardRepositoryImpl(
+    AdminDashboardMockDataSource(now: () => now),
+  );
 
   test('convierte las métricas del mock', () async {
     final stats = (await repository.getDashboard()).stats;
@@ -43,9 +49,15 @@ void main() {
     expect(expiring.daysRemaining, 12);
     expect(expiring.severity, FollowUpSeverity.warning);
 
-    expect((items[2] as BankConnectionFollowUp).issue, BankConnectionIssue.expired);
+    expect(
+      (items[2] as BankConnectionFollowUp).issue,
+      BankConnectionStatus.expired,
+    );
     expect(items[2].severity, FollowUpSeverity.critical);
-    expect((items[3] as BankConnectionFollowUp).issue, BankConnectionIssue.syncError);
+    expect(
+      (items[3] as BankConnectionFollowUp).issue,
+      BankConnectionStatus.syncError,
+    );
     expect(items[3].severity, FollowUpSeverity.warning);
     expect(items[4], isA<LicenseInactiveFollowUp>());
     expect(items[4].severity, FollowUpSeverity.critical);
@@ -58,7 +70,9 @@ void main() {
     for (var i = 1; i < activity.length; i++) {
       expect(activity[i - 1].createdAt.isAfter(activity[i].createdAt), isTrue);
     }
-    final expired = activity.firstWhere((a) => a.action == AuditAction.licenseExpired);
+    final expired = activity.firstWhere(
+      (a) => a.action == AuditAction.licenseExpired,
+    );
     expect(expired.isSystem, isTrue);
   });
 
@@ -68,12 +82,31 @@ void main() {
         'stats': {'companies_total': 1},
         'follow_ups': [
           {'type': 'something_new', 'company_id': 'c', 'company_name': 'X'},
-          {'type': 'bank_connection', 'company_id': 'c', 'company_name': 'X', 'bank_status': 'weird'},
-          {'type': 'bank_connection', 'company_id': 'c', 'company_name': 'X', 'bank_status': 'disconnected'},
+          {
+            'type': 'bank_connection',
+            'company_id': 'c',
+            'company_name': 'X',
+            'bank_status': 'weird',
+          },
+          {
+            'type': 'bank_connection',
+            'company_id': 'c',
+            'company_name': 'X',
+            'bank_status': 'disconnected',
+          },
         ],
         'recent_activity': [
-          {'id': '1', 'action': 'NOT VALID', 'created_at': '2026-11-30T10:00:00Z'},
-          {'id': '2', 'action': 'company.renamed', 'detail': ['X'], 'created_at': '2026-11-30T10:00:00Z'},
+          {
+            'id': '1',
+            'action': 'NOT VALID',
+            'created_at': '2026-11-30T10:00:00Z',
+          },
+          {
+            'id': '2',
+            'action': 'company.renamed',
+            'detail': ['X'],
+            'created_at': '2026-11-30T10:00:00Z',
+          },
         ],
       }),
     );
