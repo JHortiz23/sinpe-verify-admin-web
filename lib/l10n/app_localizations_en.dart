@@ -195,4 +195,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sideMenuTagPhase2 => 'Phase 2';
+
+  @override
+  String get commonClearSearch => 'Clear search';
+
+  @override
+  String get sideMenuSearchCompaniesHint => 'Search companies by name or ID';
+
+  @override
+  String get sideMenuSearchCompaniesLabel => 'Search companies';
+
+  @override
+  String get sideMenuProfileMenu => 'Profile menu';
 }

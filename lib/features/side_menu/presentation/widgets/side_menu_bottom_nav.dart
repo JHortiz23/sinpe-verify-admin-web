@@ -24,6 +24,7 @@ class SideMenuBottomNav extends StatelessWidget {
     required this.onSelect,
     required this.onRetry,
     required this.onLogout,
+    this.showAccount = true,
   });
 
   /// Máximo de opciones directas; la quinta posición es "Más".
@@ -38,6 +39,10 @@ class SideMenuBottomNav extends StatelessWidget {
   final VoidCallback onRetry;
   final VoidCallback onLogout;
 
+  /// Si es falso, el menú no muestra el usuario ni "Cerrar sesión" porque
+  /// ya están en la barra superior (debe haber un solo "Cerrar sesión").
+  final bool showAccount;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -45,7 +50,10 @@ class SideMenuBottomNav extends StatelessWidget {
     const palette = SideMenuPalette.light;
 
     final all = sections.allItems;
-    final direct = all.where((i) => i.showInBottomNav).take(maxDirectItems).toList();
+    final direct = all
+        .where((i) => i.showInBottomNav)
+        .take(maxDirectItems)
+        .toList();
     final more = all.where((i) => !direct.contains(i)).toList();
     final moreIsActive = activeItem != null && more.contains(activeItem);
 
@@ -54,7 +62,11 @@ class SideMenuBottomNav extends StatelessWidget {
       content = const SizedBox.shrink();
     } else if (hasError) {
       content = Center(
-        child: SideMenuLoadError(palette: palette, onRetry: onRetry, compact: true),
+        child: SideMenuLoadError(
+          palette: palette,
+          onRetry: onRetry,
+          compact: true,
+        ),
       );
     } else {
       content = Row(
@@ -138,15 +150,17 @@ class SideMenuBottomNav extends StatelessWidget {
                         onSelect(item);
                       },
                     ),
-                  const SizedBox(height: 12),
-                  SideMenuUserCard(
-                    user: user,
-                    palette: palette,
-                    onLogout: () {
-                      close();
-                      onLogout();
-                    },
-                  ),
+                  if (showAccount) ...[
+                    const SizedBox(height: 12),
+                    SideMenuUserCard(
+                      user: user,
+                      palette: palette,
+                      onLogout: () {
+                        close();
+                        onLogout();
+                      },
+                    ),
+                  ],
                 ],
               ),
             ),

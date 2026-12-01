@@ -24,6 +24,7 @@ class SideMenuRail extends StatelessWidget {
     required this.onSelect,
     required this.onRetry,
     required this.onLogout,
+    this.showAccount = true,
   });
 
   static const double width = 76;
@@ -37,6 +38,10 @@ class SideMenuRail extends StatelessWidget {
   final VoidCallback onRetry;
   final VoidCallback onLogout;
 
+  /// Si es falso, el menú no muestra el usuario ni "Cerrar sesión" porque
+  /// ya están en la barra superior (debe haber un solo "Cerrar sesión").
+  final bool showAccount;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -46,14 +51,21 @@ class SideMenuRail extends StatelessWidget {
     if (isLoading) {
       body = SideMenuSkeleton(palette: palette, iconsOnly: true);
     } else if (hasError) {
-      body = SideMenuLoadError(palette: palette, onRetry: onRetry, compact: true);
+      body = SideMenuLoadError(
+        palette: palette,
+        onRetry: onRetry,
+        compact: true,
+      );
     } else {
       body = Column(
         children: [
           for (var i = 0; i < sections.length; i++) ...[
             if (i > 0)
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 18),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 8,
+                  horizontal: 18,
+                ),
                 child: Divider(color: palette.border, height: 1),
               ),
             for (final item in sections[i].items)
@@ -89,7 +101,10 @@ class SideMenuRail extends StatelessWidget {
                 child: user.role.isPlatform
                     ? Column(
                         children: [
-                          AppLogo.admin(adminLabel: l10n.sideMenuAdminBadge, showName: false),
+                          AppLogo.admin(
+                            adminLabel: l10n.sideMenuAdminBadge,
+                            showName: false,
+                          ),
                           const SizedBox(height: 6),
                           AppAdminBadge(label: l10n.sideMenuAdminBadge),
                         ],
@@ -97,24 +112,31 @@ class SideMenuRail extends StatelessWidget {
                     : const AppLogo(size: 32, showName: false),
               ),
               Expanded(child: SingleChildScrollView(child: body)),
-              Padding(
-                padding: const EdgeInsets.only(top: 12, bottom: 16),
-                child: Column(
-                  children: [
-                    Tooltip(
-                      message: '${user.fullName} · ${SideMenuLabels.role(l10n, user.role)}',
-                      child: AppAvatar(
-                        initials: user.initials,
-                        size: 34,
-                        backgroundColor: palette.avatarBg,
-                        foregroundColor: palette.avatarFg,
+              if (showAccount)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12, bottom: 16),
+                  child: Column(
+                    children: [
+                      Tooltip(
+                        message:
+                            '${user.fullName} · ${SideMenuLabels.role(l10n, user.role)}',
+                        child: AppAvatar(
+                          initials: user.initials,
+                          size: 34,
+                          backgroundColor: palette.avatarBg,
+                          foregroundColor: palette.avatarFg,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 6),
-                    SideMenuLogoutButton(palette: palette, onLogout: onLogout),
-                  ],
-                ),
-              ),
+                      const SizedBox(height: 6),
+                      SideMenuLogoutButton(
+                        palette: palette,
+                        onLogout: onLogout,
+                      ),
+                    ],
+                  ),
+                )
+              else
+                const SizedBox(height: 16),
             ],
           ),
         ),

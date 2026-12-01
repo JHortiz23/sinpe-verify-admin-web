@@ -66,7 +66,9 @@ class SideMenuItemTile extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: AppText.body2.copyWith(
                         color: color,
-                        fontWeight: isActive ? FontWeight.w600 : FontWeight.w400,
+                        fontWeight: isActive
+                            ? FontWeight.w600
+                            : FontWeight.w400,
                         height: 1.2,
                       ),
                     ),
@@ -81,7 +83,10 @@ class SideMenuItemTile extends StatelessWidget {
                   ],
                   if (item.tag != null) ...[
                     const SizedBox(width: 8),
-                    _Tag(text: SideMenuLabels.tag(l10n, item.tag!), palette: palette),
+                    _Tag(
+                      text: SideMenuLabels.tag(l10n, item.tag!),
+                      palette: palette,
+                    ),
                   ],
                 ],
               ),

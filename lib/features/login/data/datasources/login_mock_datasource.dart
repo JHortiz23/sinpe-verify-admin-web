@@ -21,7 +21,7 @@ class LoginMockDataSource implements LoginDataSource {
     'superadmin': {
       'id': 'u-super-1',
       'username': 'superadmin',
-      'full_name': 'Equipo SINPE VERIFY',
+      'full_name': 'Marcela Vega',
       'role': 'super_admin',
       'company_name': null,
     },

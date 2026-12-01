@@ -40,6 +40,7 @@ extension AppColorScheme on ColorScheme {
   Color get adminSidebarMuted => AppTheme.adminSidebarMuted;
   Color get adminAccent => AppTheme.adminAccent;
   Color get adminLogoBg => AppTheme.adminLogoBg;
+  Color get overlayShadow => AppTheme.overlayShadow;
 }
 
 class AppTheme {
@@ -81,6 +82,9 @@ class AppTheme {
   static const Color adminSidebarMuted = Color(0xFFA3ADA8);
   static const Color adminAccent = Color(0xFFF2C66B); // Etiqueta ADMIN y contadores
   static const Color adminLogoBg = Color(0xFF7FB3A6);
+
+  // Capas flotantes (menús desplegables). Tomado del prototipo: rgba(20,30,27,.14)
+  static const Color overlayShadow = Color(0x24141E1B);
 
   // ** Radius ** //
   static const double radiusSm = 8;

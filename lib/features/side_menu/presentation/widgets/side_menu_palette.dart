@@ -78,5 +78,6 @@ class SideMenuPalette {
     avatarFg: AppTheme.adminAccent,
   );
 
-  static SideMenuPalette forRole(UserRole role) => role.isPlatform ? dark : light;
+  static SideMenuPalette forRole(UserRole role) =>
+      role.isPlatform ? dark : light;
 }

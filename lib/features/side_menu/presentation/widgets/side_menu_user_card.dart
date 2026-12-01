@@ -73,7 +73,11 @@ class SideMenuUserCard extends StatelessWidget {
 
 /// Botón de ícono para cerrar sesión (también se usa en el menú colapsado).
 class SideMenuLogoutButton extends StatelessWidget {
-  const SideMenuLogoutButton({super.key, required this.palette, required this.onLogout});
+  const SideMenuLogoutButton({
+    super.key,
+    required this.palette,
+    required this.onLogout,
+  });
 
   final SideMenuPalette palette;
   final VoidCallback onLogout;

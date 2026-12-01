@@ -197,4 +197,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sideMenuTagPhase2 => 'Fase 2';
+
+  @override
+  String get commonClearSearch => 'Limpiar búsqueda';
+
+  @override
+  String get sideMenuSearchCompaniesHint => 'Buscar compañías por nombre o ID';
+
+  @override
+  String get sideMenuSearchCompaniesLabel => 'Buscar compañías';
+
+  @override
+  String get sideMenuProfileMenu => 'Menú de perfil';
 }

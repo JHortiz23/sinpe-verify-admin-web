@@ -76,17 +76,22 @@ class AppLogo extends StatelessWidget {
 }
 
 /// Etiqueta "ADMIN" del panel del Super Admin.
+///
+/// Por defecto es para fondo oscuro (menú lateral). Con [onLight] se invierte
+/// (fondo oscuro, texto dorado) para usarla sobre blanco, ej. la barra superior
+/// en móvil.
 class AppAdminBadge extends StatelessWidget {
-  const AppAdminBadge({super.key, required this.label});
+  const AppAdminBadge({super.key, required this.label, this.onLight = false});
 
   final String label;
+  final bool onLight;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
       decoration: BoxDecoration(
-        color: AppTheme.adminAccent,
+        color: onLight ? AppTheme.adminSidebar : AppTheme.adminAccent,
         borderRadius: BorderRadius.circular(5),
       ),
       child: Text(
@@ -95,7 +100,7 @@ class AppAdminBadge extends StatelessWidget {
           fontSize: 10,
           fontWeight: FontWeight.w700,
           letterSpacing: 0.8,
-          color: AppTheme.adminSidebar,
+          color: onLight ? AppTheme.adminAccent : AppTheme.adminSidebar,
         ),
       ),
     );

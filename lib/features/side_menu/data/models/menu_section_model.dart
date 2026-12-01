@@ -8,14 +8,16 @@ class MenuSectionModel {
 
   const MenuSectionModel({this.code, required this.items});
 
-  factory MenuSectionModel.fromJson(Map<String, dynamic> json) => MenuSectionModel(
+  factory MenuSectionModel.fromJson(Map<String, dynamic> json) =>
+      MenuSectionModel(
         code: json['code'] as String?,
         items: (json['items'] as List<dynamic>)
             .map((e) => MenuItemModel.fromJson(e as Map<String, dynamic>))
             .toList(),
       );
 
-  MenuSectionEntity toEntity(List<MenuItemModel> visibleItems) => MenuSectionEntity(
+  MenuSectionEntity toEntity(List<MenuItemModel> visibleItems) =>
+      MenuSectionEntity(
         code: code == null ? null : MenuCode(code!),
         items: visibleItems.map((e) => e.toEntity()).toList(),
       );
@@ -43,19 +45,19 @@ class MenuItemModel {
   });
 
   factory MenuItemModel.fromJson(Map<String, dynamic> json) => MenuItemModel(
-        code: json['code'] as String,
-        path: json['path'] as String,
-        badgeCount: json['badge_count'] as int?,
-        tag: json['tag'] as String?,
-        bottomNav: json['bottom_nav'] as bool? ?? false,
-        requiredPermission: json['required_permission'] as String?,
-      );
+    code: json['code'] as String,
+    path: json['path'] as String,
+    badgeCount: json['badge_count'] as int?,
+    tag: json['tag'] as String?,
+    bottomNav: json['bottom_nav'] as bool? ?? false,
+    requiredPermission: json['required_permission'] as String?,
+  );
 
   MenuItemEntity toEntity() => MenuItemEntity(
-        code: MenuCode(code),
-        path: path,
-        badgeCount: badgeCount,
-        tag: tag == null ? null : MenuCode(tag!),
-        showInBottomNav: bottomNav,
-      );
+    code: MenuCode(code),
+    path: path,
+    badgeCount: badgeCount,
+    tag: tag == null ? null : MenuCode(tag!),
+    showInBottomNav: bottomNav,
+  );
 }

@@ -6,7 +6,11 @@ import 'package:sinpe_verify_admin_web/shared/widgets/loading/app_skeleton_box.d
 
 /// Esqueleto del menú mientras carga (forma real: encabezados y opciones).
 class SideMenuSkeleton extends StatelessWidget {
-  const SideMenuSkeleton({super.key, required this.palette, this.iconsOnly = false});
+  const SideMenuSkeleton({
+    super.key,
+    required this.palette,
+    this.iconsOnly = false,
+  });
 
   final SideMenuPalette palette;
 
@@ -30,19 +34,19 @@ class SideMenuSkeleton extends StatelessWidget {
     }
 
     Widget row(double width) => Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-          child: Row(
-            children: [
-              AppSkeletonBox(width: 18, height: 18, radius: 4, color: color),
-              const SizedBox(width: 10),
-              AppSkeletonBox(width: width, height: 12, radius: 4, color: color),
-            ],
-          ),
-        );
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      child: Row(
+        children: [
+          AppSkeletonBox(width: 18, height: 18, radius: 4, color: color),
+          const SizedBox(width: 10),
+          AppSkeletonBox(width: width, height: 12, radius: 4, color: color),
+        ],
+      ),
+    );
     Widget header() => Padding(
-          padding: const EdgeInsets.fromLTRB(10, 18, 10, 6),
-          child: AppSkeletonBox(width: 72, height: 9, radius: 3, color: color),
-        );
+      padding: const EdgeInsets.fromLTRB(10, 18, 10, 6),
+      child: AppSkeletonBox(width: 72, height: 9, radius: 3, color: color),
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

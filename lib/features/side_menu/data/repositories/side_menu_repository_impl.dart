@@ -11,10 +11,10 @@ class SideMenuRepositoryImpl implements SideMenuRepository {
   const SideMenuRepositoryImpl(this._dataSource);
 
   static String _roleToDb(UserRole role) => switch (role) {
-        UserRole.superAdmin => 'super_admin',
-        UserRole.admin => 'admin',
-        UserRole.employee => 'employee',
-      };
+    UserRole.superAdmin => 'super_admin',
+    UserRole.admin => 'admin',
+    UserRole.employee => 'employee',
+  };
 
   /// Un permiso apagado oculta su opción del menú (solo aplica a Empleado).
   static bool _hasPermission(AppUser user, String? permission) {
@@ -40,7 +40,9 @@ class SideMenuRepositoryImpl implements SideMenuRepository {
 
     return [
       for (final section in sections)
-        if (section.items.any((i) => _hasPermission(user, i.requiredPermission)))
+        if (section.items.any(
+          (i) => _hasPermission(user, i.requiredPermission),
+        ))
           section.toEntity(
             section.items
                 .where((i) => _hasPermission(user, i.requiredPermission))

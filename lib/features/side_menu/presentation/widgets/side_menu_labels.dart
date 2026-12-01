@@ -22,7 +22,8 @@ abstract final class SideMenuLabels {
         _ => code.value,
       };
 
-  static String item(AppLocalizations l10n, MenuCode code) => switch (code.value) {
+  static String item(AppLocalizations l10n, MenuCode code) =>
+      switch (code.value) {
         'dashboard' || 'admin_dashboard' => l10n.sideMenuItemDashboard,
         'sinpe_verification' => l10n.sideMenuItemSinpeVerification,
         'history' => l10n.sideMenuItemHistory,
@@ -50,35 +51,36 @@ abstract final class SideMenuLabels {
       };
 
   static IconData icon(MenuCode code) => switch (code.value) {
-        'dashboard' || 'admin_dashboard' => LucideIcons.layoutDashboard,
-        'sinpe_verification' => LucideIcons.circleCheck,
-        'history' => LucideIcons.list,
-        'customer_directory' || 'platform_users' => LucideIcons.users,
-        'campaigns' => LucideIcons.megaphone,
-        'employees' => LucideIcons.squareUser,
-        'reports' => LucideIcons.fileText,
-        'settings' || 'platform_settings' => LucideIcons.slidersHorizontal,
-        'company_list' => LucideIcons.landmark,
-        'company_create' => LucideIcons.plus,
-        'licenses' => LucideIcons.keyRound,
-        'platform_activity' => LucideIcons.activity,
-        _ => LucideIcons.circle,
-      };
+    'dashboard' || 'admin_dashboard' => LucideIcons.layoutDashboard,
+    'sinpe_verification' => LucideIcons.circleCheck,
+    'history' => LucideIcons.list,
+    'customer_directory' || 'platform_users' => LucideIcons.users,
+    'campaigns' => LucideIcons.megaphone,
+    'employees' => LucideIcons.squareUser,
+    'reports' => LucideIcons.fileText,
+    'settings' || 'platform_settings' => LucideIcons.slidersHorizontal,
+    'company_list' => LucideIcons.landmark,
+    'company_create' => LucideIcons.plus,
+    'licenses' => LucideIcons.keyRound,
+    'platform_activity' => LucideIcons.activity,
+    _ => LucideIcons.circle,
+  };
 
   /// Ícono de la barra inferior en móvil (el inicio usa la casa, como el prototipo).
   static IconData bottomIcon(MenuCode code) => switch (code.value) {
-        'dashboard' || 'admin_dashboard' => LucideIcons.house,
-        _ => icon(code),
-      };
+    'dashboard' || 'admin_dashboard' => LucideIcons.house,
+    _ => icon(code),
+  };
 
-  static String tag(AppLocalizations l10n, MenuCode code) => switch (code.value) {
+  static String tag(AppLocalizations l10n, MenuCode code) =>
+      switch (code.value) {
         'phase_2' => l10n.sideMenuTagPhase2,
         _ => code.value,
       };
 
   static String role(AppLocalizations l10n, UserRole role) => switch (role) {
-        UserRole.superAdmin => l10n.roleSuperAdmin,
-        UserRole.admin => l10n.roleAdmin,
-        UserRole.employee => l10n.roleEmployee,
-      };
+    UserRole.superAdmin => l10n.roleSuperAdmin,
+    UserRole.admin => l10n.roleAdmin,
+    UserRole.employee => l10n.roleEmployee,
+  };
 }

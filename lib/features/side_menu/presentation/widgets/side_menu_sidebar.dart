@@ -22,6 +22,7 @@ class SideMenuSidebar extends StatelessWidget {
     required this.onSelect,
     required this.onRetry,
     required this.onLogout,
+    this.showAccount = true,
   });
 
   static const double width = 248;
@@ -34,6 +35,10 @@ class SideMenuSidebar extends StatelessWidget {
   final ValueChanged<MenuItemEntity> onSelect;
   final VoidCallback onRetry;
   final VoidCallback onLogout;
+
+  /// Si es falso, el menú no muestra el usuario ni "Cerrar sesión" porque
+  /// ya están en la barra superior (debe haber un solo "Cerrar sesión").
+  final bool showAccount;
 
   @override
   Widget build(BuildContext context) {
@@ -111,15 +116,16 @@ class SideMenuSidebar extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(14, 12, 14, 20),
                 child: Column(
                   children: [
-                    if (user.role.isPlatform) ...[
+                    if (user.role.isPlatform)
                       SideMenuAdminNotice(palette: palette),
+                    if (user.role.isPlatform && showAccount)
                       const SizedBox(height: 10),
-                    ],
-                    SideMenuUserCard(
-                      user: user,
-                      palette: palette,
-                      onLogout: onLogout,
-                    ),
+                    if (showAccount)
+                      SideMenuUserCard(
+                        user: user,
+                        palette: palette,
+                        onLogout: onLogout,
+                      ),
                   ],
                 ),
               ),

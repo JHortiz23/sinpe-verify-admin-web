@@ -7,5 +7,6 @@ class GetSideMenuUseCase {
 
   const GetSideMenuUseCase(this._repository);
 
-  Future<List<MenuSectionEntity>> call(AppUser user) => _repository.getMenu(user);
+  Future<List<MenuSectionEntity>> call(AppUser user) =>
+      _repository.getMenu(user);
 }

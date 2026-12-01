@@ -457,6 +457,30 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Fase 2'**
   String get sideMenuTagPhase2;
+
+  /// No description provided for @commonClearSearch.
+  ///
+  /// In es, this message translates to:
+  /// **'Limpiar búsqueda'**
+  String get commonClearSearch;
+
+  /// No description provided for @sideMenuSearchCompaniesHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar compañías por nombre o ID'**
+  String get sideMenuSearchCompaniesHint;
+
+  /// No description provided for @sideMenuSearchCompaniesLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar compañías'**
+  String get sideMenuSearchCompaniesLabel;
+
+  /// No description provided for @sideMenuProfileMenu.
+  ///
+  /// In es, this message translates to:
+  /// **'Menú de perfil'**
+  String get sideMenuProfileMenu;
 }
 
 class _AppLocalizationsDelegate

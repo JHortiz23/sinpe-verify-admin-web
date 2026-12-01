@@ -55,7 +55,11 @@ class SideMenuMockDataSource implements SideMenuDataSource {
     {
       'code': 'management',
       'items': [
-        {'code': 'employees', 'path': '/employees', 'roles': ['admin']},
+        {
+          'code': 'employees',
+          'path': '/employees',
+          'roles': ['admin'],
+        },
         {
           'code': 'reports',
           'path': '/reports',
@@ -70,13 +74,21 @@ class SideMenuMockDataSource implements SideMenuDataSource {
     {
       'code': null,
       'items': [
-        {'code': 'admin_dashboard', 'path': '/admin/dashboard', 'bottom_nav': true},
+        {
+          'code': 'admin_dashboard',
+          'path': '/admin/dashboard',
+          'bottom_nav': true,
+        },
       ],
     },
     {
       'code': 'companies',
       'items': [
-        {'code': 'company_list', 'path': '/admin/companies', 'bottom_nav': true},
+        {
+          'code': 'company_list',
+          'path': '/admin/companies',
+          'bottom_nav': true,
+        },
         {'code': 'company_create', 'path': '/admin/companies/new'},
       ],
     },
@@ -95,7 +107,11 @@ class SideMenuMockDataSource implements SideMenuDataSource {
           'badge_count': 2,
           'bottom_nav': true,
         },
-        {'code': 'platform_activity', 'path': '/admin/activity', 'bottom_nav': true},
+        {
+          'code': 'platform_activity',
+          'path': '/admin/activity',
+          'bottom_nav': true,
+        },
         {'code': 'platform_settings', 'path': '/admin/settings'},
       ],
     },

@@ -62,5 +62,9 @@
   "sideMenuShortVerify": "Verify",
   "sideMenuShortCustomers": "Customers",
   "sideMenuShortCompanies": "Companies",
-  "sideMenuTagPhase2": "Phase 2"
+  "sideMenuTagPhase2": "Phase 2",
+  "commonClearSearch": "Clear search",
+  "sideMenuSearchCompaniesHint": "Search companies by name or ID",
+  "sideMenuSearchCompaniesLabel": "Search companies",
+  "sideMenuProfileMenu": "Profile menu"
 }

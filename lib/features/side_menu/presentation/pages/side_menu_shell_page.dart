@@ -6,11 +6,13 @@ import 'package:sinpe_verify_admin_web/core/entities/app_user.dart';
 import 'package:sinpe_verify_admin_web/core/session/app_session.dart';
 import 'package:sinpe_verify_admin_web/core/utils/responsive.dart';
 import 'package:sinpe_verify_admin_web/features/side_menu/domain/entities/menu_section_entity.dart';
+import 'package:sinpe_verify_admin_web/features/side_menu/presentation/widgets/side_menu_admin_top_bar.dart';
 import 'package:sinpe_verify_admin_web/features/side_menu/presentation/widgets/side_menu_bottom_nav.dart';
 import 'package:sinpe_verify_admin_web/features/side_menu/presentation/widgets/side_menu_rail.dart';
 import 'package:sinpe_verify_admin_web/features/side_menu/presentation/widgets/side_menu_sidebar.dart';
 
-/// Estructura de las pantallas con sesión: menú + contenido del módulo.
+/// Estructura de las pantallas con sesión: menú + barra superior + contenido
+/// del módulo. (Por ahora solo el Super Admin tiene barra superior.)
 ///
 /// - Escritorio: menú lateral completo.
 /// - Tablet: menú colapsado (solo íconos).
@@ -95,10 +97,19 @@ class _SideMenuShellPageState extends State<SideMenuShellPage> {
       body: LayoutBuilder(
         builder: (context, constraints) {
           final screenSize = Breakpoints.of(constraints.maxWidth);
+          final isMobile = screenSize == ScreenSize.mobile;
+          final topBar = user.role.isPlatform
+              ? SideMenuAdminTopBar(
+                  user: user,
+                  compact: isMobile,
+                  onLogout: _onLogout,
+                )
+              : null;
 
-          if (screenSize == ScreenSize.mobile) {
+          if (isMobile) {
             return Column(
               children: [
+                ?topBar,
                 Expanded(child: widget.child),
                 SideMenuBottomNav(
                   user: user,
@@ -109,6 +120,7 @@ class _SideMenuShellPageState extends State<SideMenuShellPage> {
                   onSelect: _onSelect,
                   onRetry: _loadMenu,
                   onLogout: _onLogout,
+                  showAccount: topBar == null,
                 ),
               ],
             );
@@ -124,6 +136,7 @@ class _SideMenuShellPageState extends State<SideMenuShellPage> {
                   onSelect: _onSelect,
                   onRetry: _loadMenu,
                   onLogout: _onLogout,
+                  showAccount: topBar == null,
                 )
               : SideMenuRail(
                   user: user,
@@ -134,12 +147,20 @@ class _SideMenuShellPageState extends State<SideMenuShellPage> {
                   onSelect: _onSelect,
                   onRetry: _loadMenu,
                   onLogout: _onLogout,
+                  showAccount: topBar == null,
                 );
 
           return Row(
             children: [
               menu,
-              Expanded(child: widget.child),
+              Expanded(
+                child: Column(
+                  children: [
+                    ?topBar,
+                    Expanded(child: widget.child),
+                  ],
+                ),
+              ),
             ],
           );
         },
