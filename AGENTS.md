@@ -153,6 +153,11 @@ Widgets compartidos existentes:
 | `AppConfirmDialog` | `shared/widgets/feedback/app_confirm_dialog.dart` | Confirmación con consecuencia concreta (`destructive` = botón rojo) |
 | `AppToast` | `shared/widgets/feedback/app_toast.dart` | Aviso breve oscuro tras una acción |
 | `AppOverflowMenuButton` | `shared/widgets/navigation/app_overflow_menu_button.dart` | Botón "⋯" con acciones secundarias |
+| `AppTextField` | `shared/widgets/inputs/app_text_field.dart` | Campo con etiqueta encima (`isRequired` agrega " *", `numeric`, área de texto) |
+| `AppDateField` | `shared/widgets/inputs/app_date_field.dart` | Campo de fecha con calendario, integrado a `Form` |
+| `AppOptionCard` | `shared/widgets/inputs/app_option_card.dart` | Tarjeta seleccionable con título y descripción |
+| `AppStepIndicator` | `shared/widgets/navigation/app_step_indicator.dart` | Pasos de un asistente (actual en verde, anteriores con check) |
+| `AppNotice` | `shared/widgets/feedback/app_notice.dart` | Nota informativa con ícono (neutral / warning / success) |
 | `AppSearchField` | `shared/widgets/inputs/app_search_field.dart` | Buscador de 40 px con lupa y botón para limpiar |
 | `AppTopBar` | `shared/widgets/layout/app_top_bar.dart` | Barra superior blanca (64 px, borde inferior) |
 | `AppUserMenuButton` | `shared/widgets/navigation/app_user_menu_button.dart` | Avatar + nombre y rol con menú desplegable de perfil |
@@ -179,6 +184,8 @@ Errores globales en `lib/core/errors/`. Los mensajes de bloqueo de acceso (licen
 
 ### Value objects
 Seguir `feature_template/domain/value_objects/example.dart`: constructor privado, `factory` que valida y lanza `FormatException`, `static bool isValid`, `==`/`hashCode` por valor y `toString()` sin datos sensibles.
+
+Value objects compartidos (los usan varias features) en `lib/core/value_objects/`: `Username`, `EmailAddress`, `PhoneNumber` (guarda 8 dígitos, muestra `2222-0000`) y `LegalId` (acepta con o sin guiones). Reusarlos en vez de crear otros.
 
 Validaciones definidas en el SPEC:
 - Usuario: único, minúsculas, letras, números y punto.
@@ -250,6 +257,7 @@ Ninguna pantalla se entrega solo en su estado feliz: **carga, vacío, error y co
 - Toda pantalla debe poder desplazarse si el alto no alcanza (pantallas bajas, teclado abierto). Usar `SafeArea` donde aplique.
 - Tablas densas: en móvil se transforman en listas o tarjetas, o se desplazan horizontalmente dentro de su contenedor; la página nunca se desborda.
   - Patrón de referencia: `CompaniesPage`. Según el ancho del **contenido** (no de la pantalla): tabla completa → tabla con acciones secundarias en "⋯" → tarjetas en grilla.
+- Formularios: campos con `AppTextField` en `AppResponsiveGrid(equalHeight: false)` (la altura cambia al mostrar un error). Los inputs del tema miden 44 px con borde `borderStrong`, como `.in` del prototipo.
 - El tema fija `VisualDensity.standard`: en escritorio Flutter usaría la compacta y los botones quedarían 8 px más bajos que en el diseño. No cambiarlo por widget.
 - Áreas táctiles de al menos 40×40 px en móvil.
 - **Sin overflows** (franjas amarillas/negras) en ningún tamaño. Antes de dar una pantalla por terminada, revisarla al menos a 360, 768, 1024 y 1440 px de ancho.
@@ -303,7 +311,7 @@ Rutas existentes (las del menú muestran `SideMenuModulePlaceholder` hasta que e
 | `settings` | `/settings` | placeholder | Admin, Empleado |
 | `adminDashboard` | `/admin/dashboard` | `AdminDashboardPage` | Super Admin |
 | `adminCompanies` | `/admin/companies?status=active\|suspended&q=` | `CompaniesPage` | Super Admin |
-| `adminCompanyCreate` | `/admin/companies/new` | placeholder | Super Admin |
+| `adminCompanyCreate` | `/admin/companies/new` | `CompanyCreatePage` | Super Admin |
 | `adminCompanyDetail` | `/admin/companies/:companyId?tab=license\|bank_connections` | placeholder | Super Admin |
 | `adminUsers` | `/admin/users` | placeholder | Super Admin |
 | `adminLicenses` | `/admin/licenses` | placeholder | Super Admin |

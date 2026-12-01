@@ -4,6 +4,7 @@ import 'package:sinpe_verify_admin_web/features/admin_dashboard/domain/use_cases
 import 'package:sinpe_verify_admin_web/features/companies/data/datasources/companies_mock_datasource.dart';
 import 'package:sinpe_verify_admin_web/features/companies/data/repositories/companies_repository_impl.dart';
 import 'package:sinpe_verify_admin_web/features/companies/domain/use_cases/change_company_status_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/companies/domain/use_cases/create_company_use_case.dart';
 import 'package:sinpe_verify_admin_web/features/companies/domain/use_cases/get_companies_use_case.dart';
 import 'package:sinpe_verify_admin_web/features/companies/domain/use_cases/revoke_company_access_use_case.dart';
 import 'package:sinpe_verify_admin_web/features/login/data/datasources/login_mock_datasource.dart';
@@ -46,4 +47,7 @@ abstract final class Injector {
       ChangeCompanyStatusUseCase(_companiesRepository);
   static const RevokeCompanyAccessUseCase revokeCompanyAccessUseCase =
       RevokeCompanyAccessUseCase(_companiesRepository);
+  static const CreateCompanyUseCase createCompanyUseCase = CreateCompanyUseCase(
+    _companiesRepository,
+  );
 }

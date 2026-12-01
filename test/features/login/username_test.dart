@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sinpe_verify_admin_web/features/login/domain/value_objects/username.dart';
+import 'package:sinpe_verify_admin_web/core/value_objects/username.dart';
 
 void main() {
   group('Username', () {

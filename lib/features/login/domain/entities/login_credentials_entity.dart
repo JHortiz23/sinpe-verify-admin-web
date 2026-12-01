@@ -1,4 +1,4 @@
-import 'package:sinpe_verify_admin_web/features/login/domain/value_objects/username.dart';
+import 'package:sinpe_verify_admin_web/core/value_objects/username.dart';
 
 /// Datos que el usuario ingresa en la pantalla de inicio de sesión.
 class LoginCredentialsEntity {

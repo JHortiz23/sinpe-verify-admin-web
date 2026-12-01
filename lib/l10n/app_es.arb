@@ -348,5 +348,98 @@
   },
   "companiesActionError": "No pudimos completar la acción. Intentá de nuevo.",
   "companiesEmpty": "No hay compañías con estos filtros.",
-  "companiesLoadError": "No pudimos cargar las compañías. Revisá tu conexión e intentá de nuevo."
+  "companiesLoadError": "No pudimos cargar las compañías. Revisá tu conexión e intentá de nuevo.",
+  "commonBack": "Atrás",
+  "commonNext": "Siguiente",
+  "companyCreateTitle": "Crear compañía",
+  "companyCreateSubtitle": "Alta de un comercio nuevo con su licencia y su administrador inicial.",
+  "companyCreateStepBusiness": "Datos del negocio",
+  "companyCreateStepLicense": "Licencia",
+  "companyCreateStepAdmin": "Administrador inicial",
+  "companyCreateStepProgress": "Paso {current} de {total}",
+  "@companyCreateStepProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "companyCreateTradeName": "Nombre comercial",
+  "companyCreateTradeNameHint": "Ej. Pulpería Doña Rosa",
+  "companyCreateLegalName": "Razón social",
+  "companyCreateLegalNameHint": "Ej. Comercial Rosa S.A.",
+  "companyCreateLegalId": "Cédula jurídica",
+  "companyCreateLegalIdHint": "3-101-123456",
+  "companyCreatePhone": "Teléfono",
+  "companyCreatePhoneHint": "2222-0000",
+  "companyCreateEmail": "Correo",
+  "companyCreateEmailHint": "hola@comercio.cr",
+  "companyCreateAddress": "Dirección",
+  "companyCreatePlanLimits": "{users, plural, =1{Hasta 1 usuario} other{Hasta {users} usuarios}} · {locations, plural, =1{1 local} other{{locations} locales}}",
+  "@companyCreatePlanLimits": {
+    "placeholders": {
+      "users": {
+        "type": "int"
+      },
+      "locations": {
+        "type": "int"
+      }
+    }
+  },
+  "companyCreatePlanLabel": "Tipo de licencia",
+  "companyCreateStart": "Inicio",
+  "companyCreateEnd": "Vencimiento",
+  "companyCreateMaxUsers": "Usuarios permitidos",
+  "companyCreateMaxLocations": "Locales permitidos",
+  "companyCreateAdminName": "Nombre del administrador",
+  "companyCreateAdminNameHint": "Ej. Rosa Quirós",
+  "companyCreateAdminEmail": "Correo",
+  "companyCreateAdminEmailHint": "rosa@comercio.cr",
+  "companyCreateAdminUsername": "Usuario",
+  "companyCreateAdminUsernameHint": "rosa",
+  "companyCreateAdminNote": "Generamos una contraseña temporal para entregar manualmente. Se le pedirá cambiarla en el primer ingreso.",
+  "companyCreateSubmit": "Crear compañía",
+  "companyCreateErrorRequired": "Este dato es obligatorio.",
+  "companyCreateErrorLegalId": "Usá el formato 3-101-123456.",
+  "companyCreateErrorPhone": "El teléfono debe tener 8 dígitos.",
+  "companyCreateErrorEmail": "El correo no parece válido.",
+  "companyCreateErrorUsername": "Usá solo minúsculas, números y punto.",
+  "companyCreateErrorEndBeforeStart": "El vencimiento debe ser posterior al inicio.",
+  "companyCreateErrorEndInPast": "El vencimiento debe ser una fecha futura.",
+  "companyCreateErrorLimit": "Indicá un número mayor que 0.",
+  "companyCreateErrorNameTaken": "Ya existe una compañía con ese nombre.",
+  "companyCreateErrorLegalIdTaken": "Ya existe una compañía con esa cédula jurídica.",
+  "companyCreateErrorUsernameTaken": "Ese usuario ya existe. Probá con otro.",
+  "companyCreateErrorGeneric": "No pudimos crear la compañía. Revisá tu conexión e intentá de nuevo.",
+  "companyCreateDoneTitle": "{name} quedó creada",
+  "@companyCreateDoneTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyCreateDoneSubtitle": "Entregá estas credenciales al administrador del comercio.",
+  "companyCreateDoneAdmin": "Administrador",
+  "companyCreateDoneUsername": "Usuario",
+  "companyCreateDonePassword": "Contraseña temporal",
+  "companyCreateDoneNote": "En el primer ingreso se le pedirá cambiar la contraseña. Entregala por un medio seguro: no se vuelve a mostrar.",
+  "companyCreateDoneCopy": "Copiar credenciales",
+  "companyCreateDoneCopied": "Credenciales copiadas",
+  "companyCreateDoneAnother": "Crear otra",
+  "companyCreateDoneViewCompany": "Ver compañía",
+  "companyCreateCredentialsText": "Usuario: {username} · Contraseña temporal: {password}",
+  "@companyCreateCredentialsText": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      },
+      "password": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -134,10 +134,13 @@ class AppRouter {
             ),
           ),
         ),
-        _module(
-          RouteNames.adminCompanyCreate,
-          RoutePaths.adminCompanyCreate,
-          'company_create',
+        GoRoute(
+          name: RouteNames.adminCompanyCreate,
+          path: RoutePaths.adminCompanyCreate,
+          pageBuilder: (_, state) => NoTransitionPage(
+            key: state.pageKey,
+            child: const CompanyCreatePage(),
+          ),
         ),
         // Va después de "new" para que /admin/companies/new no se tome como un ID.
         // Query `tab`: pestaña inicial del detalle (ej. `license`, `bank_connections`).

@@ -44,6 +44,7 @@ extension AppColorScheme on ColorScheme {
   Color get textSubtle => AppTheme.textSubtle;
   Color get borderStrong => AppTheme.borderStrong;
   Color get primaryHover => AppTheme.primaryHover;
+  Color get primarySoft => AppTheme.primarySoft;
   Color get borderHover => AppTheme.borderHover;
   Color get rowHover => AppTheme.rowHover;
   Color get overlayBarrier => AppTheme.overlayBarrier;
@@ -75,6 +76,8 @@ class AppTheme {
   static const Color borderStrong = Color(0xFFD5DBD7);
   /// Hover de botones de texto verdes
   static const Color primaryHover = Color(0xFFEEF4F2);
+  /// Fondo de una opción seleccionada (tarjetas de opción)
+  static const Color primarySoft = Color(0xFFF6FAF8);
   /// Borde de chips con el mouse encima
   static const Color borderHover = Color(0xFFC9D1CC);
   /// Fila de tabla con el mouse encima
@@ -234,14 +237,16 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: surface,
-        contentPadding: const EdgeInsets.symmetric(
-          vertical: 14,
-          horizontal: 16,
+        // Como `.in` del prototipo: 44 px de alto, borde gris medio.
+        contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+        errorStyle: textTheme.bodySmall!.copyWith(
+          color: alertFg,
+          fontWeight: FontWeight.w500,
         ),
         hintStyle: textTheme.bodyMedium!.copyWith(color: textMuted),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusSm),
-          borderSide: borderSide,
+          borderSide: const BorderSide(color: borderStrong),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusSm),

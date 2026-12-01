@@ -4,7 +4,7 @@ import 'package:sinpe_verify_admin_web/application/theme/theme.dart';
 import 'package:sinpe_verify_admin_web/core/session/app_session.dart';
 import 'package:sinpe_verify_admin_web/features/login/domain/entities/login_credentials_entity.dart';
 import 'package:sinpe_verify_admin_web/features/login/domain/errors/login_failure.dart';
-import 'package:sinpe_verify_admin_web/features/login/domain/value_objects/username.dart';
+import 'package:sinpe_verify_admin_web/core/value_objects/username.dart';
 import 'package:sinpe_verify_admin_web/shared/widgets/feedback/app_inline_alert.dart';
 import 'package:sinpe_verify_admin_web/features/login/presentation/widgets/login_forgot_password_dialog.dart';
 import 'package:sinpe_verify_admin_web/l10n/app_localizations.dart';

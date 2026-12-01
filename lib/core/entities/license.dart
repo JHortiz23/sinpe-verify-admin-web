@@ -10,6 +10,21 @@ enum LicensePlan {
     'enterprise' => LicensePlan.enterprise,
     _ => null,
   };
+
+  String get dbValue => name;
+
+  /// Límites sugeridos al elegir el plan (se pueden ajustar).
+  int get defaultMaxUsers => switch (this) {
+    LicensePlan.basic => 3,
+    LicensePlan.pro => 8,
+    LicensePlan.enterprise => 15,
+  };
+
+  int get defaultMaxLocations => switch (this) {
+    LicensePlan.basic => 1,
+    LicensePlan.pro => 3,
+    LicensePlan.enterprise => 10,
+  };
 }
 
 /// Estados de licencia (`licenses.status`).

@@ -1085,6 +1085,342 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No pudimos cargar las compañías. Revisá tu conexión e intentá de nuevo.'**
   String get companiesLoadError;
+
+  /// No description provided for @commonBack.
+  ///
+  /// In es, this message translates to:
+  /// **'Atrás'**
+  String get commonBack;
+
+  /// No description provided for @commonNext.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente'**
+  String get commonNext;
+
+  /// No description provided for @companyCreateTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear compañía'**
+  String get companyCreateTitle;
+
+  /// No description provided for @companyCreateSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Alta de un comercio nuevo con su licencia y su administrador inicial.'**
+  String get companyCreateSubtitle;
+
+  /// No description provided for @companyCreateStepBusiness.
+  ///
+  /// In es, this message translates to:
+  /// **'Datos del negocio'**
+  String get companyCreateStepBusiness;
+
+  /// No description provided for @companyCreateStepLicense.
+  ///
+  /// In es, this message translates to:
+  /// **'Licencia'**
+  String get companyCreateStepLicense;
+
+  /// No description provided for @companyCreateStepAdmin.
+  ///
+  /// In es, this message translates to:
+  /// **'Administrador inicial'**
+  String get companyCreateStepAdmin;
+
+  /// No description provided for @companyCreateStepProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'Paso {current} de {total}'**
+  String companyCreateStepProgress(int current, int total);
+
+  /// No description provided for @companyCreateTradeName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre comercial'**
+  String get companyCreateTradeName;
+
+  /// No description provided for @companyCreateTradeNameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej. Pulpería Doña Rosa'**
+  String get companyCreateTradeNameHint;
+
+  /// No description provided for @companyCreateLegalName.
+  ///
+  /// In es, this message translates to:
+  /// **'Razón social'**
+  String get companyCreateLegalName;
+
+  /// No description provided for @companyCreateLegalNameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej. Comercial Rosa S.A.'**
+  String get companyCreateLegalNameHint;
+
+  /// No description provided for @companyCreateLegalId.
+  ///
+  /// In es, this message translates to:
+  /// **'Cédula jurídica'**
+  String get companyCreateLegalId;
+
+  /// No description provided for @companyCreateLegalIdHint.
+  ///
+  /// In es, this message translates to:
+  /// **'3-101-123456'**
+  String get companyCreateLegalIdHint;
+
+  /// No description provided for @companyCreatePhone.
+  ///
+  /// In es, this message translates to:
+  /// **'Teléfono'**
+  String get companyCreatePhone;
+
+  /// No description provided for @companyCreatePhoneHint.
+  ///
+  /// In es, this message translates to:
+  /// **'2222-0000'**
+  String get companyCreatePhoneHint;
+
+  /// No description provided for @companyCreateEmail.
+  ///
+  /// In es, this message translates to:
+  /// **'Correo'**
+  String get companyCreateEmail;
+
+  /// No description provided for @companyCreateEmailHint.
+  ///
+  /// In es, this message translates to:
+  /// **'hola@comercio.cr'**
+  String get companyCreateEmailHint;
+
+  /// No description provided for @companyCreateAddress.
+  ///
+  /// In es, this message translates to:
+  /// **'Dirección'**
+  String get companyCreateAddress;
+
+  /// No description provided for @companyCreatePlanLimits.
+  ///
+  /// In es, this message translates to:
+  /// **'{users, plural, =1{Hasta 1 usuario} other{Hasta {users} usuarios}} · {locations, plural, =1{1 local} other{{locations} locales}}'**
+  String companyCreatePlanLimits(int users, int locations);
+
+  /// No description provided for @companyCreatePlanLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de licencia'**
+  String get companyCreatePlanLabel;
+
+  /// No description provided for @companyCreateStart.
+  ///
+  /// In es, this message translates to:
+  /// **'Inicio'**
+  String get companyCreateStart;
+
+  /// No description provided for @companyCreateEnd.
+  ///
+  /// In es, this message translates to:
+  /// **'Vencimiento'**
+  String get companyCreateEnd;
+
+  /// No description provided for @companyCreateMaxUsers.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuarios permitidos'**
+  String get companyCreateMaxUsers;
+
+  /// No description provided for @companyCreateMaxLocations.
+  ///
+  /// In es, this message translates to:
+  /// **'Locales permitidos'**
+  String get companyCreateMaxLocations;
+
+  /// No description provided for @companyCreateAdminName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre del administrador'**
+  String get companyCreateAdminName;
+
+  /// No description provided for @companyCreateAdminNameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej. Rosa Quirós'**
+  String get companyCreateAdminNameHint;
+
+  /// No description provided for @companyCreateAdminEmail.
+  ///
+  /// In es, this message translates to:
+  /// **'Correo'**
+  String get companyCreateAdminEmail;
+
+  /// No description provided for @companyCreateAdminEmailHint.
+  ///
+  /// In es, this message translates to:
+  /// **'rosa@comercio.cr'**
+  String get companyCreateAdminEmailHint;
+
+  /// No description provided for @companyCreateAdminUsername.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario'**
+  String get companyCreateAdminUsername;
+
+  /// No description provided for @companyCreateAdminUsernameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'rosa'**
+  String get companyCreateAdminUsernameHint;
+
+  /// No description provided for @companyCreateAdminNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Generamos una contraseña temporal para entregar manualmente. Se le pedirá cambiarla en el primer ingreso.'**
+  String get companyCreateAdminNote;
+
+  /// No description provided for @companyCreateSubmit.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear compañía'**
+  String get companyCreateSubmit;
+
+  /// No description provided for @companyCreateErrorRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Este dato es obligatorio.'**
+  String get companyCreateErrorRequired;
+
+  /// No description provided for @companyCreateErrorLegalId.
+  ///
+  /// In es, this message translates to:
+  /// **'Usá el formato 3-101-123456.'**
+  String get companyCreateErrorLegalId;
+
+  /// No description provided for @companyCreateErrorPhone.
+  ///
+  /// In es, this message translates to:
+  /// **'El teléfono debe tener 8 dígitos.'**
+  String get companyCreateErrorPhone;
+
+  /// No description provided for @companyCreateErrorEmail.
+  ///
+  /// In es, this message translates to:
+  /// **'El correo no parece válido.'**
+  String get companyCreateErrorEmail;
+
+  /// No description provided for @companyCreateErrorUsername.
+  ///
+  /// In es, this message translates to:
+  /// **'Usá solo minúsculas, números y punto.'**
+  String get companyCreateErrorUsername;
+
+  /// No description provided for @companyCreateErrorEndBeforeStart.
+  ///
+  /// In es, this message translates to:
+  /// **'El vencimiento debe ser posterior al inicio.'**
+  String get companyCreateErrorEndBeforeStart;
+
+  /// No description provided for @companyCreateErrorEndInPast.
+  ///
+  /// In es, this message translates to:
+  /// **'El vencimiento debe ser una fecha futura.'**
+  String get companyCreateErrorEndInPast;
+
+  /// No description provided for @companyCreateErrorLimit.
+  ///
+  /// In es, this message translates to:
+  /// **'Indicá un número mayor que 0.'**
+  String get companyCreateErrorLimit;
+
+  /// No description provided for @companyCreateErrorNameTaken.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya existe una compañía con ese nombre.'**
+  String get companyCreateErrorNameTaken;
+
+  /// No description provided for @companyCreateErrorLegalIdTaken.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya existe una compañía con esa cédula jurídica.'**
+  String get companyCreateErrorLegalIdTaken;
+
+  /// No description provided for @companyCreateErrorUsernameTaken.
+  ///
+  /// In es, this message translates to:
+  /// **'Ese usuario ya existe. Probá con otro.'**
+  String get companyCreateErrorUsernameTaken;
+
+  /// No description provided for @companyCreateErrorGeneric.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos crear la compañía. Revisá tu conexión e intentá de nuevo.'**
+  String get companyCreateErrorGeneric;
+
+  /// No description provided for @companyCreateDoneTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} quedó creada'**
+  String companyCreateDoneTitle(String name);
+
+  /// No description provided for @companyCreateDoneSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Entregá estas credenciales al administrador del comercio.'**
+  String get companyCreateDoneSubtitle;
+
+  /// No description provided for @companyCreateDoneAdmin.
+  ///
+  /// In es, this message translates to:
+  /// **'Administrador'**
+  String get companyCreateDoneAdmin;
+
+  /// No description provided for @companyCreateDoneUsername.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario'**
+  String get companyCreateDoneUsername;
+
+  /// No description provided for @companyCreateDonePassword.
+  ///
+  /// In es, this message translates to:
+  /// **'Contraseña temporal'**
+  String get companyCreateDonePassword;
+
+  /// No description provided for @companyCreateDoneNote.
+  ///
+  /// In es, this message translates to:
+  /// **'En el primer ingreso se le pedirá cambiar la contraseña. Entregala por un medio seguro: no se vuelve a mostrar.'**
+  String get companyCreateDoneNote;
+
+  /// No description provided for @companyCreateDoneCopy.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar credenciales'**
+  String get companyCreateDoneCopy;
+
+  /// No description provided for @companyCreateDoneCopied.
+  ///
+  /// In es, this message translates to:
+  /// **'Credenciales copiadas'**
+  String get companyCreateDoneCopied;
+
+  /// No description provided for @companyCreateDoneAnother.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear otra'**
+  String get companyCreateDoneAnother;
+
+  /// No description provided for @companyCreateDoneViewCompany.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver compañía'**
+  String get companyCreateDoneViewCompany;
+
+  /// No description provided for @companyCreateCredentialsText.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario: {username} · Contraseña temporal: {password}'**
+  String companyCreateCredentialsText(String username, String password);
 }
 
 class _AppLocalizationsDelegate

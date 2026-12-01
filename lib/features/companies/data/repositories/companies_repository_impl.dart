@@ -1,4 +1,7 @@
 import 'package:sinpe_verify_admin_web/features/companies/data/datasources/companies_mock_datasource.dart';
+import 'package:sinpe_verify_admin_web/features/companies/data/models/new_company_model.dart';
+import 'package:sinpe_verify_admin_web/features/companies/domain/entities/created_company_entity.dart';
+import 'package:sinpe_verify_admin_web/features/companies/domain/entities/new_company_entity.dart';
 import 'package:sinpe_verify_admin_web/features/companies/domain/entities/company_entity.dart';
 import 'package:sinpe_verify_admin_web/features/companies/domain/entities/company_list_entity.dart';
 import 'package:sinpe_verify_admin_web/features/companies/domain/errors/companies_failure.dart';
@@ -37,6 +40,25 @@ class CompaniesRepositoryImpl implements CompaniesRepository {
   @override
   Future<int> revokeCompanyAccess(String companyId) =>
       _action(() => _dataSource.revokeCompanyAccess(companyId));
+
+  @override
+  Future<CreatedCompanyEntity> createCompany(NewCompanyEntity company) async {
+    try {
+      final created = await _dataSource.createCompany(
+        NewCompanyModel.toJson(company),
+      );
+      return created.toEntity();
+    } on CompaniesConflictException catch (e) {
+      throw switch (e.field) {
+        'name' => const CompanyNameTakenFailure(),
+        'legal_id' => const CompanyLegalIdTakenFailure(),
+        'username' => const UsernameTakenFailure(),
+        _ => const CompanyCreateFailure(),
+      };
+    } catch (_) {
+      throw const CompanyCreateFailure();
+    }
+  }
 
   Future<T> _action<T>(Future<T> Function() run) async {
     try {

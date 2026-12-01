@@ -633,4 +633,203 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get companiesLoadError =>
       'No pudimos cargar las compañías. Revisá tu conexión e intentá de nuevo.';
+
+  @override
+  String get commonBack => 'Atrás';
+
+  @override
+  String get commonNext => 'Siguiente';
+
+  @override
+  String get companyCreateTitle => 'Crear compañía';
+
+  @override
+  String get companyCreateSubtitle =>
+      'Alta de un comercio nuevo con su licencia y su administrador inicial.';
+
+  @override
+  String get companyCreateStepBusiness => 'Datos del negocio';
+
+  @override
+  String get companyCreateStepLicense => 'Licencia';
+
+  @override
+  String get companyCreateStepAdmin => 'Administrador inicial';
+
+  @override
+  String companyCreateStepProgress(int current, int total) {
+    return 'Paso $current de $total';
+  }
+
+  @override
+  String get companyCreateTradeName => 'Nombre comercial';
+
+  @override
+  String get companyCreateTradeNameHint => 'Ej. Pulpería Doña Rosa';
+
+  @override
+  String get companyCreateLegalName => 'Razón social';
+
+  @override
+  String get companyCreateLegalNameHint => 'Ej. Comercial Rosa S.A.';
+
+  @override
+  String get companyCreateLegalId => 'Cédula jurídica';
+
+  @override
+  String get companyCreateLegalIdHint => '3-101-123456';
+
+  @override
+  String get companyCreatePhone => 'Teléfono';
+
+  @override
+  String get companyCreatePhoneHint => '2222-0000';
+
+  @override
+  String get companyCreateEmail => 'Correo';
+
+  @override
+  String get companyCreateEmailHint => 'hola@comercio.cr';
+
+  @override
+  String get companyCreateAddress => 'Dirección';
+
+  @override
+  String companyCreatePlanLimits(int users, int locations) {
+    String _temp0 = intl.Intl.pluralLogic(
+      users,
+      locale: localeName,
+      other: 'Hasta $users usuarios',
+      one: 'Hasta 1 usuario',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      locations,
+      locale: localeName,
+      other: '$locations locales',
+      one: '1 local',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get companyCreatePlanLabel => 'Tipo de licencia';
+
+  @override
+  String get companyCreateStart => 'Inicio';
+
+  @override
+  String get companyCreateEnd => 'Vencimiento';
+
+  @override
+  String get companyCreateMaxUsers => 'Usuarios permitidos';
+
+  @override
+  String get companyCreateMaxLocations => 'Locales permitidos';
+
+  @override
+  String get companyCreateAdminName => 'Nombre del administrador';
+
+  @override
+  String get companyCreateAdminNameHint => 'Ej. Rosa Quirós';
+
+  @override
+  String get companyCreateAdminEmail => 'Correo';
+
+  @override
+  String get companyCreateAdminEmailHint => 'rosa@comercio.cr';
+
+  @override
+  String get companyCreateAdminUsername => 'Usuario';
+
+  @override
+  String get companyCreateAdminUsernameHint => 'rosa';
+
+  @override
+  String get companyCreateAdminNote =>
+      'Generamos una contraseña temporal para entregar manualmente. Se le pedirá cambiarla en el primer ingreso.';
+
+  @override
+  String get companyCreateSubmit => 'Crear compañía';
+
+  @override
+  String get companyCreateErrorRequired => 'Este dato es obligatorio.';
+
+  @override
+  String get companyCreateErrorLegalId => 'Usá el formato 3-101-123456.';
+
+  @override
+  String get companyCreateErrorPhone => 'El teléfono debe tener 8 dígitos.';
+
+  @override
+  String get companyCreateErrorEmail => 'El correo no parece válido.';
+
+  @override
+  String get companyCreateErrorUsername =>
+      'Usá solo minúsculas, números y punto.';
+
+  @override
+  String get companyCreateErrorEndBeforeStart =>
+      'El vencimiento debe ser posterior al inicio.';
+
+  @override
+  String get companyCreateErrorEndInPast =>
+      'El vencimiento debe ser una fecha futura.';
+
+  @override
+  String get companyCreateErrorLimit => 'Indicá un número mayor que 0.';
+
+  @override
+  String get companyCreateErrorNameTaken =>
+      'Ya existe una compañía con ese nombre.';
+
+  @override
+  String get companyCreateErrorLegalIdTaken =>
+      'Ya existe una compañía con esa cédula jurídica.';
+
+  @override
+  String get companyCreateErrorUsernameTaken =>
+      'Ese usuario ya existe. Probá con otro.';
+
+  @override
+  String get companyCreateErrorGeneric =>
+      'No pudimos crear la compañía. Revisá tu conexión e intentá de nuevo.';
+
+  @override
+  String companyCreateDoneTitle(String name) {
+    return '$name quedó creada';
+  }
+
+  @override
+  String get companyCreateDoneSubtitle =>
+      'Entregá estas credenciales al administrador del comercio.';
+
+  @override
+  String get companyCreateDoneAdmin => 'Administrador';
+
+  @override
+  String get companyCreateDoneUsername => 'Usuario';
+
+  @override
+  String get companyCreateDonePassword => 'Contraseña temporal';
+
+  @override
+  String get companyCreateDoneNote =>
+      'En el primer ingreso se le pedirá cambiar la contraseña. Entregala por un medio seguro: no se vuelve a mostrar.';
+
+  @override
+  String get companyCreateDoneCopy => 'Copiar credenciales';
+
+  @override
+  String get companyCreateDoneCopied => 'Credenciales copiadas';
+
+  @override
+  String get companyCreateDoneAnother => 'Crear otra';
+
+  @override
+  String get companyCreateDoneViewCompany => 'Ver compañía';
+
+  @override
+  String companyCreateCredentialsText(String username, String password) {
+    return 'Usuario: $username · Contraseña temporal: $password';
+  }
 }

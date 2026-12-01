@@ -9,3 +9,8 @@ export 'session/app_session.dart';
 // Utils
 export 'utils/formatters.dart';
 export 'utils/responsive.dart';
+// Value objects
+export 'value_objects/email_address.dart';
+export 'value_objects/legal_id.dart';
+export 'value_objects/phone_number.dart';
+export 'value_objects/username.dart';

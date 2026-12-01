@@ -4,7 +4,7 @@ import 'package:sinpe_verify_admin_web/features/login/data/datasources/login_moc
 import 'package:sinpe_verify_admin_web/features/login/data/repositories/login_repository_impl.dart';
 import 'package:sinpe_verify_admin_web/features/login/domain/entities/login_credentials_entity.dart';
 import 'package:sinpe_verify_admin_web/features/login/domain/errors/login_failure.dart';
-import 'package:sinpe_verify_admin_web/features/login/domain/value_objects/username.dart';
+import 'package:sinpe_verify_admin_web/core/value_objects/username.dart';
 
 void main() {
   const repository = LoginRepositoryImpl(LoginMockDataSource());

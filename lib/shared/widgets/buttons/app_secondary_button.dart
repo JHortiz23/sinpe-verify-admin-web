@@ -33,10 +33,19 @@ class AppSecondaryButton extends StatelessWidget {
         padding: WidgetStatePropertyAll(
           EdgeInsets.symmetric(horizontal: small ? 12 : 16),
         ),
-        foregroundColor: WidgetStatePropertyAll(
-          destructive ? AppTheme.alertFg : AppTheme.text,
+        // Deshabilitado (ej. "Atrás" en el primer paso): gris, como el prototipo.
+        foregroundColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.disabled)
+              ? AppTheme.textMuted
+              : destructive
+              ? AppTheme.alertFg
+              : AppTheme.text,
         ),
-        backgroundColor: const WidgetStatePropertyAll(AppTheme.surface),
+        backgroundColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.disabled)
+              ? AppTheme.border
+              : AppTheme.surface,
+        ),
         overlayColor: WidgetStateProperty.resolveWith(
           (states) => destructive
               ? AppTheme.dangerSurface
@@ -44,9 +53,13 @@ class AppSecondaryButton extends StatelessWidget {
               ? AppTheme.border
               : AppTheme.menuHover,
         ),
-        side: WidgetStatePropertyAll(
-          BorderSide(
-            color: destructive ? AppTheme.dangerBorder : AppTheme.borderStrong,
+        side: WidgetStateProperty.resolveWith(
+          (states) => BorderSide(
+            color: states.contains(WidgetState.disabled)
+                ? AppTheme.border
+                : destructive
+                ? AppTheme.dangerBorder
+                : AppTheme.borderStrong,
           ),
         ),
         textStyle: WidgetStatePropertyAll(
