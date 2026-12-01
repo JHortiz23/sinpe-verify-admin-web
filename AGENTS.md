@@ -125,7 +125,7 @@ Al crear una pantalla, separar sus piezas en widgets; la página solo compone y 
 - Si un widget de feature empieza a necesitarse en otra feature, se mueve a `shared/widgets/` (no se duplica).
 - Los widgets compartidos no dependen de ninguna feature.
 
-Textos compartidos de valores de dominio (plan y estado de licencia, estado bancario, fechas relativas "Hace 3 min" / "Ayer 12:00"): `AppLabels` (`shared/labels/app_labels.dart`). Enums usados por varias features (`LicensePlan`, `LicenseStatus`, `BankConnectionStatus`) viven en `core/entities/`.
+Textos compartidos de valores de dominio (plan y estado de licencia, estado bancario, fechas relativas "Hace 3 min" / "Ayer 12:00"): `AppLabels` (`shared/labels/app_labels.dart`). Enums y entidades usados por varias features (`LicensePlan`, `LicenseStatus`, `BankConnectionStatus`, `PlatformActivityEntity`) viven en `core/entities/`. Tiempo relativo a mitad de frase ("Último acceso hace 3 min"): `AppLabels.relativeTimeInline`.
 
 Widgets compartidos existentes:
 | Widget | Archivo | Uso |
@@ -158,6 +158,9 @@ Widgets compartidos existentes:
 | `AppOptionCard` | `shared/widgets/inputs/app_option_card.dart` | Tarjeta seleccionable con título y descripción |
 | `AppStepIndicator` | `shared/widgets/navigation/app_step_indicator.dart` | Pasos de un asistente (actual en verde, anteriores con check) |
 | `AppNotice` | `shared/widgets/feedback/app_notice.dart` | Nota informativa con ícono (neutral / warning / success) |
+| `AppTabBar` | `shared/widgets/navigation/app_tab_bar.dart` | Pestañas subrayadas con contador opcional; se desplazan en móvil |
+| `AppCredentialsPanel` | `shared/widgets/display/app_credentials_panel.dart` | Recuadro con credenciales para entregar (usuario, contraseña temporal) |
+| `AppCredentialsDialog` | `shared/widgets/feedback/app_credentials_dialog.dart` | Diálogo con credenciales temporales y "Copiar" (se muestran una vez) |
 | `AppSearchField` | `shared/widgets/inputs/app_search_field.dart` | Buscador de 40 px con lupa y botón para limpiar |
 | `AppTopBar` | `shared/widgets/layout/app_top_bar.dart` | Barra superior blanca (64 px, borde inferior) |
 | `AppUserMenuButton` | `shared/widgets/navigation/app_user_menu_button.dart` | Avatar + nombre y rol con menú desplegable de perfil |
@@ -185,7 +188,7 @@ Errores globales en `lib/core/errors/`. Los mensajes de bloqueo de acceso (licen
 ### Value objects
 Seguir `feature_template/domain/value_objects/example.dart`: constructor privado, `factory` que valida y lanza `FormatException`, `static bool isValid`, `==`/`hashCode` por valor y `toString()` sin datos sensibles.
 
-Value objects compartidos (los usan varias features) en `lib/core/value_objects/`: `Username`, `EmailAddress`, `PhoneNumber` (guarda 8 dígitos, muestra `2222-0000`) y `LegalId` (acepta con o sin guiones). Reusarlos en vez de crear otros.
+Value objects compartidos (los usan varias features) en `lib/core/value_objects/`: `AuditAction` (código `entidad.verbo` de `audit_logs`; su texto en `AppLabels.auditAction`), `Username`, `EmailAddress`, `PhoneNumber` (guarda 8 dígitos, muestra `2222-0000`) y `LegalId` (acepta con o sin guiones). Reusarlos en vez de crear otros.
 
 Validaciones definidas en el SPEC:
 - Usuario: único, minúsculas, letras, números y punto.
@@ -312,7 +315,7 @@ Rutas existentes (las del menú muestran `SideMenuModulePlaceholder` hasta que e
 | `adminDashboard` | `/admin/dashboard` | `AdminDashboardPage` | Super Admin |
 | `adminCompanies` | `/admin/companies?status=active\|suspended&q=` | `CompaniesPage` | Super Admin |
 | `adminCompanyCreate` | `/admin/companies/new` | `CompanyCreatePage` | Super Admin |
-| `adminCompanyDetail` | `/admin/companies/:companyId?tab=license\|bank_connections` | placeholder | Super Admin |
+| `adminCompanyDetail` | `/admin/companies/:companyId?tab=summary\|users\|bank_connections\|license\|activity` | `CompanyDetailPage` | Super Admin |
 | `adminUsers` | `/admin/users` | placeholder | Super Admin |
 | `adminLicenses` | `/admin/licenses` | placeholder | Super Admin |
 | `adminActivity` | `/admin/activity` | placeholder | Super Admin |
