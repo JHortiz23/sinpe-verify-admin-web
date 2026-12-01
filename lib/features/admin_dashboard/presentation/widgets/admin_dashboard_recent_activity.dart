@@ -3,9 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:sinpe_verify_admin_web/application/routes/route_names.dart';
 import 'package:sinpe_verify_admin_web/application/theme/theme.dart';
 import 'package:sinpe_verify_admin_web/core/utils/responsive.dart';
-import 'package:sinpe_verify_admin_web/features/admin_dashboard/domain/entities/platform_activity_entity.dart';
+import 'package:sinpe_verify_admin_web/core/entities/platform_activity_entity.dart';
 import 'package:sinpe_verify_admin_web/features/admin_dashboard/presentation/widgets/admin_dashboard_labels.dart';
 import 'package:sinpe_verify_admin_web/l10n/app_localizations.dart';
+import 'package:sinpe_verify_admin_web/shared/labels/app_labels.dart';
 import 'package:sinpe_verify_admin_web/shared/widgets/buttons/app_link_button.dart';
 import 'package:sinpe_verify_admin_web/shared/widgets/display/app_status_dot.dart';
 import 'package:sinpe_verify_admin_web/shared/widgets/feedback/app_empty_state.dart';
@@ -97,7 +98,7 @@ class _ActivityRow extends StatelessWidget {
                   style: base,
                   children: [
                     TextSpan(
-                      text: AdminDashboardLabels.auditAction(l10n, item.action),
+                      text: AppLabels.auditAction(l10n, item.action),
                       style: const TextStyle(fontWeight: FontWeight.w600),
                     ),
                     for (final detail in item.details)

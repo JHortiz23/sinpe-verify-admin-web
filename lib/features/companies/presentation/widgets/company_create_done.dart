@@ -5,9 +5,9 @@ import 'package:sinpe_verify_admin_web/core/utils/responsive.dart';
 import 'package:sinpe_verify_admin_web/features/companies/domain/entities/created_company_entity.dart';
 import 'package:sinpe_verify_admin_web/l10n/app_localizations.dart';
 import 'package:sinpe_verify_admin_web/shared/widgets/buttons/app_secondary_button.dart';
+import 'package:sinpe_verify_admin_web/shared/widgets/display/app_credentials_panel.dart';
 import 'package:sinpe_verify_admin_web/shared/widgets/feedback/app_notice.dart';
 import 'package:sinpe_verify_admin_web/shared/widgets/layout/app_card.dart';
-import 'package:sinpe_verify_admin_web/shared/widgets/layout/app_responsive_grid.dart';
 
 /// Pantalla final del asistente: la compañía quedó creada y estas son las
 /// credenciales temporales del administrador (se muestran una sola vez).
@@ -29,7 +29,6 @@ class CompanyCreateDone extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final isMobile = context.isMobile;
-    final credentialStyle = AppText.amount(fontSize: 18);
 
     return AppCard(
       padding: EdgeInsets.all(isMobile ? 16 : 24),
@@ -75,35 +74,23 @@ class CompanyCreateDone extends StatelessWidget {
               ),
             ],
           ),
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: AppTheme.bg,
-              borderRadius: BorderRadius.circular(AppTheme.radiusLg),
-              border: Border.all(color: AppTheme.border),
-            ),
-            child: AppResponsiveGrid(
-              minItemWidth: 150,
-              spacing: 12,
-              equalHeight: false,
-              children: [
-                _Credential(
-                  label: l10n.companyCreateDoneAdmin,
-                  value: created.adminFullName,
-                  style: AppText.body2.copyWith(fontWeight: FontWeight.w500),
-                ),
-                _Credential(
-                  label: l10n.companyCreateDoneUsername,
-                  value: created.adminUsername,
-                  style: credentialStyle,
-                ),
-                _Credential(
-                  label: l10n.companyCreateDonePassword,
-                  value: created.temporaryPassword,
-                  style: credentialStyle,
-                ),
-              ],
-            ),
+          AppCredentialsPanel(
+            items: [
+              AppCredentialItem(
+                label: l10n.companyCreateDoneAdmin,
+                value: created.adminFullName,
+              ),
+              AppCredentialItem(
+                label: l10n.companyCreateDoneUsername,
+                value: created.adminUsername,
+                emphasize: true,
+              ),
+              AppCredentialItem(
+                label: l10n.companyCreateDonePassword,
+                value: created.temporaryPassword,
+                emphasize: true,
+              ),
+            ],
           ),
           AppNotice(
             icon: LucideIcons.lock,
@@ -135,36 +122,6 @@ class CompanyCreateDone extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _Credential extends StatelessWidget {
-  const _Credential({
-    required this.label,
-    required this.value,
-    required this.style,
-  });
-
-  final String label;
-  final String value;
-  final TextStyle style;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 2,
-      children: [
-        Text(
-          label,
-          style: AppText.body2.copyWith(
-            fontSize: 13,
-            color: AppTheme.textSubtle,
-          ),
-        ),
-        SelectableText(value, style: style),
-      ],
     );
   }
 }

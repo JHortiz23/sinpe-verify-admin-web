@@ -79,8 +79,9 @@ void main() {
     expect(list.activeCount, 5);
   });
 
-  test('revocar accesos devuelve cuántos usuarios tenían sesión', () async {
-    expect(await repository.revokeCompanyAccess('co-01'), 4);
+  test('revocar accesos cuenta solo usuarios activos', () async {
+    // Panadería tiene 4 usuarios; Kevin está inactivo.
+    expect(await repository.revokeCompanyAccess('co-01'), 3);
   });
 
   test('una compañía inexistente da CompanyNotFoundFailure', () {

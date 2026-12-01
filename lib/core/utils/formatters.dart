@@ -27,6 +27,12 @@ abstract final class AppFormatters {
   static String shortDate(DateTime date, String locale) =>
       DateFormat('d MMM', locale).format(toCostaRica(date)).replaceAll('.', '');
 
+  /// Fecha con año: `12 mar 2026`.
+  static String mediumDate(DateTime date, String locale) => DateFormat(
+    'd MMM y',
+    locale,
+  ).format(toCostaRica(date)).replaceAll('.', '');
+
   /// Hora en 24 h: `16:00`.
   static String time(DateTime date, String locale) =>
       DateFormat('HH:mm', locale).format(toCostaRica(date));

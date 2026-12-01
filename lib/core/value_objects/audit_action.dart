@@ -31,6 +31,13 @@ class AuditAction {
   static const passwordReset = AuditAction._('user.password_reset');
   static const licenseUpdated = AuditAction._('license.updated');
   static const licenseExpired = AuditAction._('license.expired');
+  static const licenseRenewed = AuditAction._('license.renewed');
+  static const licenseCancelled = AuditAction._('license.cancelled');
+  static const userActivated = AuditAction._('user.activated');
+  static const userDeactivated = AuditAction._('user.deactivated');
+  static const bankReconnectRequested = AuditAction._(
+    'bank.reconnect_requested',
+  );
 
   @override
   String toString() => value;

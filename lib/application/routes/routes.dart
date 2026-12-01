@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sinpe_verify_admin_web/core/entities/app_user.dart';
 import 'package:sinpe_verify_admin_web/core/session/app_session.dart';
 import 'package:sinpe_verify_admin_web/features/companies/domain/entities/company_entity.dart';
+import 'package:sinpe_verify_admin_web/features/companies/presentation/widgets/company_detail_tab.dart';
 import 'package:sinpe_verify_admin_web/features/features.dart';
 
 import 'route_names.dart';
@@ -144,10 +145,18 @@ class AppRouter {
         ),
         // Va después de "new" para que /admin/companies/new no se tome como un ID.
         // Query `tab`: pestaña inicial del detalle (ej. `license`, `bank_connections`).
-        _module(
-          RouteNames.adminCompanyDetail,
-          RoutePaths.adminCompanyDetail,
-          'company_list',
+        GoRoute(
+          name: RouteNames.adminCompanyDetail,
+          path: RoutePaths.adminCompanyDetail,
+          pageBuilder: (_, state) => NoTransitionPage(
+            key: state.pageKey,
+            child: CompanyDetailPage(
+              companyId: state.pathParameters[RoutePaths.companyIdParam]!,
+              tab: CompanyDetailTab.fromQuery(
+                state.uri.queryParameters[RoutePaths.tabQuery],
+              ),
+            ),
+          ),
         ),
         _module(RouteNames.adminUsers, RoutePaths.adminUsers, 'platform_users'),
         _module(RouteNames.adminLicenses, RoutePaths.adminLicenses, 'licenses'),

@@ -1,4 +1,4 @@
-import 'package:sinpe_verify_admin_web/features/admin_dashboard/domain/value_objects/audit_action.dart';
+import 'package:sinpe_verify_admin_web/core/value_objects/audit_action.dart';
 
 /// Registro de la auditoría de plataforma (`audit_logs` con scope `platform`).
 class PlatformActivityEntity {

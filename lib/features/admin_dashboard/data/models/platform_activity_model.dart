@@ -1,5 +1,5 @@
-import 'package:sinpe_verify_admin_web/features/admin_dashboard/domain/entities/platform_activity_entity.dart';
-import 'package:sinpe_verify_admin_web/features/admin_dashboard/domain/value_objects/audit_action.dart';
+import 'package:sinpe_verify_admin_web/core/entities/platform_activity_entity.dart';
+import 'package:sinpe_verify_admin_web/core/value_objects/audit_action.dart';
 
 class PlatformActivityModel {
   final String id;

@@ -20,6 +20,7 @@ class AppStatCard extends StatelessWidget {
     this.actionLabel,
     this.tone = AppStatCardTone.neutral,
     this.onTap,
+    this.valueFontSize = 26,
   });
 
   final String label;
@@ -28,6 +29,9 @@ class AppStatCard extends StatelessWidget {
   final String? actionLabel;
   final AppStatCardTone tone;
   final VoidCallback? onTap;
+
+  /// Tamaño de la cifra. Para textos (ej. "Hace 3 min") usar uno menor.
+  final double valueFontSize;
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +88,7 @@ class AppStatCard extends StatelessWidget {
                         : FontWeight.w400,
                   ),
                 ),
-                Text(value, style: AppText.amount(fontSize: 26)),
+                Text(value, style: AppText.amount(fontSize: valueFontSize)),
                 if (actionLabel != null)
                   Row(
                     mainAxisSize: MainAxisSize.min,

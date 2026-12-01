@@ -1421,6 +1421,408 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Usuario: {username} · Contraseña temporal: {password}'**
   String companyCreateCredentialsText(String username, String password);
+
+  /// No description provided for @auditActionUserActivated.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario activado'**
+  String get auditActionUserActivated;
+
+  /// No description provided for @auditActionUserDeactivated.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario desactivado'**
+  String get auditActionUserDeactivated;
+
+  /// No description provided for @auditActionLicenseRenewed.
+  ///
+  /// In es, this message translates to:
+  /// **'Licencia renovada'**
+  String get auditActionLicenseRenewed;
+
+  /// No description provided for @auditActionLicenseCancelled.
+  ///
+  /// In es, this message translates to:
+  /// **'Licencia cancelada'**
+  String get auditActionLicenseCancelled;
+
+  /// No description provided for @auditActionBankReconnectRequested.
+  ///
+  /// In es, this message translates to:
+  /// **'Aviso de reconexión enviado'**
+  String get auditActionBankReconnectRequested;
+
+  /// No description provided for @commonSaveChanges.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar cambios'**
+  String get commonSaveChanges;
+
+  /// No description provided for @commonRoleAdmin.
+  ///
+  /// In es, this message translates to:
+  /// **'Administrador'**
+  String get commonRoleAdmin;
+
+  /// No description provided for @commonRoleEmployee.
+  ///
+  /// In es, this message translates to:
+  /// **'Empleado'**
+  String get commonRoleEmployee;
+
+  /// No description provided for @commonUserActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Activo'**
+  String get commonUserActive;
+
+  /// No description provided for @commonUserInactive.
+  ///
+  /// In es, this message translates to:
+  /// **'Inactivo'**
+  String get commonUserInactive;
+
+  /// No description provided for @companyDetailBack.
+  ///
+  /// In es, this message translates to:
+  /// **'Compañías'**
+  String get companyDetailBack;
+
+  /// No description provided for @companyDetailCreatedOn.
+  ///
+  /// In es, this message translates to:
+  /// **'{code} · creada el {date}'**
+  String companyDetailCreatedOn(String code, String date);
+
+  /// No description provided for @companyDetailNotFound.
+  ///
+  /// In es, this message translates to:
+  /// **'No encontramos esta compañía. Puede que el enlace esté mal escrito.'**
+  String get companyDetailNotFound;
+
+  /// No description provided for @companyDetailLoadError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos cargar la compañía. Revisá tu conexión e intentá de nuevo.'**
+  String get companyDetailLoadError;
+
+  /// No description provided for @companyDetailTabSummary.
+  ///
+  /// In es, this message translates to:
+  /// **'Resumen'**
+  String get companyDetailTabSummary;
+
+  /// No description provided for @companyDetailTabUsers.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuarios'**
+  String get companyDetailTabUsers;
+
+  /// No description provided for @companyDetailTabBank.
+  ///
+  /// In es, this message translates to:
+  /// **'Conexiones bancarias'**
+  String get companyDetailTabBank;
+
+  /// No description provided for @companyDetailTabLicense.
+  ///
+  /// In es, this message translates to:
+  /// **'Licencia'**
+  String get companyDetailTabLicense;
+
+  /// No description provided for @companyDetailTabActivity.
+  ///
+  /// In es, this message translates to:
+  /// **'Actividad'**
+  String get companyDetailTabActivity;
+
+  /// No description provided for @companyDetailStatTransactions.
+  ///
+  /// In es, this message translates to:
+  /// **'Transacciones procesadas'**
+  String get companyDetailStatTransactions;
+
+  /// No description provided for @companyDetailStatCustomers.
+  ///
+  /// In es, this message translates to:
+  /// **'Clientes registrados'**
+  String get companyDetailStatCustomers;
+
+  /// No description provided for @companyDetailStatActiveUsers.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuarios activos'**
+  String get companyDetailStatActiveUsers;
+
+  /// No description provided for @companyDetailStatLocations.
+  ///
+  /// In es, this message translates to:
+  /// **'Locales'**
+  String get companyDetailStatLocations;
+
+  /// No description provided for @companyDetailStatLastActivity.
+  ///
+  /// In es, this message translates to:
+  /// **'Última actividad'**
+  String get companyDetailStatLastActivity;
+
+  /// No description provided for @companyDetailOfLimit.
+  ///
+  /// In es, this message translates to:
+  /// **'{used} de {limit}'**
+  String companyDetailOfLimit(int used, int limit);
+
+  /// No description provided for @companyDetailPrivacyNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Por privacidad, este panel muestra solo métricas agregadas. Los datos personales de los clientes del comercio no son visibles para SINPE VERIFY.'**
+  String get companyDetailPrivacyNote;
+
+  /// No description provided for @companyDetailUsersEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin usuarios.'**
+  String get companyDetailUsersEmpty;
+
+  /// No description provided for @companyDetailUserPending.
+  ///
+  /// In es, this message translates to:
+  /// **'Pendiente de primer ingreso'**
+  String get companyDetailUserPending;
+
+  /// No description provided for @companyDetailUserLastAccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Último acceso {when}'**
+  String companyDetailUserLastAccess(String when);
+
+  /// No description provided for @companyDetailUserNeverAccessed.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin accesos'**
+  String get companyDetailUserNeverAccessed;
+
+  /// No description provided for @companyDetailResetPassword.
+  ///
+  /// In es, this message translates to:
+  /// **'Restablecer clave'**
+  String get companyDetailResetPassword;
+
+  /// No description provided for @companyDetailDeactivate.
+  ///
+  /// In es, this message translates to:
+  /// **'Desactivar'**
+  String get companyDetailDeactivate;
+
+  /// No description provided for @companyDetailActivate.
+  ///
+  /// In es, this message translates to:
+  /// **'Activar'**
+  String get companyDetailActivate;
+
+  /// No description provided for @companyDetailResetTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Restablecer la contraseña de {name}?'**
+  String companyDetailResetTitle(String name);
+
+  /// No description provided for @companyDetailResetBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Se generará una contraseña temporal para entregar manualmente. {firstName} deberá cambiarla al ingresar.'**
+  String companyDetailResetBody(String firstName);
+
+  /// No description provided for @companyDetailResetConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Restablecer'**
+  String get companyDetailResetConfirm;
+
+  /// No description provided for @companyDetailResetDoneTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Contraseña restablecida'**
+  String get companyDetailResetDoneTitle;
+
+  /// No description provided for @companyDetailResetDoneBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Entregá estas credenciales a {name}.'**
+  String companyDetailResetDoneBody(String name);
+
+  /// No description provided for @companyDetailDeactivateTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Desactivar a {name}?'**
+  String companyDetailDeactivateTitle(String name);
+
+  /// No description provided for @companyDetailDeactivateBody.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} ({company}) no podrá ingresar desde ahora. Su historial se conserva.'**
+  String companyDetailDeactivateBody(String name, String company);
+
+  /// No description provided for @companyDetailActivateTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Activar a {name}?'**
+  String companyDetailActivateTitle(String name);
+
+  /// No description provided for @companyDetailActivateBody.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} podrá volver a ingresar.'**
+  String companyDetailActivateBody(String name);
+
+  /// No description provided for @companyDetailUserDeactivated.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} fue desactivado.'**
+  String companyDetailUserDeactivated(String name);
+
+  /// No description provided for @companyDetailUserActivated.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} fue activado.'**
+  String companyDetailUserActivated(String name);
+
+  /// No description provided for @companyDetailBankTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Locales y correos bancarios'**
+  String get companyDetailBankTitle;
+
+  /// No description provided for @companyDetailBankLimit.
+  ///
+  /// In es, this message translates to:
+  /// **'{used} de {limit} locales permitidos · licencia {plan}'**
+  String companyDetailBankLimit(int used, int limit, String plan);
+
+  /// No description provided for @companyDetailBankNoEmail.
+  ///
+  /// In es, this message translates to:
+  /// **'sin correo'**
+  String get companyDetailBankNoEmail;
+
+  /// No description provided for @companyDetailBankSynced.
+  ///
+  /// In es, this message translates to:
+  /// **'{status} · {when}'**
+  String companyDetailBankSynced(String status, String when);
+
+  /// No description provided for @companyDetailBankHint.
+  ///
+  /// In es, this message translates to:
+  /// **'El cambio de correo lo hace el Administrador del comercio desde su Configuración.'**
+  String get companyDetailBankHint;
+
+  /// No description provided for @companyDetailBankAskReconnect.
+  ///
+  /// In es, this message translates to:
+  /// **'Avisar al comercio que reconecte'**
+  String get companyDetailBankAskReconnect;
+
+  /// No description provided for @companyDetailBankAskSent.
+  ///
+  /// In es, this message translates to:
+  /// **'Aviso enviado a los administradores de {name}.'**
+  String companyDetailBankAskSent(String name);
+
+  /// No description provided for @companyDetailBankNoLocations.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta compañía todavía no tiene locales.'**
+  String get companyDetailBankNoLocations;
+
+  /// No description provided for @companyDetailLicenseTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Licencia'**
+  String get companyDetailLicenseTitle;
+
+  /// No description provided for @companyDetailLicensePeriod.
+  ///
+  /// In es, this message translates to:
+  /// **'Desde {start} · vence {end}'**
+  String companyDetailLicensePeriod(String start, String end);
+
+  /// No description provided for @companyDetailLicenseCancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar licencia'**
+  String get companyDetailLicenseCancel;
+
+  /// No description provided for @companyDetailLicenseRenew.
+  ///
+  /// In es, this message translates to:
+  /// **'Renovar 12 meses'**
+  String get companyDetailLicenseRenew;
+
+  /// No description provided for @companyDetailLicenseSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Licencia actualizada.'**
+  String get companyDetailLicenseSaved;
+
+  /// No description provided for @companyDetailLicenseRenewed.
+  ///
+  /// In es, this message translates to:
+  /// **'Licencia de {name} renovada hasta el {date}.'**
+  String companyDetailLicenseRenewed(String name, String date);
+
+  /// No description provided for @companyDetailLicenseCancelled.
+  ///
+  /// In es, this message translates to:
+  /// **'Licencia de {name} cancelada.'**
+  String companyDetailLicenseCancelled(String name);
+
+  /// No description provided for @companyDetailLicenseCancelTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cancelar la licencia de {name}?'**
+  String companyDetailLicenseCancelTitle(String name);
+
+  /// No description provided for @companyDetailLicenseCancelBody.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Nadie de {name} podrá ingresar hasta que se emita una licencia nueva.} =1{El usuario activo de {name} perderá acceso de inmediato y no podrá ingresar hasta que se emita una licencia nueva.} other{Los {count} usuarios activos de {name} perderán acceso de inmediato y no podrán ingresar hasta que se emita una licencia nueva.}}'**
+  String companyDetailLicenseCancelBody(int count, String name);
+
+  /// No description provided for @companyDetailLicenseErrorUsersBelow.
+  ///
+  /// In es, this message translates to:
+  /// **'No puede ser menor que los usuarios activos ({count}).'**
+  String companyDetailLicenseErrorUsersBelow(int count);
+
+  /// No description provided for @companyDetailLicenseErrorLocationsBelow.
+  ///
+  /// In es, this message translates to:
+  /// **'No puede ser menor que los locales actuales ({count}).'**
+  String companyDetailLicenseErrorLocationsBelow(int count);
+
+  /// No description provided for @companyDetailLicenseErrorEnd.
+  ///
+  /// In es, this message translates to:
+  /// **'El vencimiento debe ser posterior al inicio.'**
+  String get companyDetailLicenseErrorEnd;
+
+  /// No description provided for @companyDetailActivityEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin actividad registrada para esta compañía.'**
+  String get companyDetailActivityEmpty;
+
+  /// No description provided for @commonClose.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar'**
+  String get commonClose;
+
+  /// No description provided for @companiesLicensePillLabeled.
+  ///
+  /// In es, this message translates to:
+  /// **'Licencia {status}'**
+  String companiesLicensePillLabeled(String status);
 }
 
 class _AppLocalizationsDelegate

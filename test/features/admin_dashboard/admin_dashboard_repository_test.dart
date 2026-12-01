@@ -6,7 +6,7 @@ import 'package:sinpe_verify_admin_web/features/admin_dashboard/data/models/admi
 import 'package:sinpe_verify_admin_web/features/admin_dashboard/data/repositories/admin_dashboard_repository_impl.dart';
 import 'package:sinpe_verify_admin_web/features/admin_dashboard/domain/entities/follow_up_entity.dart';
 import 'package:sinpe_verify_admin_web/features/admin_dashboard/domain/errors/admin_dashboard_failure.dart';
-import 'package:sinpe_verify_admin_web/features/admin_dashboard/domain/value_objects/audit_action.dart';
+import 'package:sinpe_verify_admin_web/core/value_objects/audit_action.dart';
 
 class _FailingDataSource implements AdminDashboardDataSource {
   @override

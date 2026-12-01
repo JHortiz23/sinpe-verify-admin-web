@@ -1,6 +1,7 @@
 import 'package:sinpe_verify_admin_web/core/entities/bank_connection_status.dart';
 import 'package:sinpe_verify_admin_web/core/entities/license.dart';
 import 'package:sinpe_verify_admin_web/core/utils/formatters.dart';
+import 'package:sinpe_verify_admin_web/core/value_objects/audit_action.dart';
 import 'package:sinpe_verify_admin_web/l10n/app_localizations.dart';
 
 /// Textos traducidos de valores que usan varias features (planes, estados,
@@ -68,4 +69,38 @@ abstract final class AppLabels {
     }
     return shortDate(date, now, locale);
   }
+
+  /// Igual que [relativeTime] pero para ir a mitad de frase:
+  /// "Último acceso hace 3 min", "Conectada · ayer 18:20".
+  static String relativeTimeInline(
+    AppLocalizations l10n,
+    DateTime date,
+    DateTime now,
+    String locale,
+  ) {
+    final text = relativeTime(l10n, date, now, locale);
+    return text.isEmpty ? text : text[0].toLowerCase() + text.substring(1);
+  }
+
+  /// Nombre de una acción de auditoría. Si el código es nuevo y la app aún
+  /// no lo conoce, muestra un texto genérico.
+  static String auditAction(AppLocalizations l10n, AuditAction action) =>
+      switch (action) {
+        AuditAction.login => l10n.auditActionLogin,
+        AuditAction.companyCreated => l10n.auditActionCompanyCreated,
+        AuditAction.companySuspended => l10n.auditActionCompanySuspended,
+        AuditAction.companyReactivated => l10n.auditActionCompanyReactivated,
+        AuditAction.accessRevoked => l10n.auditActionAccessRevoked,
+        AuditAction.userCreated => l10n.auditActionUserCreated,
+        AuditAction.userActivated => l10n.auditActionUserActivated,
+        AuditAction.userDeactivated => l10n.auditActionUserDeactivated,
+        AuditAction.passwordReset => l10n.auditActionPasswordReset,
+        AuditAction.licenseUpdated => l10n.auditActionLicenseUpdated,
+        AuditAction.licenseRenewed => l10n.auditActionLicenseRenewed,
+        AuditAction.licenseCancelled => l10n.auditActionLicenseCancelled,
+        AuditAction.licenseExpired => l10n.auditActionLicenseExpired,
+        AuditAction.bankReconnectRequested =>
+          l10n.auditActionBankReconnectRequested,
+        _ => l10n.auditActionOther,
+      };
 }

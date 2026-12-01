@@ -12,11 +12,10 @@ import 'package:sinpe_verify_admin_web/features/companies/presentation/widgets/c
 import 'package:sinpe_verify_admin_web/features/companies/presentation/widgets/companies_header.dart';
 import 'package:sinpe_verify_admin_web/features/companies/presentation/widgets/companies_skeleton.dart';
 import 'package:sinpe_verify_admin_web/features/companies/presentation/widgets/companies_table.dart';
+import 'package:sinpe_verify_admin_web/features/companies/presentation/widgets/company_status_flows.dart';
 import 'package:sinpe_verify_admin_web/l10n/app_localizations.dart';
-import 'package:sinpe_verify_admin_web/shared/widgets/feedback/app_confirm_dialog.dart';
 import 'package:sinpe_verify_admin_web/shared/widgets/feedback/app_empty_state.dart';
 import 'package:sinpe_verify_admin_web/shared/widgets/feedback/app_load_error.dart';
-import 'package:sinpe_verify_admin_web/shared/widgets/feedback/app_toast.dart';
 import 'package:sinpe_verify_admin_web/shared/widgets/layout/app_card.dart';
 
 /// Listado de compañías del Super Admin (`/admin/companies`).
@@ -113,79 +112,37 @@ class _CompaniesPageState extends State<CompaniesPage> {
     pathParameters: {RoutePaths.companyIdParam: company.id},
   );
 
-  // ** Acciones con confirmación ** //
+  // ** Acciones con confirmación (mismas que en el detalle) ** //
 
-  Future<void> _onToggleStatus(CompanyEntity company) async {
-    final l10n = AppLocalizations.of(context);
-    final suspend = company.isActive;
-
-    final confirmed = await AppConfirmDialog.show(
+  Future<void> _onToggleStatus(CompanyEntity company) => _runAction(
+    company,
+    () => CompanyStatusFlows.toggleStatus(
       context,
-      title: suspend
-          ? l10n.companiesSuspendTitle(company.name)
-          : l10n.companiesReactivateTitle(company.name),
-      body: suspend
-          ? l10n.companiesSuspendBody(company.usersCount, company.name)
-          : l10n.companiesReactivateBody(company.usersCount),
-      confirmLabel: suspend
-          ? l10n.companiesSuspendConfirm
-          : l10n.companiesReactivateConfirm,
-      cancelLabel: l10n.commonCancel,
-      destructive: suspend,
-    );
-    if (!confirmed || !mounted) return;
+      company,
+      usersCount: company.usersCount,
+    ),
+  );
 
-    await _runAction(company, () async {
-      await Injector.changeCompanyStatusUseCase(company);
-      if (!mounted) return;
-      AppToast.show(
-        context,
-        suspend
-            ? l10n.companiesSuspended(company.name)
-            : l10n.companiesReactivated(company.name),
-        kind: suspend ? AppToastKind.warning : AppToastKind.success,
-      );
-      await _load();
-    });
-  }
-
-  Future<void> _onRevokeAccess(CompanyEntity company) async {
-    final l10n = AppLocalizations.of(context);
-
-    final confirmed = await AppConfirmDialog.show(
+  Future<void> _onRevokeAccess(CompanyEntity company) => _runAction(
+    company,
+    () => CompanyStatusFlows.revokeAccess(
       context,
-      title: l10n.companiesRevokeTitle(company.name),
-      body: l10n.companiesRevokeBody(company.usersCount, company.name),
-      confirmLabel: l10n.companiesRevokeConfirm,
-      cancelLabel: l10n.commonCancel,
-      destructive: true,
-    );
-    if (!confirmed || !mounted) return;
+      company,
+      usersCount: company.usersCount,
+    ),
+  );
 
-    await _runAction(company, () async {
-      final signedOut = await Injector.revokeCompanyAccessUseCase(company.id);
-      if (!mounted) return;
-      AppToast.show(context, l10n.companiesRevoked(signedOut, company.name));
-    });
-  }
-
+  /// Desactiva los botones de la compañía mientras dura la acción y recarga
+  /// la lista si cambió algo.
   Future<void> _runAction(
     CompanyEntity company,
-    Future<void> Function() run,
+    Future<bool> Function() run,
   ) async {
     setState(() => _busyIds.add(company.id));
-    try {
-      await run();
-    } catch (_) {
-      if (!mounted) return;
-      AppToast.show(
-        context,
-        AppLocalizations.of(context).companiesActionError,
-        kind: AppToastKind.error,
-      );
-    } finally {
-      if (mounted) setState(() => _busyIds.remove(company.id));
-    }
+    final changed = await run();
+    if (!mounted) return;
+    setState(() => _busyIds.remove(company.id));
+    if (changed) await _load();
   }
 
   // ** UI ** //

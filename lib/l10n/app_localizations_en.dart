@@ -820,4 +820,268 @@ class AppLocalizationsEn extends AppLocalizations {
   String companyCreateCredentialsText(String username, String password) {
     return 'Username: $username · Temporary password: $password';
   }
+
+  @override
+  String get auditActionUserActivated => 'User activated';
+
+  @override
+  String get auditActionUserDeactivated => 'User deactivated';
+
+  @override
+  String get auditActionLicenseRenewed => 'License renewed';
+
+  @override
+  String get auditActionLicenseCancelled => 'License cancelled';
+
+  @override
+  String get auditActionBankReconnectRequested => 'Reconnect request sent';
+
+  @override
+  String get commonSaveChanges => 'Save changes';
+
+  @override
+  String get commonRoleAdmin => 'Administrator';
+
+  @override
+  String get commonRoleEmployee => 'Employee';
+
+  @override
+  String get commonUserActive => 'Active';
+
+  @override
+  String get commonUserInactive => 'Inactive';
+
+  @override
+  String get companyDetailBack => 'Companies';
+
+  @override
+  String companyDetailCreatedOn(String code, String date) {
+    return '$code · created on $date';
+  }
+
+  @override
+  String get companyDetailNotFound =>
+      'We couldn\'t find this company. The link may be wrong.';
+
+  @override
+  String get companyDetailLoadError =>
+      'We couldn\'t load the company. Check your connection and try again.';
+
+  @override
+  String get companyDetailTabSummary => 'Summary';
+
+  @override
+  String get companyDetailTabUsers => 'Users';
+
+  @override
+  String get companyDetailTabBank => 'Bank connections';
+
+  @override
+  String get companyDetailTabLicense => 'License';
+
+  @override
+  String get companyDetailTabActivity => 'Activity';
+
+  @override
+  String get companyDetailStatTransactions => 'Processed transactions';
+
+  @override
+  String get companyDetailStatCustomers => 'Registered customers';
+
+  @override
+  String get companyDetailStatActiveUsers => 'Active users';
+
+  @override
+  String get companyDetailStatLocations => 'Locations';
+
+  @override
+  String get companyDetailStatLastActivity => 'Last activity';
+
+  @override
+  String companyDetailOfLimit(int used, int limit) {
+    return '$used of $limit';
+  }
+
+  @override
+  String get companyDetailPrivacyNote =>
+      'For privacy, this panel shows aggregate metrics only. The merchant\'s customers\' personal data isn\'t visible to SINPE VERIFY.';
+
+  @override
+  String get companyDetailUsersEmpty => 'No users.';
+
+  @override
+  String get companyDetailUserPending => 'First sign-in pending';
+
+  @override
+  String companyDetailUserLastAccess(String when) {
+    return 'Last access $when';
+  }
+
+  @override
+  String get companyDetailUserNeverAccessed => 'Never signed in';
+
+  @override
+  String get companyDetailResetPassword => 'Reset password';
+
+  @override
+  String get companyDetailDeactivate => 'Deactivate';
+
+  @override
+  String get companyDetailActivate => 'Activate';
+
+  @override
+  String companyDetailResetTitle(String name) {
+    return 'Reset $name\'s password?';
+  }
+
+  @override
+  String companyDetailResetBody(String firstName) {
+    return 'A temporary password will be generated for you to hand over. $firstName must change it on sign-in.';
+  }
+
+  @override
+  String get companyDetailResetConfirm => 'Reset';
+
+  @override
+  String get companyDetailResetDoneTitle => 'Password reset';
+
+  @override
+  String companyDetailResetDoneBody(String name) {
+    return 'Hand these credentials to $name.';
+  }
+
+  @override
+  String companyDetailDeactivateTitle(String name) {
+    return 'Deactivate $name?';
+  }
+
+  @override
+  String companyDetailDeactivateBody(String name, String company) {
+    return '$name ($company) won\'t be able to sign in from now on. Their history is kept.';
+  }
+
+  @override
+  String companyDetailActivateTitle(String name) {
+    return 'Activate $name?';
+  }
+
+  @override
+  String companyDetailActivateBody(String name) {
+    return '$name will be able to sign in again.';
+  }
+
+  @override
+  String companyDetailUserDeactivated(String name) {
+    return '$name was deactivated.';
+  }
+
+  @override
+  String companyDetailUserActivated(String name) {
+    return '$name was activated.';
+  }
+
+  @override
+  String get companyDetailBankTitle => 'Locations and bank emails';
+
+  @override
+  String companyDetailBankLimit(int used, int limit, String plan) {
+    return '$used of $limit allowed locations · $plan license';
+  }
+
+  @override
+  String get companyDetailBankNoEmail => 'no email';
+
+  @override
+  String companyDetailBankSynced(String status, String when) {
+    return '$status · $when';
+  }
+
+  @override
+  String get companyDetailBankHint =>
+      'The merchant\'s Administrator changes the email from their Settings.';
+
+  @override
+  String get companyDetailBankAskReconnect => 'Ask the merchant to reconnect';
+
+  @override
+  String companyDetailBankAskSent(String name) {
+    return 'Notice sent to $name\'s administrators.';
+  }
+
+  @override
+  String get companyDetailBankNoLocations =>
+      'This company has no locations yet.';
+
+  @override
+  String get companyDetailLicenseTitle => 'License';
+
+  @override
+  String companyDetailLicensePeriod(String start, String end) {
+    return 'From $start · expires $end';
+  }
+
+  @override
+  String get companyDetailLicenseCancel => 'Cancel license';
+
+  @override
+  String get companyDetailLicenseRenew => 'Renew 12 months';
+
+  @override
+  String get companyDetailLicenseSaved => 'License updated.';
+
+  @override
+  String companyDetailLicenseRenewed(String name, String date) {
+    return '$name\'s license renewed until $date.';
+  }
+
+  @override
+  String companyDetailLicenseCancelled(String name) {
+    return '$name\'s license cancelled.';
+  }
+
+  @override
+  String companyDetailLicenseCancelTitle(String name) {
+    return 'Cancel $name\'s license?';
+  }
+
+  @override
+  String companyDetailLicenseCancelBody(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The $count active users at $name will lose access immediately and can\'t sign in until a new license is issued.',
+      one:
+          'The active user at $name will lose access immediately and can\'t sign in until a new license is issued.',
+      zero:
+          'No one at $name will be able to sign in until a new license is issued.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String companyDetailLicenseErrorUsersBelow(int count) {
+    return 'Can\'t be lower than the active users ($count).';
+  }
+
+  @override
+  String companyDetailLicenseErrorLocationsBelow(int count) {
+    return 'Can\'t be lower than the current locations ($count).';
+  }
+
+  @override
+  String get companyDetailLicenseErrorEnd =>
+      'Expiration must be after the start date.';
+
+  @override
+  String get companyDetailActivityEmpty =>
+      'No activity recorded for this company.';
+
+  @override
+  String get commonClose => 'Close';
+
+  @override
+  String companiesLicensePillLabeled(String status) {
+    return 'License: $status';
+  }
 }

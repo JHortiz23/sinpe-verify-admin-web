@@ -33,15 +33,20 @@ class CompanyStatusPill extends StatelessWidget {
 
 /// Estado de la licencia. Si vence en 30 días o menos: "Vence en 12 días"
 /// en ámbar.
+///
+/// Con [withLabel] dice "Licencia activa" (para cuando no hay un encabezado
+/// de columna que lo aclare, ej. junto al estado de la compañía).
 class CompanyLicensePill extends StatelessWidget {
   const CompanyLicensePill({
     super.key,
     required this.company,
     required this.now,
+    this.withLabel = false,
   });
 
   final CompanyEntity company;
   final DateTime now;
+  final bool withLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +60,14 @@ class CompanyLicensePill extends StatelessWidget {
       );
     }
     return AppStatusPill(
-      label: AppLabels.licenseStatus(l10n, company.licenseStatus),
+      label: withLabel
+          ? l10n.companiesLicensePillLabeled(
+              AppLabels.licenseStatus(
+                l10n,
+                company.licenseStatus,
+              ).toLowerCase(),
+            )
+          : AppLabels.licenseStatus(l10n, company.licenseStatus),
       tone: switch (company.licenseStatus) {
         LicenseStatus.active => AppStatusTone.success,
         LicenseStatus.suspended => AppStatusTone.neutral,

@@ -6,6 +6,7 @@ export 'admin_dashboard/presentation/pages/admin_dashboard_page.dart';
 // Compañías
 export 'companies/presentation/pages/companies_page.dart';
 export 'companies/presentation/pages/company_create_page.dart';
+export 'companies/presentation/pages/company_detail_page.dart';
 
 // Login
 export 'login/presentation/pages/login_page.dart';

@@ -7,6 +7,13 @@ import 'package:sinpe_verify_admin_web/features/companies/domain/use_cases/chang
 import 'package:sinpe_verify_admin_web/features/companies/domain/use_cases/create_company_use_case.dart';
 import 'package:sinpe_verify_admin_web/features/companies/domain/use_cases/get_companies_use_case.dart';
 import 'package:sinpe_verify_admin_web/features/companies/domain/use_cases/revoke_company_access_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/companies/domain/use_cases/get_company_detail_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/companies/domain/use_cases/update_company_license_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/companies/domain/use_cases/renew_company_license_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/companies/domain/use_cases/cancel_company_license_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/companies/domain/use_cases/reset_company_user_password_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/companies/domain/use_cases/set_company_user_active_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/companies/domain/use_cases/request_bank_reconnect_use_case.dart';
 import 'package:sinpe_verify_admin_web/features/login/data/datasources/login_mock_datasource.dart';
 import 'package:sinpe_verify_admin_web/features/login/data/repositories/login_repository_impl.dart';
 import 'package:sinpe_verify_admin_web/features/login/domain/use_cases/login_use_case.dart';
@@ -50,4 +57,20 @@ abstract final class Injector {
   static const CreateCompanyUseCase createCompanyUseCase = CreateCompanyUseCase(
     _companiesRepository,
   );
+
+  // Detalle de compañía
+  static const GetCompanyDetailUseCase getCompanyDetailUseCase =
+      GetCompanyDetailUseCase(_companiesRepository);
+  static const UpdateCompanyLicenseUseCase updateCompanyLicenseUseCase =
+      UpdateCompanyLicenseUseCase(_companiesRepository);
+  static const RenewCompanyLicenseUseCase renewCompanyLicenseUseCase =
+      RenewCompanyLicenseUseCase(_companiesRepository);
+  static const CancelCompanyLicenseUseCase cancelCompanyLicenseUseCase =
+      CancelCompanyLicenseUseCase(_companiesRepository);
+  static const ResetCompanyUserPasswordUseCase resetCompanyUserPasswordUseCase =
+      ResetCompanyUserPasswordUseCase(_companiesRepository);
+  static const SetCompanyUserActiveUseCase setCompanyUserActiveUseCase =
+      SetCompanyUserActiveUseCase(_companiesRepository);
+  static const RequestBankReconnectUseCase requestBankReconnectUseCase =
+      RequestBankReconnectUseCase(_companiesRepository);
 }

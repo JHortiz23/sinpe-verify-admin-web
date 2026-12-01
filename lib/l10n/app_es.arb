@@ -441,5 +441,260 @@
         "type": "String"
       }
     }
+  },
+  "auditActionUserActivated": "Usuario activado",
+  "auditActionUserDeactivated": "Usuario desactivado",
+  "auditActionLicenseRenewed": "Licencia renovada",
+  "auditActionLicenseCancelled": "Licencia cancelada",
+  "auditActionBankReconnectRequested": "Aviso de reconexión enviado",
+  "commonSaveChanges": "Guardar cambios",
+  "commonRoleAdmin": "Administrador",
+  "commonRoleEmployee": "Empleado",
+  "commonUserActive": "Activo",
+  "commonUserInactive": "Inactivo",
+  "companyDetailBack": "Compañías",
+  "companyDetailCreatedOn": "{code} · creada el {date}",
+  "@companyDetailCreatedOn": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "companyDetailNotFound": "No encontramos esta compañía. Puede que el enlace esté mal escrito.",
+  "companyDetailLoadError": "No pudimos cargar la compañía. Revisá tu conexión e intentá de nuevo.",
+  "companyDetailTabSummary": "Resumen",
+  "companyDetailTabUsers": "Usuarios",
+  "companyDetailTabBank": "Conexiones bancarias",
+  "companyDetailTabLicense": "Licencia",
+  "companyDetailTabActivity": "Actividad",
+  "companyDetailStatTransactions": "Transacciones procesadas",
+  "companyDetailStatCustomers": "Clientes registrados",
+  "companyDetailStatActiveUsers": "Usuarios activos",
+  "companyDetailStatLocations": "Locales",
+  "companyDetailStatLastActivity": "Última actividad",
+  "companyDetailOfLimit": "{used} de {limit}",
+  "@companyDetailOfLimit": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "companyDetailPrivacyNote": "Por privacidad, este panel muestra solo métricas agregadas. Los datos personales de los clientes del comercio no son visibles para SINPE VERIFY.",
+  "companyDetailUsersEmpty": "Sin usuarios.",
+  "companyDetailUserPending": "Pendiente de primer ingreso",
+  "companyDetailUserLastAccess": "Último acceso {when}",
+  "@companyDetailUserLastAccess": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "companyDetailUserNeverAccessed": "Sin accesos",
+  "companyDetailResetPassword": "Restablecer clave",
+  "companyDetailDeactivate": "Desactivar",
+  "companyDetailActivate": "Activar",
+  "companyDetailResetTitle": "¿Restablecer la contraseña de {name}?",
+  "@companyDetailResetTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyDetailResetBody": "Se generará una contraseña temporal para entregar manualmente. {firstName} deberá cambiarla al ingresar.",
+  "@companyDetailResetBody": {
+    "placeholders": {
+      "firstName": {
+        "type": "String"
+      }
+    }
+  },
+  "companyDetailResetConfirm": "Restablecer",
+  "companyDetailResetDoneTitle": "Contraseña restablecida",
+  "companyDetailResetDoneBody": "Entregá estas credenciales a {name}.",
+  "@companyDetailResetDoneBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyDetailDeactivateTitle": "¿Desactivar a {name}?",
+  "@companyDetailDeactivateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyDetailDeactivateBody": "{name} ({company}) no podrá ingresar desde ahora. Su historial se conserva.",
+  "@companyDetailDeactivateBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "companyDetailActivateTitle": "¿Activar a {name}?",
+  "@companyDetailActivateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyDetailActivateBody": "{name} podrá volver a ingresar.",
+  "@companyDetailActivateBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyDetailUserDeactivated": "{name} fue desactivado.",
+  "@companyDetailUserDeactivated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyDetailUserActivated": "{name} fue activado.",
+  "@companyDetailUserActivated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyDetailBankTitle": "Locales y correos bancarios",
+  "companyDetailBankLimit": "{used} de {limit} locales permitidos · licencia {plan}",
+  "@companyDetailBankLimit": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      },
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "companyDetailBankNoEmail": "sin correo",
+  "companyDetailBankSynced": "{status} · {when}",
+  "@companyDetailBankSynced": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "companyDetailBankHint": "El cambio de correo lo hace el Administrador del comercio desde su Configuración.",
+  "companyDetailBankAskReconnect": "Avisar al comercio que reconecte",
+  "companyDetailBankAskSent": "Aviso enviado a los administradores de {name}.",
+  "@companyDetailBankAskSent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyDetailBankNoLocations": "Esta compañía todavía no tiene locales.",
+  "companyDetailLicenseTitle": "Licencia",
+  "companyDetailLicensePeriod": "Desde {start} · vence {end}",
+  "@companyDetailLicensePeriod": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "companyDetailLicenseCancel": "Cancelar licencia",
+  "companyDetailLicenseRenew": "Renovar 12 meses",
+  "companyDetailLicenseSaved": "Licencia actualizada.",
+  "companyDetailLicenseRenewed": "Licencia de {name} renovada hasta el {date}.",
+  "@companyDetailLicenseRenewed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "companyDetailLicenseCancelled": "Licencia de {name} cancelada.",
+  "@companyDetailLicenseCancelled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyDetailLicenseCancelTitle": "¿Cancelar la licencia de {name}?",
+  "@companyDetailLicenseCancelTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyDetailLicenseCancelBody": "{count, plural, =0{Nadie de {name} podrá ingresar hasta que se emita una licencia nueva.} =1{El usuario activo de {name} perderá acceso de inmediato y no podrá ingresar hasta que se emita una licencia nueva.} other{Los {count} usuarios activos de {name} perderán acceso de inmediato y no podrán ingresar hasta que se emita una licencia nueva.}}",
+  "@companyDetailLicenseCancelBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "companyDetailLicenseErrorUsersBelow": "No puede ser menor que los usuarios activos ({count}).",
+  "@companyDetailLicenseErrorUsersBelow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companyDetailLicenseErrorLocationsBelow": "No puede ser menor que los locales actuales ({count}).",
+  "@companyDetailLicenseErrorLocationsBelow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "companyDetailLicenseErrorEnd": "El vencimiento debe ser posterior al inicio.",
+  "companyDetailActivityEmpty": "Sin actividad registrada para esta compañía.",
+  "commonClose": "Cerrar",
+  "companiesLicensePillLabeled": "Licencia {status}",
+  "@companiesLicensePillLabeled": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -1,5 +1,5 @@
 import 'package:sinpe_verify_admin_web/features/admin_dashboard/domain/entities/follow_up_entity.dart';
-import 'package:sinpe_verify_admin_web/features/admin_dashboard/domain/entities/platform_activity_entity.dart';
+import 'package:sinpe_verify_admin_web/core/entities/platform_activity_entity.dart';
 import 'package:sinpe_verify_admin_web/features/admin_dashboard/domain/entities/platform_stats_entity.dart';
 
 /// Todo lo que muestra el dashboard del Super Admin. Viene en una sola
