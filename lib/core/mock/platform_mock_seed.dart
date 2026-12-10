@@ -1,9 +1,10 @@
-/// Compañías de prueba (tomadas del prototipo) con todo lo que la base
-/// guardaría: licencia, usuarios, locales, métricas y auditoría.
+/// Datos iniciales de [PlatformMockDb]: compañías de prueba (tomadas del
+/// prototipo) con todo lo que la base guardaría: licencia, usuarios, locales,
+/// métricas y auditoría.
 ///
 /// Las fechas se calculan respecto a [nowUtc] para que "vence en 12 días",
 /// "Hace 3 min" o "Ayer 12:00" se vean reales cualquier día.
-List<Map<String, dynamic>> companiesMockSeed(DateTime nowUtc) {
+List<Map<String, dynamic>> platformMockSeed(DateTime nowUtc) {
   const crOffset = Duration(hours: 6); // Costa Rica: UTC-6
   final crNow = nowUtc.subtract(crOffset);
   final crMidnightUtc = DateTime.utc(
@@ -75,7 +76,7 @@ List<Map<String, dynamic>> companiesMockSeed(DateTime nowUtc) {
     'created_at': createdAt,
   };
 
-  return [
+  final companies = <Map<String, dynamic>>[
     {
       'id': 'co-01',
       'code': 'SV-0142',
@@ -338,4 +339,30 @@ List<Map<String, dynamic>> companiesMockSeed(DateTime nowUtc) {
       ],
     },
   ];
+
+  // Correo de cada usuario (dominio de su comercio, como en el prototipo) y
+  // locales asignados a cada empleado (SPEC R8: al menos uno).
+  const domains = {
+    'co-01': 'panaderialaesquina.cr',
+    'co-02': 'sodaelrinconcito.cr',
+    'co-03': 'ferreterialospinos.cr',
+    'co-04': 'farmaciasanrafael.cr',
+    'co-05': 'cafemontana.cr',
+    'co-06': 'salonbellavista.cr',
+  };
+  for (final c in companies) {
+    final locationIds = [
+      for (final l in (c['locations'] as List).cast<Map<String, dynamic>>())
+        l['id'] as String,
+    ];
+    for (final u in (c['users'] as List).cast<Map<String, dynamic>>()) {
+      u['email'] = '${u['username']}@${domains[c['id']]}';
+      u['location_ids'] = u['role'] != 'employee'
+          ? <String>[]
+          : u['username'] == 'diego'
+          ? ['l-02']
+          : locationIds;
+    }
+  }
+  return companies;
 }

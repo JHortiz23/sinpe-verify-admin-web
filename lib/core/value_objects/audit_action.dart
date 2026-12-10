@@ -33,6 +33,8 @@ class AuditAction {
   static const licenseExpired = AuditAction._('license.expired');
   static const licenseRenewed = AuditAction._('license.renewed');
   static const licenseCancelled = AuditAction._('license.cancelled');
+  static const userUpdated = AuditAction._('user.updated');
+  static const sessionsRevoked = AuditAction._('user.sessions_revoked');
   static const userActivated = AuditAction._('user.activated');
   static const userDeactivated = AuditAction._('user.deactivated');
   static const bankReconnectRequested = AuditAction._(

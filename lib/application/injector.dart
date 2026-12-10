@@ -17,6 +17,15 @@ import 'package:sinpe_verify_admin_web/features/companies/domain/use_cases/reque
 import 'package:sinpe_verify_admin_web/features/login/data/datasources/login_mock_datasource.dart';
 import 'package:sinpe_verify_admin_web/features/login/data/repositories/login_repository_impl.dart';
 import 'package:sinpe_verify_admin_web/features/login/domain/use_cases/login_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/platform_users/data/datasources/platform_users_mock_datasource.dart';
+import 'package:sinpe_verify_admin_web/features/platform_users/data/repositories/platform_users_repository_impl.dart';
+import 'package:sinpe_verify_admin_web/features/platform_users/domain/use_cases/get_platform_users_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/platform_users/domain/use_cases/get_company_options_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/platform_users/domain/use_cases/create_platform_user_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/platform_users/domain/use_cases/update_platform_user_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/platform_users/domain/use_cases/reset_platform_user_password_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/platform_users/domain/use_cases/set_platform_user_active_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/platform_users/domain/use_cases/revoke_platform_user_sessions_use_case.dart';
 import 'package:sinpe_verify_admin_web/features/side_menu/data/datasources/side_menu_mock_datasource.dart';
 import 'package:sinpe_verify_admin_web/features/side_menu/data/repositories/side_menu_repository_impl.dart';
 import 'package:sinpe_verify_admin_web/features/side_menu/domain/use_cases/get_side_menu_use_case.dart';
@@ -73,4 +82,26 @@ abstract final class Injector {
       SetCompanyUserActiveUseCase(_companiesRepository);
   static const RequestBankReconnectUseCase requestBankReconnectUseCase =
       RequestBankReconnectUseCase(_companiesRepository);
+
+  // ** Administradores y empleados ** //
+  static const PlatformUsersRepositoryImpl _platformUsersRepository =
+      PlatformUsersRepositoryImpl(PlatformUsersMockDataSource());
+  static const GetPlatformUsersUseCase getPlatformUsersUseCase =
+      GetPlatformUsersUseCase(_platformUsersRepository);
+  static const GetCompanyOptionsUseCase getCompanyOptionsUseCase =
+      GetCompanyOptionsUseCase(_platformUsersRepository);
+  static const CreatePlatformUserUseCase createPlatformUserUseCase =
+      CreatePlatformUserUseCase(_platformUsersRepository);
+  static const UpdatePlatformUserUseCase updatePlatformUserUseCase =
+      UpdatePlatformUserUseCase(_platformUsersRepository);
+  static const ResetPlatformUserPasswordUseCase
+  resetPlatformUserPasswordUseCase = ResetPlatformUserPasswordUseCase(
+    _platformUsersRepository,
+  );
+  static const SetPlatformUserActiveUseCase setPlatformUserActiveUseCase =
+      SetPlatformUserActiveUseCase(_platformUsersRepository);
+  static const RevokePlatformUserSessionsUseCase
+  revokePlatformUserSessionsUseCase = RevokePlatformUserSessionsUseCase(
+    _platformUsersRepository,
+  );
 }

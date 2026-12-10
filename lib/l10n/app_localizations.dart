@@ -1823,6 +1823,426 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Licencia {status}'**
   String companiesLicensePillLabeled(String status);
+
+  /// No description provided for @auditActionUserUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario actualizado'**
+  String get auditActionUserUpdated;
+
+  /// No description provided for @auditActionSessionsRevoked.
+  ///
+  /// In es, this message translates to:
+  /// **'Sesiones revocadas'**
+  String get auditActionSessionsRevoked;
+
+  /// No description provided for @commonCredentialsUsername.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario'**
+  String get commonCredentialsUsername;
+
+  /// No description provided for @commonCredentialsPassword.
+  ///
+  /// In es, this message translates to:
+  /// **'Contraseña temporal'**
+  String get commonCredentialsPassword;
+
+  /// No description provided for @commonCredentialsDeliverTo.
+  ///
+  /// In es, this message translates to:
+  /// **'Entregá estas credenciales a {name}.'**
+  String commonCredentialsDeliverTo(String name);
+
+  /// No description provided for @commonCredentialsNote.
+  ///
+  /// In es, this message translates to:
+  /// **'En el primer ingreso se le pedirá cambiar la contraseña. Entregala por un medio seguro: no se vuelve a mostrar.'**
+  String get commonCredentialsNote;
+
+  /// No description provided for @commonCredentialsCopy.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar credenciales'**
+  String get commonCredentialsCopy;
+
+  /// No description provided for @commonCredentialsCopied.
+  ///
+  /// In es, this message translates to:
+  /// **'Credenciales copiadas'**
+  String get commonCredentialsCopied;
+
+  /// No description provided for @commonCredentialsText.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario: {username} · Contraseña temporal: {password}'**
+  String commonCredentialsText(String username, String password);
+
+  /// No description provided for @platformUsersTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuarios'**
+  String get platformUsersTitle;
+
+  /// No description provided for @platformUsersSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Administradores y empleados de todas las compañías.'**
+  String get platformUsersSubtitle;
+
+  /// No description provided for @platformUsersCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear usuario'**
+  String get platformUsersCreate;
+
+  /// No description provided for @platformUsersSearchHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar por nombre, usuario, correo o compañía'**
+  String get platformUsersSearchHint;
+
+  /// No description provided for @platformUsersSearchLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar usuarios'**
+  String get platformUsersSearchLabel;
+
+  /// No description provided for @platformUsersTabAdmins.
+  ///
+  /// In es, this message translates to:
+  /// **'Administradores'**
+  String get platformUsersTabAdmins;
+
+  /// No description provided for @platformUsersTabEmployees.
+  ///
+  /// In es, this message translates to:
+  /// **'Empleados'**
+  String get platformUsersTabEmployees;
+
+  /// No description provided for @platformUsersColumnName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get platformUsersColumnName;
+
+  /// No description provided for @platformUsersColumnUsername.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario'**
+  String get platformUsersColumnUsername;
+
+  /// No description provided for @platformUsersColumnCompany.
+  ///
+  /// In es, this message translates to:
+  /// **'Compañía'**
+  String get platformUsersColumnCompany;
+
+  /// No description provided for @platformUsersColumnStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'Estado'**
+  String get platformUsersColumnStatus;
+
+  /// No description provided for @platformUsersColumnLastAccess.
+  ///
+  /// In es, this message translates to:
+  /// **'Último acceso'**
+  String get platformUsersColumnLastAccess;
+
+  /// No description provided for @platformUsersColumnActions.
+  ///
+  /// In es, this message translates to:
+  /// **'Acciones'**
+  String get platformUsersColumnActions;
+
+  /// No description provided for @platformUsersLastAccessPending.
+  ///
+  /// In es, this message translates to:
+  /// **'Primer ingreso pendiente'**
+  String get platformUsersLastAccessPending;
+
+  /// No description provided for @platformUsersLastAccessNever.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin accesos'**
+  String get platformUsersLastAccessNever;
+
+  /// No description provided for @platformUsersActionEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar'**
+  String get platformUsersActionEdit;
+
+  /// No description provided for @platformUsersActionReset.
+  ///
+  /// In es, this message translates to:
+  /// **'Restablecer clave'**
+  String get platformUsersActionReset;
+
+  /// No description provided for @platformUsersActionRevoke.
+  ///
+  /// In es, this message translates to:
+  /// **'Revocar sesiones'**
+  String get platformUsersActionRevoke;
+
+  /// No description provided for @platformUsersActionDeactivate.
+  ///
+  /// In es, this message translates to:
+  /// **'Desactivar'**
+  String get platformUsersActionDeactivate;
+
+  /// No description provided for @platformUsersActionActivate.
+  ///
+  /// In es, this message translates to:
+  /// **'Activar'**
+  String get platformUsersActionActivate;
+
+  /// No description provided for @platformUsersMoreActions.
+  ///
+  /// In es, this message translates to:
+  /// **'Más acciones'**
+  String get platformUsersMoreActions;
+
+  /// No description provided for @platformUsersEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay usuarios con estos filtros.'**
+  String get platformUsersEmpty;
+
+  /// No description provided for @platformUsersLoadError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos cargar los usuarios. Revisá tu conexión e intentá de nuevo.'**
+  String get platformUsersLoadError;
+
+  /// No description provided for @platformUsersSheetCreateTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear usuario'**
+  String get platformUsersSheetCreateTitle;
+
+  /// No description provided for @platformUsersSheetEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar usuario'**
+  String get platformUsersSheetEditTitle;
+
+  /// No description provided for @platformUsersFieldName.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre completo'**
+  String get platformUsersFieldName;
+
+  /// No description provided for @platformUsersFieldNameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej. Rosa Quirós'**
+  String get platformUsersFieldNameHint;
+
+  /// No description provided for @platformUsersFieldEmail.
+  ///
+  /// In es, this message translates to:
+  /// **'Correo'**
+  String get platformUsersFieldEmail;
+
+  /// No description provided for @platformUsersFieldEmailHint.
+  ///
+  /// In es, this message translates to:
+  /// **'rosa@comercio.cr'**
+  String get platformUsersFieldEmailHint;
+
+  /// No description provided for @platformUsersFieldUsername.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario'**
+  String get platformUsersFieldUsername;
+
+  /// No description provided for @platformUsersFieldUsernameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'rosa'**
+  String get platformUsersFieldUsernameHint;
+
+  /// No description provided for @platformUsersFieldCompany.
+  ///
+  /// In es, this message translates to:
+  /// **'Compañía asignada'**
+  String get platformUsersFieldCompany;
+
+  /// No description provided for @platformUsersFieldCompanyHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegí una compañía'**
+  String get platformUsersFieldCompanyHint;
+
+  /// No description provided for @platformUsersFieldRole.
+  ///
+  /// In es, this message translates to:
+  /// **'Rol'**
+  String get platformUsersFieldRole;
+
+  /// No description provided for @platformUsersRoleAdminDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Gestiona empleados, configuración y categorías de su compañía.'**
+  String get platformUsersRoleAdminDesc;
+
+  /// No description provided for @platformUsersRoleEmployeeDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Verifica pagos y consulta clientes.'**
+  String get platformUsersRoleEmployeeDesc;
+
+  /// No description provided for @platformUsersEmployeeNote.
+  ///
+  /// In es, this message translates to:
+  /// **'El empleado queda asignado a todos los locales de la compañía. Su Administrador puede ajustarlos después.'**
+  String get platformUsersEmployeeNote;
+
+  /// No description provided for @platformUsersErrorRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Este dato es obligatorio.'**
+  String get platformUsersErrorRequired;
+
+  /// No description provided for @platformUsersErrorEmail.
+  ///
+  /// In es, this message translates to:
+  /// **'El correo no parece válido.'**
+  String get platformUsersErrorEmail;
+
+  /// No description provided for @platformUsersErrorUsername.
+  ///
+  /// In es, this message translates to:
+  /// **'Usá solo minúsculas, números y punto.'**
+  String get platformUsersErrorUsername;
+
+  /// No description provided for @platformUsersErrorUsernameTaken.
+  ///
+  /// In es, this message translates to:
+  /// **'Ese usuario ya existe. Probá con otro.'**
+  String get platformUsersErrorUsernameTaken;
+
+  /// No description provided for @platformUsersErrorUserLimit.
+  ///
+  /// In es, this message translates to:
+  /// **'La licencia de esta compañía permite {max} usuarios activos.'**
+  String platformUsersErrorUserLimit(int max);
+
+  /// No description provided for @platformUsersErrorGeneric.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos guardar el usuario. Intentá de nuevo.'**
+  String get platformUsersErrorGeneric;
+
+  /// No description provided for @platformUsersSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambios guardados.'**
+  String get platformUsersSaved;
+
+  /// No description provided for @platformUsersCreatedTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuario creado'**
+  String get platformUsersCreatedTitle;
+
+  /// No description provided for @platformUsersResetTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Restablecer la contraseña de {name}?'**
+  String platformUsersResetTitle(String name);
+
+  /// No description provided for @platformUsersResetBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Se generará una contraseña temporal para entregar manualmente. {firstName} deberá cambiarla al ingresar.'**
+  String platformUsersResetBody(String firstName);
+
+  /// No description provided for @platformUsersResetConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Restablecer'**
+  String get platformUsersResetConfirm;
+
+  /// No description provided for @platformUsersResetDoneTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Contraseña restablecida'**
+  String get platformUsersResetDoneTitle;
+
+  /// No description provided for @platformUsersDeactivateTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Desactivar a {name}?'**
+  String platformUsersDeactivateTitle(String name);
+
+  /// No description provided for @platformUsersDeactivateBody.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} ({company}) no podrá ingresar desde ahora. Su historial se conserva.'**
+  String platformUsersDeactivateBody(String name, String company);
+
+  /// No description provided for @platformUsersActivateTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Activar a {name}?'**
+  String platformUsersActivateTitle(String name);
+
+  /// No description provided for @platformUsersActivateBody.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} podrá volver a ingresar.'**
+  String platformUsersActivateBody(String name);
+
+  /// No description provided for @platformUsersDeactivated.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} fue desactivado.'**
+  String platformUsersDeactivated(String name);
+
+  /// No description provided for @platformUsersActivated.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} fue activado.'**
+  String platformUsersActivated(String name);
+
+  /// No description provided for @platformUsersRevokeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cerrar las sesiones de {name}?'**
+  String platformUsersRevokeTitle(String name);
+
+  /// No description provided for @platformUsersRevokeBody.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} cerrará sesión de inmediato en todos sus dispositivos y deberá volver a ingresar.'**
+  String platformUsersRevokeBody(String name);
+
+  /// No description provided for @platformUsersRevokeConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Revocar sesiones'**
+  String get platformUsersRevokeConfirm;
+
+  /// No description provided for @platformUsersRevoked.
+  ///
+  /// In es, this message translates to:
+  /// **'Se cerraron las sesiones de {name}.'**
+  String platformUsersRevoked(String name);
+
+  /// No description provided for @platformUsersActionError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos completar la acción. Intentá de nuevo.'**
+  String get platformUsersActionError;
+
+  /// No description provided for @sideMenuShortUsers.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuarios'**
+  String get sideMenuShortUsers;
 }
 
 class _AppLocalizationsDelegate

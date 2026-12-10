@@ -95,7 +95,11 @@ class SideMenuMockDataSource implements SideMenuDataSource {
     {
       'code': 'users',
       'items': [
-        {'code': 'platform_users', 'path': '/admin/users'},
+        {
+          'code': 'platform_users',
+          'path': '/admin/users',
+          'bottom_nav': true,
+        },
       ],
     },
     {
@@ -110,7 +114,6 @@ class SideMenuMockDataSource implements SideMenuDataSource {
         {
           'code': 'platform_activity',
           'path': '/admin/activity',
-          'bottom_nav': true,
         },
         {'code': 'platform_settings', 'path': '/admin/settings'},
       ],

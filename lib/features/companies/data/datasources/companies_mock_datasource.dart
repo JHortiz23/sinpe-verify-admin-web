@@ -1,6 +1,4 @@
-import 'dart:math';
-
-import 'package:sinpe_verify_admin_web/features/companies/data/datasources/companies_mock_seed.dart';
+import 'package:sinpe_verify_admin_web/core/mock/platform_mock_db.dart';
 import 'package:sinpe_verify_admin_web/features/companies/data/models/company_detail_model.dart';
 import 'package:sinpe_verify_admin_web/features/companies/data/models/company_list_model.dart';
 import 'package:sinpe_verify_admin_web/features/companies/data/models/created_company_model.dart';
@@ -63,7 +61,8 @@ abstract interface class CompaniesDataSource {
   Future<void> requestBankReconnect(String companyId);
 }
 
-/// Compañías de prueba ([companiesMockSeed]). Guarda los cambios en memoria
+/// Compañías de prueba, leídas de [PlatformMockDb] (compartida con otras
+/// features). Guarda los cambios en memoria
 /// mientras la app esté abierta y registra cada acción en la auditoría,
 /// como lo hará el servidor (SPEC R12).
 ///
@@ -76,41 +75,25 @@ class CompaniesMockDataSource implements CompaniesDataSource {
 
   static const Duration _delay = Duration(milliseconds: 450);
 
-  /// Quién hace las acciones en el mock (el Super Admin de prueba). El
-  /// servidor lo tomará de la sesión.
-  static const String _actorName = 'Marcela Vega';
-
-  /// Usuarios de prueba del login (no pertenecen a una compañía del mock).
-  static const Set<String> _loginUsernames = {
-    'superadmin',
-    'admin',
-    'empleado',
-  };
-
-  /// Estado en memoria, compartido por todas las instancias.
-  static List<Map<String, dynamic>>? _rows;
-  static int _nextId = 1000;
-
   /// Vuelve a los datos iniciales (para pruebas).
-  static void reset() => _rows = null;
+  static void reset() => PlatformMockDb.reset();
 
   DateTime get _now => (now ?? DateTime.now)().toUtc();
 
-  List<Map<String, dynamic>> get _companies =>
-      _rows ??= companiesMockSeed(_now);
+  List<Map<String, dynamic>> get _companies => PlatformMockDb.companies(_now);
 
   // ** Listado ** //
 
   @override
   Future<CompanyListModel> getCompanies({String? status, String? query}) async {
     await Future<void>.delayed(_delay);
-    final q = _fold(query ?? '');
+    final q = PlatformMockDb.fold(query ?? '');
     final items = _companies
         .where((c) {
           if (status != null && c['status'] != status) return false;
           if (q.isEmpty) return true;
-          return _fold(c['name'] as String).contains(q) ||
-              _fold(c['code'] as String).contains(q);
+          return PlatformMockDb.fold(c['name'] as String).contains(q) ||
+              PlatformMockDb.fold(c['code'] as String).contains(q);
         })
         .map(_summary)
         .toList();
@@ -181,24 +164,23 @@ class CompaniesMockDataSource implements CompaniesDataSource {
     final name = company['name'] as String;
     final username = admin['username'] as String;
 
-    if (_companies.any((c) => _fold(c['name'] as String) == _fold(name))) {
+    if (_companies.any(
+      (c) =>
+          PlatformMockDb.fold(c['name'] as String) == PlatformMockDb.fold(name),
+    )) {
       throw const CompaniesConflictException('name');
     }
     if (_companies.any((c) => c['legal_id'] == company['legal_id'])) {
       throw const CompaniesConflictException('legal_id');
     }
-    final takenUsernames = {
-      ..._loginUsernames,
-      for (final c in _companies) ..._users(c).map((u) => u['username']),
-    };
-    if (takenUsernames.contains(username)) {
+    if (PlatformMockDb.takenUsernames(_now).contains(username)) {
       throw const CompaniesConflictException('username');
     }
 
-    final id = 'co-${_nextId++}';
+    final id = 'co-${PlatformMockDb.nextNumber()}';
     final code = 'SV-0${170 + _companies.length}';
     final nowIso = _now.toIso8601String();
-    final password = _temporaryPassword();
+    final password = PlatformMockDb.temporaryPassword();
     final row = <String, dynamic>{
       'id': id,
       'code': code,
@@ -217,10 +199,12 @@ class CompaniesMockDataSource implements CompaniesDataSource {
       'last_activity_at': null,
       'users': [
         {
-          'id': 'u-${_nextId++}',
+          'id': 'u-${PlatformMockDb.nextNumber()}',
           'full_name': admin['full_name'],
           'username': username,
+          'email': admin['email'],
           'role': 'admin',
+          'location_ids': <String>[],
           'status': 'active',
           'must_change_password': true,
           'last_access_at': null,
@@ -229,7 +213,7 @@ class CompaniesMockDataSource implements CompaniesDataSource {
       // "Local principal", todavía sin correo bancario conectado.
       'locations': [
         {
-          'id': 'l-${_nextId++}',
+          'id': 'l-${PlatformMockDb.nextNumber()}',
           'name': 'Local principal',
           'sinpe_number': null,
           'bank_email': null,
@@ -327,7 +311,7 @@ class CompaniesMockDataSource implements CompaniesDataSource {
       u['full_name'] as String,
       c['name'] as String,
     ]);
-    return _temporaryPassword();
+    return PlatformMockDb.temporaryPassword();
   }
 
   @override
@@ -361,7 +345,7 @@ class CompaniesMockDataSource implements CompaniesDataSource {
   );
 
   static List<Map<String, dynamic>> _users(Map<String, dynamic> c) =>
-      (c['users'] as List).cast<Map<String, dynamic>>();
+      PlatformMockDb.usersOf(c);
 
   static Map<String, dynamic> _findUser(
     Map<String, dynamic> c,
@@ -371,16 +355,8 @@ class CompaniesMockDataSource implements CompaniesDataSource {
     orElse: () => throw CompaniesNotFoundException(userId),
   );
 
-  /// Registra una acción en la auditoría de la compañía.
-  void _log(Map<String, dynamic> c, String action, List<String> detail) {
-    (c['activity'] as List).add({
-      'id': 'a-${_nextId++}',
-      'action': action,
-      'actor_name': _actorName,
-      'detail': detail,
-      'created_at': _now.toIso8601String(),
-    });
-  }
+  void _log(Map<String, dynamic> c, String action, List<String> detail) =>
+      PlatformMockDb.log(c, action, detail, _now);
 
   /// El detalle de auditoría lo escribe el servidor ya en texto.
   static String _planLabel(String plan) => switch (plan) {
@@ -389,25 +365,4 @@ class CompaniesMockDataSource implements CompaniesDataSource {
     'enterprise' => 'Empresa',
     _ => plan,
   };
-
-  /// Contraseña temporal como la del prototipo (`Sv4821!k`). La genera el
-  /// servidor; se debe cambiar en el primer ingreso.
-  static String _temporaryPassword() {
-    final random = Random.secure();
-    const letters = 'abcdefghjkmnpqrstuvwxyz';
-    final digits = 1000 + random.nextInt(9000);
-    return 'Sv$digits!${letters[random.nextInt(letters.length)]}';
-  }
-
-  /// Minúsculas y sin tildes, para buscar "cafe" y encontrar "Café".
-  static String _fold(String text) {
-    const from = 'áéíóúüñ';
-    const to = 'aeiouun';
-    final buffer = StringBuffer();
-    for (final ch in text.trim().toLowerCase().split('')) {
-      final i = from.indexOf(ch);
-      buffer.write(i >= 0 ? to[i] : ch);
-    }
-    return buffer.toString();
-  }
 }

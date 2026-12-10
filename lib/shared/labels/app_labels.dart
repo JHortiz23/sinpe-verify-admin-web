@@ -92,6 +92,8 @@ abstract final class AppLabels {
         AuditAction.companyReactivated => l10n.auditActionCompanyReactivated,
         AuditAction.accessRevoked => l10n.auditActionAccessRevoked,
         AuditAction.userCreated => l10n.auditActionUserCreated,
+        AuditAction.userUpdated => l10n.auditActionUserUpdated,
+        AuditAction.sessionsRevoked => l10n.auditActionSessionsRevoked,
         AuditAction.userActivated => l10n.auditActionUserActivated,
         AuditAction.userDeactivated => l10n.auditActionUserDeactivated,
         AuditAction.passwordReset => l10n.auditActionPasswordReset,

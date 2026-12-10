@@ -1097,4 +1097,253 @@ class AppLocalizationsEs extends AppLocalizations {
   String companiesLicensePillLabeled(String status) {
     return 'Licencia $status';
   }
+
+  @override
+  String get auditActionUserUpdated => 'Usuario actualizado';
+
+  @override
+  String get auditActionSessionsRevoked => 'Sesiones revocadas';
+
+  @override
+  String get commonCredentialsUsername => 'Usuario';
+
+  @override
+  String get commonCredentialsPassword => 'Contraseña temporal';
+
+  @override
+  String commonCredentialsDeliverTo(String name) {
+    return 'Entregá estas credenciales a $name.';
+  }
+
+  @override
+  String get commonCredentialsNote =>
+      'En el primer ingreso se le pedirá cambiar la contraseña. Entregala por un medio seguro: no se vuelve a mostrar.';
+
+  @override
+  String get commonCredentialsCopy => 'Copiar credenciales';
+
+  @override
+  String get commonCredentialsCopied => 'Credenciales copiadas';
+
+  @override
+  String commonCredentialsText(String username, String password) {
+    return 'Usuario: $username · Contraseña temporal: $password';
+  }
+
+  @override
+  String get platformUsersTitle => 'Usuarios';
+
+  @override
+  String get platformUsersSubtitle =>
+      'Administradores y empleados de todas las compañías.';
+
+  @override
+  String get platformUsersCreate => 'Crear usuario';
+
+  @override
+  String get platformUsersSearchHint =>
+      'Buscar por nombre, usuario, correo o compañía';
+
+  @override
+  String get platformUsersSearchLabel => 'Buscar usuarios';
+
+  @override
+  String get platformUsersTabAdmins => 'Administradores';
+
+  @override
+  String get platformUsersTabEmployees => 'Empleados';
+
+  @override
+  String get platformUsersColumnName => 'Nombre';
+
+  @override
+  String get platformUsersColumnUsername => 'Usuario';
+
+  @override
+  String get platformUsersColumnCompany => 'Compañía';
+
+  @override
+  String get platformUsersColumnStatus => 'Estado';
+
+  @override
+  String get platformUsersColumnLastAccess => 'Último acceso';
+
+  @override
+  String get platformUsersColumnActions => 'Acciones';
+
+  @override
+  String get platformUsersLastAccessPending => 'Primer ingreso pendiente';
+
+  @override
+  String get platformUsersLastAccessNever => 'Sin accesos';
+
+  @override
+  String get platformUsersActionEdit => 'Editar';
+
+  @override
+  String get platformUsersActionReset => 'Restablecer clave';
+
+  @override
+  String get platformUsersActionRevoke => 'Revocar sesiones';
+
+  @override
+  String get platformUsersActionDeactivate => 'Desactivar';
+
+  @override
+  String get platformUsersActionActivate => 'Activar';
+
+  @override
+  String get platformUsersMoreActions => 'Más acciones';
+
+  @override
+  String get platformUsersEmpty => 'No hay usuarios con estos filtros.';
+
+  @override
+  String get platformUsersLoadError =>
+      'No pudimos cargar los usuarios. Revisá tu conexión e intentá de nuevo.';
+
+  @override
+  String get platformUsersSheetCreateTitle => 'Crear usuario';
+
+  @override
+  String get platformUsersSheetEditTitle => 'Editar usuario';
+
+  @override
+  String get platformUsersFieldName => 'Nombre completo';
+
+  @override
+  String get platformUsersFieldNameHint => 'Ej. Rosa Quirós';
+
+  @override
+  String get platformUsersFieldEmail => 'Correo';
+
+  @override
+  String get platformUsersFieldEmailHint => 'rosa@comercio.cr';
+
+  @override
+  String get platformUsersFieldUsername => 'Usuario';
+
+  @override
+  String get platformUsersFieldUsernameHint => 'rosa';
+
+  @override
+  String get platformUsersFieldCompany => 'Compañía asignada';
+
+  @override
+  String get platformUsersFieldCompanyHint => 'Elegí una compañía';
+
+  @override
+  String get platformUsersFieldRole => 'Rol';
+
+  @override
+  String get platformUsersRoleAdminDesc =>
+      'Gestiona empleados, configuración y categorías de su compañía.';
+
+  @override
+  String get platformUsersRoleEmployeeDesc =>
+      'Verifica pagos y consulta clientes.';
+
+  @override
+  String get platformUsersEmployeeNote =>
+      'El empleado queda asignado a todos los locales de la compañía. Su Administrador puede ajustarlos después.';
+
+  @override
+  String get platformUsersErrorRequired => 'Este dato es obligatorio.';
+
+  @override
+  String get platformUsersErrorEmail => 'El correo no parece válido.';
+
+  @override
+  String get platformUsersErrorUsername =>
+      'Usá solo minúsculas, números y punto.';
+
+  @override
+  String get platformUsersErrorUsernameTaken =>
+      'Ese usuario ya existe. Probá con otro.';
+
+  @override
+  String platformUsersErrorUserLimit(int max) {
+    return 'La licencia de esta compañía permite $max usuarios activos.';
+  }
+
+  @override
+  String get platformUsersErrorGeneric =>
+      'No pudimos guardar el usuario. Intentá de nuevo.';
+
+  @override
+  String get platformUsersSaved => 'Cambios guardados.';
+
+  @override
+  String get platformUsersCreatedTitle => 'Usuario creado';
+
+  @override
+  String platformUsersResetTitle(String name) {
+    return '¿Restablecer la contraseña de $name?';
+  }
+
+  @override
+  String platformUsersResetBody(String firstName) {
+    return 'Se generará una contraseña temporal para entregar manualmente. $firstName deberá cambiarla al ingresar.';
+  }
+
+  @override
+  String get platformUsersResetConfirm => 'Restablecer';
+
+  @override
+  String get platformUsersResetDoneTitle => 'Contraseña restablecida';
+
+  @override
+  String platformUsersDeactivateTitle(String name) {
+    return '¿Desactivar a $name?';
+  }
+
+  @override
+  String platformUsersDeactivateBody(String name, String company) {
+    return '$name ($company) no podrá ingresar desde ahora. Su historial se conserva.';
+  }
+
+  @override
+  String platformUsersActivateTitle(String name) {
+    return '¿Activar a $name?';
+  }
+
+  @override
+  String platformUsersActivateBody(String name) {
+    return '$name podrá volver a ingresar.';
+  }
+
+  @override
+  String platformUsersDeactivated(String name) {
+    return '$name fue desactivado.';
+  }
+
+  @override
+  String platformUsersActivated(String name) {
+    return '$name fue activado.';
+  }
+
+  @override
+  String platformUsersRevokeTitle(String name) {
+    return '¿Cerrar las sesiones de $name?';
+  }
+
+  @override
+  String platformUsersRevokeBody(String name) {
+    return '$name cerrará sesión de inmediato en todos sus dispositivos y deberá volver a ingresar.';
+  }
+
+  @override
+  String get platformUsersRevokeConfirm => 'Revocar sesiones';
+
+  @override
+  String platformUsersRevoked(String name) {
+    return 'Se cerraron las sesiones de $name.';
+  }
+
+  @override
+  String get platformUsersActionError =>
+      'No pudimos completar la acción. Intentá de nuevo.';
+
+  @override
+  String get sideMenuShortUsers => 'Usuarios';
 }

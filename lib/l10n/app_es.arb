@@ -696,5 +696,179 @@
         "type": "String"
       }
     }
-  }
+  },
+  "auditActionUserUpdated": "Usuario actualizado",
+  "auditActionSessionsRevoked": "Sesiones revocadas",
+  "commonCredentialsUsername": "Usuario",
+  "commonCredentialsPassword": "Contraseña temporal",
+  "commonCredentialsDeliverTo": "Entregá estas credenciales a {name}.",
+  "@commonCredentialsDeliverTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "commonCredentialsNote": "En el primer ingreso se le pedirá cambiar la contraseña. Entregala por un medio seguro: no se vuelve a mostrar.",
+  "commonCredentialsCopy": "Copiar credenciales",
+  "commonCredentialsCopied": "Credenciales copiadas",
+  "commonCredentialsText": "Usuario: {username} · Contraseña temporal: {password}",
+  "@commonCredentialsText": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      },
+      "password": {
+        "type": "String"
+      }
+    }
+  },
+  "platformUsersTitle": "Usuarios",
+  "platformUsersSubtitle": "Administradores y empleados de todas las compañías.",
+  "platformUsersCreate": "Crear usuario",
+  "platformUsersSearchHint": "Buscar por nombre, usuario, correo o compañía",
+  "platformUsersSearchLabel": "Buscar usuarios",
+  "platformUsersTabAdmins": "Administradores",
+  "platformUsersTabEmployees": "Empleados",
+  "platformUsersColumnName": "Nombre",
+  "platformUsersColumnUsername": "Usuario",
+  "platformUsersColumnCompany": "Compañía",
+  "platformUsersColumnStatus": "Estado",
+  "platformUsersColumnLastAccess": "Último acceso",
+  "platformUsersColumnActions": "Acciones",
+  "platformUsersLastAccessPending": "Primer ingreso pendiente",
+  "platformUsersLastAccessNever": "Sin accesos",
+  "platformUsersActionEdit": "Editar",
+  "platformUsersActionReset": "Restablecer clave",
+  "platformUsersActionRevoke": "Revocar sesiones",
+  "platformUsersActionDeactivate": "Desactivar",
+  "platformUsersActionActivate": "Activar",
+  "platformUsersMoreActions": "Más acciones",
+  "platformUsersEmpty": "No hay usuarios con estos filtros.",
+  "platformUsersLoadError": "No pudimos cargar los usuarios. Revisá tu conexión e intentá de nuevo.",
+  "platformUsersSheetCreateTitle": "Crear usuario",
+  "platformUsersSheetEditTitle": "Editar usuario",
+  "platformUsersFieldName": "Nombre completo",
+  "platformUsersFieldNameHint": "Ej. Rosa Quirós",
+  "platformUsersFieldEmail": "Correo",
+  "platformUsersFieldEmailHint": "rosa@comercio.cr",
+  "platformUsersFieldUsername": "Usuario",
+  "platformUsersFieldUsernameHint": "rosa",
+  "platformUsersFieldCompany": "Compañía asignada",
+  "platformUsersFieldCompanyHint": "Elegí una compañía",
+  "platformUsersFieldRole": "Rol",
+  "platformUsersRoleAdminDesc": "Gestiona empleados, configuración y categorías de su compañía.",
+  "platformUsersRoleEmployeeDesc": "Verifica pagos y consulta clientes.",
+  "platformUsersEmployeeNote": "El empleado queda asignado a todos los locales de la compañía. Su Administrador puede ajustarlos después.",
+  "platformUsersErrorRequired": "Este dato es obligatorio.",
+  "platformUsersErrorEmail": "El correo no parece válido.",
+  "platformUsersErrorUsername": "Usá solo minúsculas, números y punto.",
+  "platformUsersErrorUsernameTaken": "Ese usuario ya existe. Probá con otro.",
+  "platformUsersErrorUserLimit": "La licencia de esta compañía permite {max} usuarios activos.",
+  "@platformUsersErrorUserLimit": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "platformUsersErrorGeneric": "No pudimos guardar el usuario. Intentá de nuevo.",
+  "platformUsersSaved": "Cambios guardados.",
+  "platformUsersCreatedTitle": "Usuario creado",
+  "platformUsersResetTitle": "¿Restablecer la contraseña de {name}?",
+  "@platformUsersResetTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "platformUsersResetBody": "Se generará una contraseña temporal para entregar manualmente. {firstName} deberá cambiarla al ingresar.",
+  "@platformUsersResetBody": {
+    "placeholders": {
+      "firstName": {
+        "type": "String"
+      }
+    }
+  },
+  "platformUsersResetConfirm": "Restablecer",
+  "platformUsersResetDoneTitle": "Contraseña restablecida",
+  "platformUsersDeactivateTitle": "¿Desactivar a {name}?",
+  "@platformUsersDeactivateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "platformUsersDeactivateBody": "{name} ({company}) no podrá ingresar desde ahora. Su historial se conserva.",
+  "@platformUsersDeactivateBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "platformUsersActivateTitle": "¿Activar a {name}?",
+  "@platformUsersActivateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "platformUsersActivateBody": "{name} podrá volver a ingresar.",
+  "@platformUsersActivateBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "platformUsersDeactivated": "{name} fue desactivado.",
+  "@platformUsersDeactivated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "platformUsersActivated": "{name} fue activado.",
+  "@platformUsersActivated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "platformUsersRevokeTitle": "¿Cerrar las sesiones de {name}?",
+  "@platformUsersRevokeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "platformUsersRevokeBody": "{name} cerrará sesión de inmediato en todos sus dispositivos y deberá volver a ingresar.",
+  "@platformUsersRevokeBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "platformUsersRevokeConfirm": "Revocar sesiones",
+  "platformUsersRevoked": "Se cerraron las sesiones de {name}.",
+  "@platformUsersRevoked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "platformUsersActionError": "No pudimos completar la acción. Intentá de nuevo.",
+  "sideMenuShortUsers": "Usuarios"
 }

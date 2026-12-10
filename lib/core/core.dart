@@ -16,3 +16,5 @@ export 'value_objects/email_address.dart';
 export 'value_objects/legal_id.dart';
 export 'value_objects/phone_number.dart';
 export 'value_objects/username.dart';
+// Datos de prueba (se borra al conectar el backend)
+export 'mock/platform_mock_db.dart';

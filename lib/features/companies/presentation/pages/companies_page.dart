@@ -10,7 +10,7 @@ import 'package:sinpe_verify_admin_web/features/companies/presentation/widgets/c
 import 'package:sinpe_verify_admin_web/features/companies/presentation/widgets/companies_card_list.dart';
 import 'package:sinpe_verify_admin_web/features/companies/presentation/widgets/companies_filters.dart';
 import 'package:sinpe_verify_admin_web/features/companies/presentation/widgets/companies_header.dart';
-import 'package:sinpe_verify_admin_web/features/companies/presentation/widgets/companies_skeleton.dart';
+import 'package:sinpe_verify_admin_web/shared/widgets/loading/app_list_skeleton.dart';
 import 'package:sinpe_verify_admin_web/features/companies/presentation/widgets/companies_table.dart';
 import 'package:sinpe_verify_admin_web/features/companies/presentation/widgets/company_status_flows.dart';
 import 'package:sinpe_verify_admin_web/l10n/app_localizations.dart';
@@ -167,7 +167,7 @@ class _CompaniesPageState extends State<CompaniesPage> {
         onRetry: _load,
       );
     } else if (list == null) {
-      content = const CompaniesSkeleton();
+      content = const AppListSkeleton();
     } else if (list.items.isEmpty) {
       content = AppCard(child: AppEmptyState(message: l10n.companiesEmpty));
     } else {

@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:sinpe_verify_admin_web/shared/widgets/layout/app_card.dart';
 import 'package:sinpe_verify_admin_web/shared/widgets/loading/app_skeleton_box.dart';
 
-/// Esqueleto de carga del listado: renglones con nombre, estado y botones.
-class CompaniesSkeleton extends StatelessWidget {
-  const CompaniesSkeleton({super.key, this.rows = 5});
+/// Esqueleto de carga de un listado (tabla o lista): renglones con nombre,
+/// estado y botones.
+class AppListSkeleton extends StatelessWidget {
+  const AppListSkeleton({super.key, this.rows = 5});
 
   final int rows;
 

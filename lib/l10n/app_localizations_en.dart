@@ -1084,4 +1084,253 @@ class AppLocalizationsEn extends AppLocalizations {
   String companiesLicensePillLabeled(String status) {
     return 'License: $status';
   }
+
+  @override
+  String get auditActionUserUpdated => 'User updated';
+
+  @override
+  String get auditActionSessionsRevoked => 'Sessions revoked';
+
+  @override
+  String get commonCredentialsUsername => 'Username';
+
+  @override
+  String get commonCredentialsPassword => 'Temporary password';
+
+  @override
+  String commonCredentialsDeliverTo(String name) {
+    return 'Hand these credentials to $name.';
+  }
+
+  @override
+  String get commonCredentialsNote =>
+      'They\'ll be asked to change the password on first sign-in. Share it through a secure channel: it won\'t be shown again.';
+
+  @override
+  String get commonCredentialsCopy => 'Copy credentials';
+
+  @override
+  String get commonCredentialsCopied => 'Credentials copied';
+
+  @override
+  String commonCredentialsText(String username, String password) {
+    return 'Username: $username · Temporary password: $password';
+  }
+
+  @override
+  String get platformUsersTitle => 'Users';
+
+  @override
+  String get platformUsersSubtitle =>
+      'Administrators and employees of every company.';
+
+  @override
+  String get platformUsersCreate => 'Create user';
+
+  @override
+  String get platformUsersSearchHint =>
+      'Search by name, username, email or company';
+
+  @override
+  String get platformUsersSearchLabel => 'Search users';
+
+  @override
+  String get platformUsersTabAdmins => 'Administrators';
+
+  @override
+  String get platformUsersTabEmployees => 'Employees';
+
+  @override
+  String get platformUsersColumnName => 'Name';
+
+  @override
+  String get platformUsersColumnUsername => 'Username';
+
+  @override
+  String get platformUsersColumnCompany => 'Company';
+
+  @override
+  String get platformUsersColumnStatus => 'Status';
+
+  @override
+  String get platformUsersColumnLastAccess => 'Last access';
+
+  @override
+  String get platformUsersColumnActions => 'Actions';
+
+  @override
+  String get platformUsersLastAccessPending => 'First sign-in pending';
+
+  @override
+  String get platformUsersLastAccessNever => 'Never signed in';
+
+  @override
+  String get platformUsersActionEdit => 'Edit';
+
+  @override
+  String get platformUsersActionReset => 'Reset password';
+
+  @override
+  String get platformUsersActionRevoke => 'Revoke sessions';
+
+  @override
+  String get platformUsersActionDeactivate => 'Deactivate';
+
+  @override
+  String get platformUsersActionActivate => 'Activate';
+
+  @override
+  String get platformUsersMoreActions => 'More actions';
+
+  @override
+  String get platformUsersEmpty => 'No users match these filters.';
+
+  @override
+  String get platformUsersLoadError =>
+      'We couldn\'t load the users. Check your connection and try again.';
+
+  @override
+  String get platformUsersSheetCreateTitle => 'Create user';
+
+  @override
+  String get platformUsersSheetEditTitle => 'Edit user';
+
+  @override
+  String get platformUsersFieldName => 'Full name';
+
+  @override
+  String get platformUsersFieldNameHint => 'e.g. Rosa Quirós';
+
+  @override
+  String get platformUsersFieldEmail => 'Email';
+
+  @override
+  String get platformUsersFieldEmailHint => 'rosa@business.cr';
+
+  @override
+  String get platformUsersFieldUsername => 'Username';
+
+  @override
+  String get platformUsersFieldUsernameHint => 'rosa';
+
+  @override
+  String get platformUsersFieldCompany => 'Assigned company';
+
+  @override
+  String get platformUsersFieldCompanyHint => 'Choose a company';
+
+  @override
+  String get platformUsersFieldRole => 'Role';
+
+  @override
+  String get platformUsersRoleAdminDesc =>
+      'Manages employees, settings and categories of their company.';
+
+  @override
+  String get platformUsersRoleEmployeeDesc =>
+      'Verifies payments and looks up customers.';
+
+  @override
+  String get platformUsersEmployeeNote =>
+      'The employee is assigned to every location of the company. Their Administrator can adjust this later.';
+
+  @override
+  String get platformUsersErrorRequired => 'This field is required.';
+
+  @override
+  String get platformUsersErrorEmail => 'That email doesn\'t look valid.';
+
+  @override
+  String get platformUsersErrorUsername =>
+      'Use only lowercase letters, numbers and dots.';
+
+  @override
+  String get platformUsersErrorUsernameTaken =>
+      'That username already exists. Try another one.';
+
+  @override
+  String platformUsersErrorUserLimit(int max) {
+    return 'This company\'s license allows $max active users.';
+  }
+
+  @override
+  String get platformUsersErrorGeneric =>
+      'We couldn\'t save the user. Try again.';
+
+  @override
+  String get platformUsersSaved => 'Changes saved.';
+
+  @override
+  String get platformUsersCreatedTitle => 'User created';
+
+  @override
+  String platformUsersResetTitle(String name) {
+    return 'Reset $name\'s password?';
+  }
+
+  @override
+  String platformUsersResetBody(String firstName) {
+    return 'A temporary password will be generated for you to hand over. $firstName must change it on sign-in.';
+  }
+
+  @override
+  String get platformUsersResetConfirm => 'Reset';
+
+  @override
+  String get platformUsersResetDoneTitle => 'Password reset';
+
+  @override
+  String platformUsersDeactivateTitle(String name) {
+    return 'Deactivate $name?';
+  }
+
+  @override
+  String platformUsersDeactivateBody(String name, String company) {
+    return '$name ($company) won\'t be able to sign in from now on. Their history is kept.';
+  }
+
+  @override
+  String platformUsersActivateTitle(String name) {
+    return 'Activate $name?';
+  }
+
+  @override
+  String platformUsersActivateBody(String name) {
+    return '$name will be able to sign in again.';
+  }
+
+  @override
+  String platformUsersDeactivated(String name) {
+    return '$name was deactivated.';
+  }
+
+  @override
+  String platformUsersActivated(String name) {
+    return '$name was activated.';
+  }
+
+  @override
+  String platformUsersRevokeTitle(String name) {
+    return 'Sign $name out everywhere?';
+  }
+
+  @override
+  String platformUsersRevokeBody(String name) {
+    return '$name will be signed out immediately on every device and must sign in again.';
+  }
+
+  @override
+  String get platformUsersRevokeConfirm => 'Revoke sessions';
+
+  @override
+  String platformUsersRevoked(String name) {
+    return '$name was signed out everywhere.';
+  }
+
+  @override
+  String get platformUsersActionError =>
+      'We couldn\'t complete the action. Try again.';
+
+  @override
+  String get sideMenuShortUsers => 'Users';
 }

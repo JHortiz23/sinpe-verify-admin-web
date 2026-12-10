@@ -8,6 +8,9 @@ export 'companies/presentation/pages/companies_page.dart';
 export 'companies/presentation/pages/company_create_page.dart';
 export 'companies/presentation/pages/company_detail_page.dart';
 
+// Administradores y empleados (Super Admin)
+export 'platform_users/presentation/pages/platform_users_page.dart';
+
 // Login
 export 'login/presentation/pages/login_page.dart';
 

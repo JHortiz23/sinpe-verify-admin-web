@@ -47,6 +47,7 @@ abstract final class SideMenuLabels {
         'sinpe_verification' => l10n.sideMenuShortVerify,
         'customer_directory' => l10n.sideMenuShortCustomers,
         'company_list' => l10n.sideMenuShortCompanies,
+        'platform_users' => l10n.sideMenuShortUsers,
         _ => item(l10n, code),
       };
 

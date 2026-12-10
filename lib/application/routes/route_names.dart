@@ -51,6 +51,7 @@ class RoutePaths {
   static const companyIdParam = 'companyId';
   static const tabQuery = 'tab';
   static const statusQuery = 'status';
+  static const roleQuery = 'role';
   static const searchQuery = 'q';
 
   static const adminDashboard = '$adminRoot/dashboard';

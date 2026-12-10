@@ -113,6 +113,7 @@ Todo lo que en el futuro vendrá de la base se implementa ya con la arquitectura
 - El modelo (`fromJson` → `toEntity`) convierte a entidades de dominio; el repositorio aplica las reglas (filtros por rol/permisos, errores como `Failure`).
 - Las dependencias se arman en `Injector`. Al conectar el backend se crea `<Feature>RemoteDataSource` y se cambia solo en `Injector`.
 - La UI nunca tiene datos de prueba escritos en los widgets.
+- **Datos compartidos entre features** (panel administrativo): `core/mock/PlatformMockDb` es la "base en memoria" con compañías, usuarios, locales y auditoría (`platform_mock_seed.dart`). Los mocks de `companies` y `platform_users` leen y escriben ahí, así un cambio en una pantalla se ve en las demás, y cada acción queda en la auditoría como lo hará el servidor (R12). Se borra al conectar el backend.
 - Exportar la página / API pública de la feature en `lib/features/features.dart`.
 - No modificar `feature_template/`: es la plantilla de referencia.
 - Las features se nombran según los módulos del SPEC (ej. `auth`, `dashboard`, `verification`, `history`, `customers`, `reports`, `employees`, `locations`, `settings`, `notifications`, `companies`, `licenses`, `platform_activity`). Confirmar el nombre antes de crear una feature nueva.
@@ -161,6 +162,9 @@ Widgets compartidos existentes:
 | `AppTabBar` | `shared/widgets/navigation/app_tab_bar.dart` | Pestañas subrayadas con contador opcional; se desplazan en móvil |
 | `AppCredentialsPanel` | `shared/widgets/display/app_credentials_panel.dart` | Recuadro con credenciales para entregar (usuario, contraseña temporal) |
 | `AppCredentialsDialog` | `shared/widgets/feedback/app_credentials_dialog.dart` | Diálogo con credenciales temporales y "Copiar" (se muestran una vez) |
+| `AppSideSheet` | `shared/widgets/layout/app_side_sheet.dart` | Panel lateral derecho para crear/editar (pantalla completa en móvil) |
+| `AppSelectField` | `shared/widgets/inputs/app_select_field.dart` | Selector con etiqueta encima, integrado a `Form` |
+| `AppListSkeleton` | `shared/widgets/loading/app_list_skeleton.dart` | Esqueleto de carga de una tabla o lista |
 | `AppSearchField` | `shared/widgets/inputs/app_search_field.dart` | Buscador de 40 px con lupa y botón para limpiar |
 | `AppTopBar` | `shared/widgets/layout/app_top_bar.dart` | Barra superior blanca (64 px, borde inferior) |
 | `AppUserMenuButton` | `shared/widgets/navigation/app_user_menu_button.dart` | Avatar + nombre y rol con menú desplegable de perfil |
@@ -316,7 +320,7 @@ Rutas existentes (las del menú muestran `SideMenuModulePlaceholder` hasta que e
 | `adminCompanies` | `/admin/companies?status=active\|suspended&q=` | `CompaniesPage` | Super Admin |
 | `adminCompanyCreate` | `/admin/companies/new` | `CompanyCreatePage` | Super Admin |
 | `adminCompanyDetail` | `/admin/companies/:companyId?tab=summary\|users\|bank_connections\|license\|activity` | `CompanyDetailPage` | Super Admin |
-| `adminUsers` | `/admin/users` | placeholder | Super Admin |
+| `adminUsers` | `/admin/users?role=admin\|employee&q=` | `PlatformUsersPage` | Super Admin |
 | `adminLicenses` | `/admin/licenses` | placeholder | Super Admin |
 | `adminActivity` | `/admin/activity` | placeholder | Super Admin |
 | `adminSettings` | `/admin/settings` | placeholder | Super Admin |

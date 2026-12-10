@@ -5,6 +5,7 @@ import 'package:sinpe_verify_admin_web/core/session/app_session.dart';
 import 'package:sinpe_verify_admin_web/features/companies/domain/entities/company_entity.dart';
 import 'package:sinpe_verify_admin_web/features/companies/presentation/widgets/company_detail_tab.dart';
 import 'package:sinpe_verify_admin_web/features/features.dart';
+import 'package:sinpe_verify_admin_web/features/platform_users/presentation/widgets/platform_users_role_tab.dart';
 
 import 'route_names.dart';
 
@@ -158,7 +159,19 @@ class AppRouter {
             ),
           ),
         ),
-        _module(RouteNames.adminUsers, RoutePaths.adminUsers, 'platform_users'),
+        GoRoute(
+          name: RouteNames.adminUsers,
+          path: RoutePaths.adminUsers,
+          pageBuilder: (_, state) => NoTransitionPage(
+            key: state.pageKey,
+            child: PlatformUsersPage(
+              tab: PlatformUsersRoleTab.fromQuery(
+                state.uri.queryParameters[RoutePaths.roleQuery],
+              ),
+              query: state.uri.queryParameters[RoutePaths.searchQuery] ?? '',
+            ),
+          ),
+        ),
         _module(RouteNames.adminLicenses, RoutePaths.adminLicenses, 'licenses'),
         _module(
           RouteNames.adminActivity,

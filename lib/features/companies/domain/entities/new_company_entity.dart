@@ -79,18 +79,8 @@ class InitialAdminDraft {
 
   /// Usuario sugerido a partir del nombre: primer nombre en minúsculas, sin
   /// tildes ni caracteres inválidos ("Rosa Quirós" → "rosa").
-  static String suggestUsername(String fullName) {
-    const from = 'áéíóúüñ';
-    const to = 'aeiouun';
-    final first = fullName.trim().toLowerCase().split(RegExp(r'\s+')).first;
-    final buffer = StringBuffer();
-    for (final ch in first.split('')) {
-      final i = from.indexOf(ch);
-      final c = i >= 0 ? to[i] : ch;
-      if (RegExp(r'[a-z0-9.]').hasMatch(c)) buffer.write(c);
-    }
-    return buffer.toString();
-  }
+  static String suggestUsername(String fullName) =>
+      Username.suggestFrom(fullName);
 }
 
 /// Todo lo necesario para dar de alta una compañía (SPEC, flujo G).
