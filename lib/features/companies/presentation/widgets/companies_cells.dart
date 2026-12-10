@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:sinpe_verify_admin_web/application/theme/theme.dart';
-import 'package:sinpe_verify_admin_web/core/entities/license.dart';
 import 'package:sinpe_verify_admin_web/features/companies/domain/entities/company_entity.dart';
 import 'package:sinpe_verify_admin_web/l10n/app_localizations.dart';
 import 'package:sinpe_verify_admin_web/shared/labels/app_labels.dart';
 import 'package:sinpe_verify_admin_web/shared/widgets/display/app_bank_status.dart';
+import 'package:sinpe_verify_admin_web/shared/widgets/display/app_license_pill.dart';
 import 'package:sinpe_verify_admin_web/shared/widgets/display/app_status_pill.dart';
 
 /// Piezas de una compañía que se repiten en la tabla y en las tarjetas.
@@ -49,33 +49,11 @@ class CompanyLicensePill extends StatelessWidget {
   final bool withLabel;
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    if (company.isLicenseExpiringSoon(now)) {
-      return AppStatusPill(
-        label: l10n.companiesLicenseExpiresIn(
-          company.licenseDaysRemaining(now),
-        ),
-        tone: AppStatusTone.warning,
-      );
-    }
-    return AppStatusPill(
-      label: withLabel
-          ? l10n.companiesLicensePillLabeled(
-              AppLabels.licenseStatus(
-                l10n,
-                company.licenseStatus,
-              ).toLowerCase(),
-            )
-          : AppLabels.licenseStatus(l10n, company.licenseStatus),
-      tone: switch (company.licenseStatus) {
-        LicenseStatus.active => AppStatusTone.success,
-        LicenseStatus.suspended => AppStatusTone.neutral,
-        LicenseStatus.expired ||
-        LicenseStatus.cancelled => AppStatusTone.danger,
-      },
-    );
-  }
+  Widget build(BuildContext context) => AppLicensePill(
+    status: company.licenseStatus,
+    daysRemaining: company.licenseDaysRemaining(now),
+    withLabel: withLabel,
+  );
 }
 
 /// Conexión bancaria, con la cantidad de locales si hay más de uno.

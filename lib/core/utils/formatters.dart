@@ -12,6 +12,17 @@ abstract final class AppFormatters {
   static DateTime toCostaRica(DateTime date) =>
       date.toUtc().add(_costaRicaOffset);
 
+  /// Días calendario de Costa Rica desde [now] hasta [date] (negativo si
+  /// ya pasó). Ej. vence mañana a cualquier hora = 1.
+  static int daysUntil(DateTime date, DateTime now) {
+    DateTime day(DateTime d) {
+      final cr = toCostaRica(d);
+      return DateTime.utc(cr.year, cr.month, cr.day);
+    }
+
+    return day(date).difference(day(now)).inDays;
+  }
+
   /// Si dos fechas caen el mismo día en Costa Rica.
   static bool isSameCostaRicaDay(DateTime a, DateTime b) {
     final x = toCostaRica(a);

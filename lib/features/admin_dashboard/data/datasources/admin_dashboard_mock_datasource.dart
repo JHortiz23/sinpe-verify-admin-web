@@ -1,3 +1,4 @@
+import 'package:sinpe_verify_admin_web/core/mock/platform_mock_db.dart';
 import 'package:sinpe_verify_admin_web/features/admin_dashboard/data/models/admin_dashboard_model.dart';
 
 abstract interface class AdminDashboardDataSource {
@@ -90,58 +91,16 @@ class AdminDashboardMockDataSource implements AdminDashboardDataSource {
           'license_status': 'expired',
         },
       ],
+      // La misma auditoría que muestra la pantalla Actividad.
       'recent_activity': [
-        {
-          'id': 'aud-07',
-          'action': 'auth.login',
-          'actor_name': 'Marcela Vega',
-          'detail': ['Panel administrativo'],
-          'created_at': nowUtc
-              .subtract(const Duration(minutes: 4))
-              .toIso8601String(),
-        },
-        {
-          'id': 'aud-06',
-          'action': 'license.updated',
-          'actor_name': 'Marcela Vega',
-          'detail': ['Café Montaña', 'Empresa'],
-          'created_at': at(2, 16, 0),
-        },
-        {
-          'id': 'aud-05',
-          'action': 'user.created',
-          'actor_name': 'Marcela Vega',
-          'detail': ['Felipe Mora', 'Café Montaña'],
-          'created_at': at(4, 11, 30),
-        },
-        {
-          'id': 'aud-04',
-          'action': 'license.expired',
-          'actor_name': null,
-          'detail': ['Farmacia San Rafael'],
-          'created_at': at(7, 0, 0),
-        },
-        {
-          'id': 'aud-03',
-          'action': 'user.password_reset',
-          'actor_name': 'Marcela Vega',
-          'detail': ['Sara Villalobos', 'Farmacia San Rafael'],
-          'created_at': at(8, 10, 5),
-        },
-        {
-          'id': 'aud-02',
-          'action': 'company.created',
-          'actor_name': 'Marcela Vega',
-          'detail': ['Salón Bella Vista'],
-          'created_at': at(12, 9, 12),
-        },
-        {
-          'id': 'aud-01',
-          'action': 'company.suspended',
-          'actor_name': 'Marcela Vega',
-          'detail': ['Ferretería Los Pinos', 'falta de pago'],
-          'created_at': at(20, 15, 40),
-        },
+        for (final e in PlatformMockDb.auditLog(nowUtc).take(7))
+          {
+            'id': e['id'],
+            'action': e['action'],
+            'actor_name': e['actor_name'],
+            'detail': e['detail'],
+            'created_at': e['created_at'],
+          },
       ],
     };
   }

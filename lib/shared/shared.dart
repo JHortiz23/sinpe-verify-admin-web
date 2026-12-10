@@ -10,6 +10,7 @@ export 'widgets/display/app_avatar.dart';
 export 'widgets/display/app_bank_status.dart';
 export 'widgets/display/app_count_badge.dart';
 export 'widgets/display/app_credentials_panel.dart';
+export 'widgets/display/app_license_pill.dart';
 export 'widgets/display/app_stat_card.dart';
 export 'widgets/display/app_status_dot.dart';
 export 'widgets/display/app_status_pill.dart';

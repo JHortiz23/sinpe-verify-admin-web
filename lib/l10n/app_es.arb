@@ -232,14 +232,6 @@
   "companiesColumnActions": "Acciones",
   "companiesStatusActive": "Activa",
   "companiesStatusSuspended": "Suspendida",
-  "companiesLicenseExpiresIn": "{days, plural, =0{Vence hoy} =1{Vence en 1 día} other{Vence en {days} días}}",
-  "@companiesLicenseExpiresIn": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
   "companiesBankLocations": "{count} locales",
   "@companiesBankLocations": {
     "placeholders": {
@@ -689,14 +681,6 @@
   "companyDetailLicenseErrorEnd": "El vencimiento debe ser posterior al inicio.",
   "companyDetailActivityEmpty": "Sin actividad registrada para esta compañía.",
   "commonClose": "Cerrar",
-  "companiesLicensePillLabeled": "Licencia {status}",
-  "@companiesLicensePillLabeled": {
-    "placeholders": {
-      "status": {
-        "type": "String"
-      }
-    }
-  },
   "auditActionUserUpdated": "Usuario actualizado",
   "auditActionSessionsRevoked": "Sesiones revocadas",
   "commonCredentialsUsername": "Usuario",
@@ -870,5 +854,109 @@
     }
   },
   "platformUsersActionError": "No pudimos completar la acción. Intentá de nuevo.",
-  "sideMenuShortUsers": "Usuarios"
+  "sideMenuShortUsers": "Usuarios",
+  "commonLicenseExpiresIn": "{days, plural, =0{Vence hoy} =1{Vence en 1 día} other{Vence en {days} días}}",
+  "@commonLicenseExpiresIn": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "commonLicensePillLabeled": "Licencia {status}",
+  "@commonLicensePillLabeled": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "licensesTitle": "Licencias",
+  "licensesSubtitle": "Ordenadas por vencimiento. Las que vencen en 30 días o menos aparecen resaltadas.",
+  "licensesColumnCompany": "Compañía",
+  "licensesColumnPlan": "Tipo",
+  "licensesColumnStatus": "Estado",
+  "licensesColumnStart": "Inicio",
+  "licensesColumnEnd": "Vence",
+  "licensesColumnRemaining": "Restante",
+  "licensesColumnUsers": "Usuarios",
+  "licensesColumnLocations": "Locales",
+  "licensesColumnActions": "Acciones",
+  "licensesDaysLeft": "{days, plural, =0{Vence hoy} =1{1 día} other{{days} días}}",
+  "@licensesDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "licensesExpiredAgo": "{days, plural, =1{Venció hace 1 día} other{Venció hace {days} días}}",
+  "@licensesExpiredAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "licensesNoRemaining": "—",
+  "licensesLimits": "{users, plural, =1{1 usuario} other{{users} usuarios}} · {locations, plural, =1{1 local} other{{locations} locales}}",
+  "@licensesLimits": {
+    "placeholders": {
+      "users": {
+        "type": "int"
+      },
+      "locations": {
+        "type": "int"
+      }
+    }
+  },
+  "licensesPeriod": "{start} – {end}",
+  "@licensesPeriod": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "licensesActionRenew": "Renovar",
+  "licensesActionEdit": "Editar",
+  "licensesRenewTitle": "¿Renovar la licencia de {name}?",
+  "@licensesRenewTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "licensesRenewBody": "Se suma un año: la licencia {plan} quedará activa hasta el {date}.",
+  "@licensesRenewBody": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "licensesRenewConfirm": "Renovar 12 meses",
+  "licensesRenewed": "Licencia de {name} renovada hasta el {date}.",
+  "@licensesRenewed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "licensesActionError": "No pudimos renovar la licencia. Intentá de nuevo.",
+  "licensesEmpty": "Todavía no hay licencias.",
+  "licensesLoadError": "No pudimos cargar las licencias. Revisá tu conexión e intentá de nuevo.",
+  "licensesCardPeriod": "Vigencia",
+  "licensesCardLimits": "Límites"
 }

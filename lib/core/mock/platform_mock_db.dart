@@ -11,6 +11,7 @@ import 'package:sinpe_verify_admin_web/core/mock/platform_mock_seed.dart';
 /// carpeta y cada feature usa su datasource remoto.
 abstract final class PlatformMockDb {
   static List<Map<String, dynamic>>? _companies;
+  static List<Map<String, dynamic>>? _platformActivity;
   static int _nextNumber = 1000;
 
   /// Quién hace las acciones en el mock (el Super Admin de prueba). El
@@ -26,7 +27,10 @@ abstract final class PlatformMockDb {
       _companies ??= platformMockSeed(nowUtc);
 
   /// Vuelve a los datos iniciales (para pruebas).
-  static void reset() => _companies = null;
+  static void reset() {
+    _companies = null;
+    _platformActivity = null;
+  }
 
   /// Número correlativo para armar IDs nuevos (`co-1000`, `u-1001`…).
   static int nextNumber() => _nextNumber++;
@@ -40,6 +44,25 @@ abstract final class PlatformMockDb {
     for (final c in companies(nowUtc))
       ...usersOf(c).map((u) => u['username'] as String),
   };
+
+  /// Toda la auditoría de plataforma (`audit_logs`), la más reciente
+  /// primero: la que no es de una compañía y la de cada compañía, con
+  /// `company_id` y `company_name`.
+  static List<Map<String, dynamic>> auditLog(DateTime nowUtc) {
+    _platformActivity ??= platformActivitySeed(nowUtc);
+    final entries = [
+      for (final e in _platformActivity!)
+        {...e, 'company_id': null, 'company_name': null},
+      for (final c in companies(nowUtc))
+        for (final e in (c['activity'] as List).cast<Map<String, dynamic>>())
+          {...e, 'company_id': c['id'], 'company_name': c['name']},
+    ];
+    entries.sort(
+      (a, b) =>
+          (b['created_at'] as String).compareTo(a['created_at'] as String),
+    );
+    return entries;
+  }
 
   /// Registra una acción en la auditoría de la compañía (SPEC R12).
   static void log(

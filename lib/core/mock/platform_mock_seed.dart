@@ -366,3 +366,15 @@ List<Map<String, dynamic>> platformMockSeed(DateTime nowUtc) {
   }
   return companies;
 }
+
+/// Auditoría de plataforma que no pertenece a una compañía (scope
+/// `platform`, `company_id` nulo), como los ingresos del Super Admin.
+List<Map<String, dynamic>> platformActivitySeed(DateTime nowUtc) => [
+  {
+    'id': 'a-p01',
+    'action': 'auth.login',
+    'actor_name': 'Marcela Vega',
+    'detail': ['Panel administrativo'],
+    'created_at': nowUtc.subtract(const Duration(minutes: 4)).toIso8601String(),
+  },
+];

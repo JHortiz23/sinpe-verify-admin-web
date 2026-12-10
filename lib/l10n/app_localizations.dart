@@ -942,12 +942,6 @@ abstract class AppLocalizations {
   /// **'Suspendida'**
   String get companiesStatusSuspended;
 
-  /// No description provided for @companiesLicenseExpiresIn.
-  ///
-  /// In es, this message translates to:
-  /// **'{days, plural, =0{Vence hoy} =1{Vence en 1 día} other{Vence en {days} días}}'**
-  String companiesLicenseExpiresIn(int days);
-
   /// No description provided for @companiesBankLocations.
   ///
   /// In es, this message translates to:
@@ -1818,12 +1812,6 @@ abstract class AppLocalizations {
   /// **'Cerrar'**
   String get commonClose;
 
-  /// No description provided for @companiesLicensePillLabeled.
-  ///
-  /// In es, this message translates to:
-  /// **'Licencia {status}'**
-  String companiesLicensePillLabeled(String status);
-
   /// No description provided for @auditActionUserUpdated.
   ///
   /// In es, this message translates to:
@@ -2243,6 +2231,180 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Usuarios'**
   String get sideMenuShortUsers;
+
+  /// No description provided for @commonLicenseExpiresIn.
+  ///
+  /// In es, this message translates to:
+  /// **'{days, plural, =0{Vence hoy} =1{Vence en 1 día} other{Vence en {days} días}}'**
+  String commonLicenseExpiresIn(int days);
+
+  /// No description provided for @commonLicensePillLabeled.
+  ///
+  /// In es, this message translates to:
+  /// **'Licencia {status}'**
+  String commonLicensePillLabeled(String status);
+
+  /// No description provided for @licensesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Licencias'**
+  String get licensesTitle;
+
+  /// No description provided for @licensesSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ordenadas por vencimiento. Las que vencen en 30 días o menos aparecen resaltadas.'**
+  String get licensesSubtitle;
+
+  /// No description provided for @licensesColumnCompany.
+  ///
+  /// In es, this message translates to:
+  /// **'Compañía'**
+  String get licensesColumnCompany;
+
+  /// No description provided for @licensesColumnPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo'**
+  String get licensesColumnPlan;
+
+  /// No description provided for @licensesColumnStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'Estado'**
+  String get licensesColumnStatus;
+
+  /// No description provided for @licensesColumnStart.
+  ///
+  /// In es, this message translates to:
+  /// **'Inicio'**
+  String get licensesColumnStart;
+
+  /// No description provided for @licensesColumnEnd.
+  ///
+  /// In es, this message translates to:
+  /// **'Vence'**
+  String get licensesColumnEnd;
+
+  /// No description provided for @licensesColumnRemaining.
+  ///
+  /// In es, this message translates to:
+  /// **'Restante'**
+  String get licensesColumnRemaining;
+
+  /// No description provided for @licensesColumnUsers.
+  ///
+  /// In es, this message translates to:
+  /// **'Usuarios'**
+  String get licensesColumnUsers;
+
+  /// No description provided for @licensesColumnLocations.
+  ///
+  /// In es, this message translates to:
+  /// **'Locales'**
+  String get licensesColumnLocations;
+
+  /// No description provided for @licensesColumnActions.
+  ///
+  /// In es, this message translates to:
+  /// **'Acciones'**
+  String get licensesColumnActions;
+
+  /// No description provided for @licensesDaysLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'{days, plural, =0{Vence hoy} =1{1 día} other{{days} días}}'**
+  String licensesDaysLeft(int days);
+
+  /// No description provided for @licensesExpiredAgo.
+  ///
+  /// In es, this message translates to:
+  /// **'{days, plural, =1{Venció hace 1 día} other{Venció hace {days} días}}'**
+  String licensesExpiredAgo(int days);
+
+  /// No description provided for @licensesNoRemaining.
+  ///
+  /// In es, this message translates to:
+  /// **'—'**
+  String get licensesNoRemaining;
+
+  /// No description provided for @licensesLimits.
+  ///
+  /// In es, this message translates to:
+  /// **'{users, plural, =1{1 usuario} other{{users} usuarios}} · {locations, plural, =1{1 local} other{{locations} locales}}'**
+  String licensesLimits(int users, int locations);
+
+  /// No description provided for @licensesPeriod.
+  ///
+  /// In es, this message translates to:
+  /// **'{start} – {end}'**
+  String licensesPeriod(String start, String end);
+
+  /// No description provided for @licensesActionRenew.
+  ///
+  /// In es, this message translates to:
+  /// **'Renovar'**
+  String get licensesActionRenew;
+
+  /// No description provided for @licensesActionEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar'**
+  String get licensesActionEdit;
+
+  /// No description provided for @licensesRenewTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Renovar la licencia de {name}?'**
+  String licensesRenewTitle(String name);
+
+  /// No description provided for @licensesRenewBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Se suma un año: la licencia {plan} quedará activa hasta el {date}.'**
+  String licensesRenewBody(String plan, String date);
+
+  /// No description provided for @licensesRenewConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Renovar 12 meses'**
+  String get licensesRenewConfirm;
+
+  /// No description provided for @licensesRenewed.
+  ///
+  /// In es, this message translates to:
+  /// **'Licencia de {name} renovada hasta el {date}.'**
+  String licensesRenewed(String name, String date);
+
+  /// No description provided for @licensesActionError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos renovar la licencia. Intentá de nuevo.'**
+  String get licensesActionError;
+
+  /// No description provided for @licensesEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no hay licencias.'**
+  String get licensesEmpty;
+
+  /// No description provided for @licensesLoadError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos cargar las licencias. Revisá tu conexión e intentá de nuevo.'**
+  String get licensesLoadError;
+
+  /// No description provided for @licensesCardPeriod.
+  ///
+  /// In es, this message translates to:
+  /// **'Vigencia'**
+  String get licensesCardPeriod;
+
+  /// No description provided for @licensesCardLimits.
+  ///
+  /// In es, this message translates to:
+  /// **'Límites'**
+  String get licensesCardLimits;
 }
 
 class _AppLocalizationsDelegate

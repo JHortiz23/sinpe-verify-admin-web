@@ -14,6 +14,10 @@ import 'package:sinpe_verify_admin_web/features/companies/domain/use_cases/cance
 import 'package:sinpe_verify_admin_web/features/companies/domain/use_cases/reset_company_user_password_use_case.dart';
 import 'package:sinpe_verify_admin_web/features/companies/domain/use_cases/set_company_user_active_use_case.dart';
 import 'package:sinpe_verify_admin_web/features/companies/domain/use_cases/request_bank_reconnect_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/licenses/data/datasources/licenses_mock_datasource.dart';
+import 'package:sinpe_verify_admin_web/features/licenses/data/repositories/licenses_repository_impl.dart';
+import 'package:sinpe_verify_admin_web/features/licenses/domain/use_cases/get_licenses_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/licenses/domain/use_cases/renew_license_use_case.dart';
 import 'package:sinpe_verify_admin_web/features/login/data/datasources/login_mock_datasource.dart';
 import 'package:sinpe_verify_admin_web/features/login/data/repositories/login_repository_impl.dart';
 import 'package:sinpe_verify_admin_web/features/login/domain/use_cases/login_use_case.dart';
@@ -103,5 +107,15 @@ abstract final class Injector {
   static const RevokePlatformUserSessionsUseCase
   revokePlatformUserSessionsUseCase = RevokePlatformUserSessionsUseCase(
     _platformUsersRepository,
+  );
+
+  // ** Licencias ** //
+  static const LicensesRepositoryImpl _licensesRepository =
+      LicensesRepositoryImpl(LicensesMockDataSource());
+  static const GetLicensesUseCase getLicensesUseCase = GetLicensesUseCase(
+    _licensesRepository,
+  );
+  static const RenewLicenseUseCase renewLicenseUseCase = RenewLicenseUseCase(
+    _licensesRepository,
   );
 }

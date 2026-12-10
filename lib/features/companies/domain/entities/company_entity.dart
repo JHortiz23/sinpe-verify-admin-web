@@ -63,20 +63,12 @@ class CompanyEntity {
 
   /// Días que faltan para que venza la licencia, contando días calendario
   /// de Costa Rica (negativo si ya venció).
-  int licenseDaysRemaining(DateTime now) {
-    DateTime day(DateTime d) {
-      final cr = AppFormatters.toCostaRica(d);
-      return DateTime.utc(cr.year, cr.month, cr.day);
-    }
-
-    return day(licenseEndsAt).difference(day(now)).inDays;
-  }
+  int licenseDaysRemaining(DateTime now) =>
+      AppFormatters.daysUntil(licenseEndsAt, now);
 
   /// Licencia activa que vence en 30 días o menos: se resalta (SPEC: Licencias).
-  bool isLicenseExpiringSoon(DateTime now) {
-    final days = licenseDaysRemaining(now);
-    return licenseStatus == LicenseStatus.active && days >= 0 && days <= 30;
-  }
+  bool isLicenseExpiringSoon(DateTime now) =>
+      licenseStatus.expiresSoon(licenseDaysRemaining(now));
 
   CompanyEntity copyWith({CompanyStatus? status}) => CompanyEntity(
     id: id,

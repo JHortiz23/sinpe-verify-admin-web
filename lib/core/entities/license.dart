@@ -45,4 +45,9 @@ enum LicenseStatus {
   /// Vencida o cancelada: los usuarios de la compañía no pueden ingresar.
   bool get blocksAccess =>
       this == LicenseStatus.expired || this == LicenseStatus.cancelled;
+
+  /// Licencia activa que vence en 30 días o menos: se resalta
+  /// (SPEC: Licencias). [daysRemaining]: ver `AppFormatters.daysUntil`.
+  bool expiresSoon(int daysRemaining) =>
+      this == LicenseStatus.active && daysRemaining >= 0 && daysRemaining <= 30;
 }

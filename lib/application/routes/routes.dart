@@ -172,7 +172,12 @@ class AppRouter {
             ),
           ),
         ),
-        _module(RouteNames.adminLicenses, RoutePaths.adminLicenses, 'licenses'),
+        GoRoute(
+          name: RouteNames.adminLicenses,
+          path: RoutePaths.adminLicenses,
+          pageBuilder: (_, state) =>
+              NoTransitionPage(key: state.pageKey, child: const LicensesPage()),
+        ),
         _module(
           RouteNames.adminActivity,
           RoutePaths.adminActivity,

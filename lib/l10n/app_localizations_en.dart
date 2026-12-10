@@ -481,18 +481,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get companiesStatusSuspended => 'Suspended';
 
   @override
-  String companiesLicenseExpiresIn(int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: 'Expires in $days days',
-      one: 'Expires in 1 day',
-      zero: 'Expires today',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String companiesBankLocations(int count) {
     return '$count locations';
   }
@@ -1081,11 +1069,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonClose => 'Close';
 
   @override
-  String companiesLicensePillLabeled(String status) {
-    return 'License: $status';
-  }
-
-  @override
   String get auditActionUserUpdated => 'User updated';
 
   @override
@@ -1333,4 +1316,144 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sideMenuShortUsers => 'Users';
+
+  @override
+  String commonLicenseExpiresIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Expires in $days days',
+      one: 'Expires in 1 day',
+      zero: 'Expires today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String commonLicensePillLabeled(String status) {
+    return 'License: $status';
+  }
+
+  @override
+  String get licensesTitle => 'Licenses';
+
+  @override
+  String get licensesSubtitle =>
+      'Sorted by expiration. Those expiring in 30 days or less are highlighted.';
+
+  @override
+  String get licensesColumnCompany => 'Company';
+
+  @override
+  String get licensesColumnPlan => 'Type';
+
+  @override
+  String get licensesColumnStatus => 'Status';
+
+  @override
+  String get licensesColumnStart => 'Start';
+
+  @override
+  String get licensesColumnEnd => 'Expires';
+
+  @override
+  String get licensesColumnRemaining => 'Remaining';
+
+  @override
+  String get licensesColumnUsers => 'Users';
+
+  @override
+  String get licensesColumnLocations => 'Locations';
+
+  @override
+  String get licensesColumnActions => 'Actions';
+
+  @override
+  String licensesDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+      zero: 'Expires today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String licensesExpiredAgo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Expired $days days ago',
+      one: 'Expired 1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get licensesNoRemaining => '—';
+
+  @override
+  String licensesLimits(int users, int locations) {
+    String _temp0 = intl.Intl.pluralLogic(
+      users,
+      locale: localeName,
+      other: '$users users',
+      one: '1 user',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      locations,
+      locale: localeName,
+      other: '$locations locations',
+      one: '1 location',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String licensesPeriod(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String get licensesActionRenew => 'Renew';
+
+  @override
+  String get licensesActionEdit => 'Edit';
+
+  @override
+  String licensesRenewTitle(String name) {
+    return 'Renew $name\'s license?';
+  }
+
+  @override
+  String licensesRenewBody(String plan, String date) {
+    return 'One year is added: the $plan license will stay active until $date.';
+  }
+
+  @override
+  String get licensesRenewConfirm => 'Renew 12 months';
+
+  @override
+  String licensesRenewed(String name, String date) {
+    return '$name\'s license renewed until $date.';
+  }
+
+  @override
+  String get licensesActionError =>
+      'We couldn\'t renew the license. Try again.';
+
+  @override
+  String get licensesEmpty => 'No licenses yet.';
+
+  @override
+  String get licensesLoadError =>
+      'We couldn\'t load the licenses. Check your connection and try again.';
+
+  @override
+  String get licensesCardPeriod => 'Period';
+
+  @override
+  String get licensesCardLimits => 'Limits';
 }
