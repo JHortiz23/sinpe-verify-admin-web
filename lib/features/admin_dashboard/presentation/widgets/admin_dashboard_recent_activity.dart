@@ -4,7 +4,6 @@ import 'package:sinpe_verify_admin_web/application/routes/route_names.dart';
 import 'package:sinpe_verify_admin_web/application/theme/theme.dart';
 import 'package:sinpe_verify_admin_web/core/utils/responsive.dart';
 import 'package:sinpe_verify_admin_web/core/entities/platform_activity_entity.dart';
-import 'package:sinpe_verify_admin_web/features/admin_dashboard/presentation/widgets/admin_dashboard_labels.dart';
 import 'package:sinpe_verify_admin_web/l10n/app_localizations.dart';
 import 'package:sinpe_verify_admin_web/shared/labels/app_labels.dart';
 import 'package:sinpe_verify_admin_web/shared/widgets/buttons/app_link_button.dart';
@@ -79,7 +78,7 @@ class _ActivityRow extends StatelessWidget {
       color: AppTheme.text,
     );
     final actor = item.actorName ?? l10n.commonSystem;
-    final when = AdminDashboardLabels.when(l10n, item.createdAt, now, locale);
+    final when = AppLabels.dateTime(l10n, item.createdAt, now, locale);
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,

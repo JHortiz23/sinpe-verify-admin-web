@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sinpe_verify_admin_web/core/entities/app_user.dart';
 import 'package:sinpe_verify_admin_web/core/session/app_session.dart';
+import 'package:sinpe_verify_admin_web/core/value_objects/audit_action.dart';
 import 'package:sinpe_verify_admin_web/features/companies/domain/entities/company_entity.dart';
 import 'package:sinpe_verify_admin_web/features/companies/presentation/widgets/company_detail_tab.dart';
 import 'package:sinpe_verify_admin_web/features/features.dart';
@@ -178,10 +179,21 @@ class AppRouter {
           pageBuilder: (_, state) =>
               NoTransitionPage(key: state.pageKey, child: const LicensesPage()),
         ),
-        _module(
-          RouteNames.adminActivity,
-          RoutePaths.adminActivity,
-          'platform_activity',
+        GoRoute(
+          name: RouteNames.adminActivity,
+          path: RoutePaths.adminActivity,
+          pageBuilder: (_, state) {
+            final action = state.uri.queryParameters[RoutePaths.actionQuery];
+            return NoTransitionPage(
+              key: state.pageKey,
+              child: PlatformActivityPage(
+                // Un valor inválido en la URL = todas las acciones.
+                action: action != null && AuditAction.isValid(action)
+                    ? AuditAction(action)
+                    : null,
+              ),
+            );
+          },
         ),
         _module(
           RouteNames.adminSettings,

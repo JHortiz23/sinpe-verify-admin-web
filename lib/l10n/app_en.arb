@@ -98,7 +98,6 @@
   "adminDashboardActivityTitle": "Recent activity",
   "adminDashboardActivityViewAudit": "View audit log",
   "adminDashboardActivityEmpty": "No activity yet.",
-  "adminDashboardActivityToday": "Today {time}",
   "auditActionLogin": "Signed in",
   "auditActionCompanyCreated": "Company created",
   "auditActionCompanySuspended": "Company suspended",
@@ -386,5 +385,17 @@
   "licensesEmpty": "No licenses yet.",
   "licensesLoadError": "We couldn't load the licenses. Check your connection and try again.",
   "licensesCardPeriod": "Period",
-  "licensesCardLimits": "Limits"
+  "licensesCardLimits": "Limits",
+  "platformActivityTitle": "Activity",
+  "platformActivitySubtitle": "Audit log of the admin panel.",
+  "platformActivityFilterLabel": "Filter by action",
+  "platformActivityFilterAll": "All actions",
+  "platformActivityColumnAction": "Action",
+  "platformActivityColumnDetail": "Detail",
+  "platformActivityColumnActor": "Actor",
+  "platformActivityColumnDate": "Date and time",
+  "platformActivityEmpty": "No records.",
+  "platformActivityLoadMore": "Load more",
+  "platformActivityShowing": "Showing {shown} of {total}",
+  "platformActivityLoadError": "We couldn't load the activity. Check your connection and try again."
 }

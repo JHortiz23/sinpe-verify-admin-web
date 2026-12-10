@@ -672,12 +672,6 @@ abstract class AppLocalizations {
   /// **'Todavía no hay actividad registrada.'**
   String get adminDashboardActivityEmpty;
 
-  /// No description provided for @adminDashboardActivityToday.
-  ///
-  /// In es, this message translates to:
-  /// **'Hoy {time}'**
-  String adminDashboardActivityToday(String time);
-
   /// No description provided for @auditActionLogin.
   ///
   /// In es, this message translates to:
@@ -2405,6 +2399,78 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Límites'**
   String get licensesCardLimits;
+
+  /// No description provided for @platformActivityTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Actividad'**
+  String get platformActivityTitle;
+
+  /// No description provided for @platformActivitySubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Registro de auditoría del panel administrativo.'**
+  String get platformActivitySubtitle;
+
+  /// No description provided for @platformActivityFilterLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Filtrar por acción'**
+  String get platformActivityFilterLabel;
+
+  /// No description provided for @platformActivityFilterAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas las acciones'**
+  String get platformActivityFilterAll;
+
+  /// No description provided for @platformActivityColumnAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Acción'**
+  String get platformActivityColumnAction;
+
+  /// No description provided for @platformActivityColumnDetail.
+  ///
+  /// In es, this message translates to:
+  /// **'Detalle'**
+  String get platformActivityColumnDetail;
+
+  /// No description provided for @platformActivityColumnActor.
+  ///
+  /// In es, this message translates to:
+  /// **'Actor'**
+  String get platformActivityColumnActor;
+
+  /// No description provided for @platformActivityColumnDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha y hora'**
+  String get platformActivityColumnDate;
+
+  /// No description provided for @platformActivityEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin registros.'**
+  String get platformActivityEmpty;
+
+  /// No description provided for @platformActivityLoadMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargar más'**
+  String get platformActivityLoadMore;
+
+  /// No description provided for @platformActivityShowing.
+  ///
+  /// In es, this message translates to:
+  /// **'Mostrando {shown} de {total}'**
+  String platformActivityShowing(int shown, int total);
+
+  /// No description provided for @platformActivityLoadError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos cargar la actividad. Revisá tu conexión e intentá de nuevo.'**
+  String get platformActivityLoadError;
 }
 
 class _AppLocalizationsDelegate

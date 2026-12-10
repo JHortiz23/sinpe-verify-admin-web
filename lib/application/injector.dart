@@ -21,6 +21,9 @@ import 'package:sinpe_verify_admin_web/features/licenses/domain/use_cases/renew_
 import 'package:sinpe_verify_admin_web/features/login/data/datasources/login_mock_datasource.dart';
 import 'package:sinpe_verify_admin_web/features/login/data/repositories/login_repository_impl.dart';
 import 'package:sinpe_verify_admin_web/features/login/domain/use_cases/login_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/platform_activity/data/datasources/platform_activity_mock_datasource.dart';
+import 'package:sinpe_verify_admin_web/features/platform_activity/data/repositories/platform_activity_repository_impl.dart';
+import 'package:sinpe_verify_admin_web/features/platform_activity/domain/use_cases/get_platform_activity_use_case.dart';
 import 'package:sinpe_verify_admin_web/features/platform_users/data/datasources/platform_users_mock_datasource.dart';
 import 'package:sinpe_verify_admin_web/features/platform_users/data/repositories/platform_users_repository_impl.dart';
 import 'package:sinpe_verify_admin_web/features/platform_users/domain/use_cases/get_platform_users_use_case.dart';
@@ -118,4 +121,10 @@ abstract final class Injector {
   static const RenewLicenseUseCase renewLicenseUseCase = RenewLicenseUseCase(
     _licensesRepository,
   );
+
+  // ** Actividad (auditoría de plataforma) ** //
+  static const GetPlatformActivityUseCase getPlatformActivityUseCase =
+      GetPlatformActivityUseCase(
+        PlatformActivityRepositoryImpl(PlatformActivityMockDataSource()),
+      );
 }

@@ -37,10 +37,6 @@ class AdminDashboardMockDataSource implements AdminDashboardDataSource {
       crNow.day,
     ).add(_costaRicaOffset);
 
-    String at(int daysAgo, int hour, int minute) => crMidnightUtc
-        .subtract(Duration(days: daysAgo))
-        .add(Duration(hours: hour, minutes: minute))
-        .toIso8601String();
     String inDays(int days) =>
         crMidnightUtc.add(Duration(days: days)).toIso8601String();
 

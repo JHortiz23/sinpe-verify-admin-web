@@ -6,6 +6,7 @@ export 'widgets/brand/app_logo.dart';
 export 'widgets/buttons/app_link_button.dart';
 export 'widgets/buttons/app_secondary_button.dart';
 export 'labels/app_labels.dart';
+export 'widgets/display/app_audit_log_list.dart';
 export 'widgets/display/app_avatar.dart';
 export 'widgets/display/app_bank_status.dart';
 export 'widgets/display/app_count_badge.dart';

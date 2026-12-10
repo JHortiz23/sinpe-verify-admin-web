@@ -138,14 +138,6 @@
   "adminDashboardActivityTitle": "Actividad reciente",
   "adminDashboardActivityViewAudit": "Ver auditoría",
   "adminDashboardActivityEmpty": "Todavía no hay actividad registrada.",
-  "adminDashboardActivityToday": "Hoy {time}",
-  "@adminDashboardActivityToday": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "auditActionLogin": "Inició sesión",
   "auditActionCompanyCreated": "Compañía creada",
   "auditActionCompanySuspended": "Compañía suspendida",
@@ -958,5 +950,27 @@
   "licensesEmpty": "Todavía no hay licencias.",
   "licensesLoadError": "No pudimos cargar las licencias. Revisá tu conexión e intentá de nuevo.",
   "licensesCardPeriod": "Vigencia",
-  "licensesCardLimits": "Límites"
+  "licensesCardLimits": "Límites",
+  "platformActivityTitle": "Actividad",
+  "platformActivitySubtitle": "Registro de auditoría del panel administrativo.",
+  "platformActivityFilterLabel": "Filtrar por acción",
+  "platformActivityFilterAll": "Todas las acciones",
+  "platformActivityColumnAction": "Acción",
+  "platformActivityColumnDetail": "Detalle",
+  "platformActivityColumnActor": "Actor",
+  "platformActivityColumnDate": "Fecha y hora",
+  "platformActivityEmpty": "Sin registros.",
+  "platformActivityLoadMore": "Cargar más",
+  "platformActivityShowing": "Mostrando {shown} de {total}",
+  "@platformActivityShowing": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "platformActivityLoadError": "No pudimos cargar la actividad. Revisá tu conexión e intentá de nuevo."
 }

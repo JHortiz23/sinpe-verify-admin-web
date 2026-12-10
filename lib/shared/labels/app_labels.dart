@@ -70,6 +70,21 @@ abstract final class AppLabels {
     return shortDate(date, now, locale);
   }
 
+  /// Fecha y hora exactas (auditoría): "Hoy 10:46", "20 nov 16:00" o, si
+  /// no es del año en curso, "20 nov 2025 16:00".
+  static String dateTime(
+    AppLocalizations l10n,
+    DateTime date,
+    DateTime now,
+    String locale,
+  ) {
+    final time = AppFormatters.time(date, locale);
+    if (AppFormatters.isSameCostaRicaDay(date, now)) {
+      return l10n.commonRelativeToday(time);
+    }
+    return '${shortDate(date, now, locale)} $time';
+  }
+
   /// Igual que [relativeTime] pero para ir a mitad de frase:
   /// "Último acceso hace 3 min", "Conectada · ayer 18:20".
   static String relativeTimeInline(

@@ -113,7 +113,7 @@ Todo lo que en el futuro vendrá de la base se implementa ya con la arquitectura
 - El modelo (`fromJson` → `toEntity`) convierte a entidades de dominio; el repositorio aplica las reglas (filtros por rol/permisos, errores como `Failure`).
 - Las dependencias se arman en `Injector`. Al conectar el backend se crea `<Feature>RemoteDataSource` y se cambia solo en `Injector`.
 - La UI nunca tiene datos de prueba escritos en los widgets.
-- **Datos compartidos entre features** (panel administrativo): `core/mock/PlatformMockDb` es la "base en memoria" con compañías, usuarios, locales y auditoría (`platform_mock_seed.dart`). Los mocks de `companies`, `platform_users` y `licenses` leen y escriben ahí, así un cambio en una pantalla se ve en las demás, y cada acción queda en la auditoría como lo hará el servidor (R12). Se borra al conectar el backend.
+- **Datos compartidos entre features** (panel administrativo): `core/mock/PlatformMockDb` es la "base en memoria" con compañías, usuarios, locales y auditoría (`platform_mock_seed.dart`). Los mocks de `companies`, `platform_users`, `licenses`, `platform_activity` y la actividad reciente de `admin_dashboard` leen y escriben ahí, así un cambio en una pantalla se ve en las demás, y cada acción queda en la auditoría (`PlatformMockDb.auditLog`) como lo hará el servidor (R12). Se borra al conectar el backend.
 - Exportar la página / API pública de la feature en `lib/features/features.dart`.
 - No modificar `feature_template/`: es la plantilla de referencia.
 - Las features se nombran según los módulos del SPEC (ej. `auth`, `dashboard`, `verification`, `history`, `customers`, `reports`, `employees`, `locations`, `settings`, `notifications`, `companies`, `licenses`, `platform_activity`). Confirmar el nombre antes de crear una feature nueva.
@@ -166,6 +166,7 @@ Widgets compartidos existentes:
 | `AppSelectField` | `shared/widgets/inputs/app_select_field.dart` | Selector con etiqueta encima, integrado a `Form` |
 | `AppListSkeleton` | `shared/widgets/loading/app_list_skeleton.dart` | Esqueleto de carga de una tabla o lista |
 | `AppLicensePill` | `shared/widgets/display/app_license_pill.dart` | Estado de una licencia ("Vence en 12 días" en ámbar si toca; `withLabel`: "Licencia activa") |
+| `AppAuditLogList` | `shared/widgets/display/app_audit_log_list.dart` | Registros de auditoría (acción, detalle, quién y cuándo) en una tarjeta |
 | `AppSearchField` | `shared/widgets/inputs/app_search_field.dart` | Buscador de 40 px con lupa y botón para limpiar |
 | `AppTopBar` | `shared/widgets/layout/app_top_bar.dart` | Barra superior blanca (64 px, borde inferior) |
 | `AppUserMenuButton` | `shared/widgets/navigation/app_user_menu_button.dart` | Avatar + nombre y rol con menú desplegable de perfil |
@@ -274,7 +275,7 @@ Ninguna pantalla se entrega solo en su estado feliz: **carga, vacío, error y co
 
 - **Montos:** colones enteros (`int`, nunca `double`), formato `₡24.500` (punto de miles, sin decimales). Centralizar el formateo en un helper de `core/utils`; no formatear a mano en widgets.
 - **Fechas:** se guardan en UTC y se muestran en `America/Costa_Rica`.
-- Helper: `AppFormatters` (`core/utils/formatters.dart`): `count` (`15.077`), `shortDate` (`4 dic`), `mediumDate` (`12 mar 2026`), `time`, `shortDateTime` (`20 nov 16:00`), `daysUntil` (días calendario de Costa Rica), `isSameCostaRicaDay` y `pattern`. "Vence en 30 días o menos": `LicenseStatus.expiresSoon(días)`. Patrones de fecha que cambian por idioma van en los `.arb` (ej. `adminDashboardDatePattern`).
+- Helper: `AppFormatters` (`core/utils/formatters.dart`): `count` (`15.077`), `shortDate` (`4 dic`), `mediumDate` (`12 mar 2026`), `time`, `shortDateTime` (`20 nov 16:00`), `daysUntil` (días calendario de Costa Rica), `isSameCostaRicaDay` y `pattern`. En auditoría, fecha y hora exactas con `AppLabels.dateTime` ("Hoy 10:46", "20 nov 16:00"), no relativas. "Vence en 30 días o menos": `LicenseStatus.expiresSoon(días)`. Patrones de fecha que cambian por idioma van en los `.arb` (ej. `adminDashboardDatePattern`).
 
 ## 10. Assets
 
@@ -323,7 +324,7 @@ Rutas existentes (las del menú muestran `SideMenuModulePlaceholder` hasta que e
 | `adminCompanyDetail` | `/admin/companies/:companyId?tab=summary\|users\|bank_connections\|license\|activity` | `CompanyDetailPage` | Super Admin |
 | `adminUsers` | `/admin/users?role=admin\|employee&q=` | `PlatformUsersPage` | Super Admin |
 | `adminLicenses` | `/admin/licenses` | `LicensesPage` | Super Admin |
-| `adminActivity` | `/admin/activity` | placeholder | Super Admin |
+| `adminActivity` | `/admin/activity?action=` | `PlatformActivityPage` | Super Admin |
 | `adminSettings` | `/admin/settings` | placeholder | Super Admin |
 
 ## 13. Barrels / exports

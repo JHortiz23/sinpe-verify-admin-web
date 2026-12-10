@@ -25,14 +25,4 @@ abstract final class AdminDashboardLabels {
       AppLabels.bankStatus(l10n, item.issue).toLowerCase(),
     ),
   };
-
-  /// "Hoy 10:46" o "20 nov 16:00" (hora de Costa Rica).
-  static String when(
-    AppLocalizations l10n,
-    DateTime date,
-    DateTime now,
-    String locale,
-  ) => AppFormatters.isSameCostaRicaDay(date, now)
-      ? l10n.adminDashboardActivityToday(AppFormatters.time(date, locale))
-      : AppFormatters.shortDateTime(date, locale);
 }

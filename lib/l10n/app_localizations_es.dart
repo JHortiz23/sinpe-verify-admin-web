@@ -330,11 +330,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Todavía no hay actividad registrada.';
 
   @override
-  String adminDashboardActivityToday(String time) {
-    return 'Hoy $time';
-  }
-
-  @override
   String get auditActionLogin => 'Inició sesión';
 
   @override
@@ -1469,4 +1464,44 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get licensesCardLimits => 'Límites';
+
+  @override
+  String get platformActivityTitle => 'Actividad';
+
+  @override
+  String get platformActivitySubtitle =>
+      'Registro de auditoría del panel administrativo.';
+
+  @override
+  String get platformActivityFilterLabel => 'Filtrar por acción';
+
+  @override
+  String get platformActivityFilterAll => 'Todas las acciones';
+
+  @override
+  String get platformActivityColumnAction => 'Acción';
+
+  @override
+  String get platformActivityColumnDetail => 'Detalle';
+
+  @override
+  String get platformActivityColumnActor => 'Actor';
+
+  @override
+  String get platformActivityColumnDate => 'Fecha y hora';
+
+  @override
+  String get platformActivityEmpty => 'Sin registros.';
+
+  @override
+  String get platformActivityLoadMore => 'Cargar más';
+
+  @override
+  String platformActivityShowing(int shown, int total) {
+    return 'Mostrando $shown de $total';
+  }
+
+  @override
+  String get platformActivityLoadError =>
+      'No pudimos cargar la actividad. Revisá tu conexión e intentá de nuevo.';
 }
