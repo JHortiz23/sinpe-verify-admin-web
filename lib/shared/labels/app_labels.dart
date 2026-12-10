@@ -116,6 +116,7 @@ abstract final class AppLabels {
         AuditAction.licenseRenewed => l10n.auditActionLicenseRenewed,
         AuditAction.licenseCancelled => l10n.auditActionLicenseCancelled,
         AuditAction.licenseExpired => l10n.auditActionLicenseExpired,
+        AuditAction.settingsUpdated => l10n.auditActionSettingsUpdated,
         AuditAction.bankReconnectRequested =>
           l10n.auditActionBankReconnectRequested,
         _ => l10n.auditActionOther,

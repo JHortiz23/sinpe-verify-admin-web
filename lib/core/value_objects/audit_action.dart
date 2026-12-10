@@ -37,6 +37,7 @@ class AuditAction {
   static const sessionsRevoked = AuditAction._('user.sessions_revoked');
   static const userActivated = AuditAction._('user.activated');
   static const userDeactivated = AuditAction._('user.deactivated');
+  static const settingsUpdated = AuditAction._('platform.settings_updated');
   static const bankReconnectRequested = AuditAction._(
     'bank.reconnect_requested',
   );

@@ -972,5 +972,48 @@
       }
     }
   },
-  "platformActivityLoadError": "No pudimos cargar la actividad. Revisá tu conexión e intentá de nuevo."
+  "platformActivityLoadError": "No pudimos cargar la actividad. Revisá tu conexión e intentá de nuevo.",
+  "auditActionSettingsUpdated": "Configuración actualizada",
+  "commonDiscard": "Descartar",
+  "commonSave": "Guardar",
+  "platformSettingsTitle": "Configuración de la plataforma",
+  "platformSettingsSubtitle": "Aplica a todas las compañías.",
+  "platformSettingsSupportSection": "Soporte",
+  "platformSettingsSupportHint": "Aparecen en los mensajes de bloqueo del ingreso (licencia vencida, compañía suspendida, usuario desactivado).",
+  "platformSettingsSupportEmail": "Correo de soporte",
+  "platformSettingsSupportEmailHint": "soporte@sinpeverify.cr",
+  "platformSettingsSupportPhone": "Teléfono de soporte",
+  "platformSettingsSupportPhoneHint": "4000-1234",
+  "platformSettingsLicensesSection": "Licencias",
+  "platformSettingsWarningDays": "Avisar vencimientos con (días)",
+  "platformSettingsAutoBlock": "Bloquear el acceso al vencer la licencia",
+  "platformSettingsAutoBlockDesc": "Los usuarios ven el aviso de licencia vencida al ingresar.",
+  "platformSettingsNotifyAdmins": "Avisar a los administradores de comercio antes del vencimiento",
+  "platformSettingsNotifyAdminsDesc": "Se envía según los días configurados.",
+  "platformSettingsSecuritySection": "Seguridad",
+  "platformSettingsTwoFactor": "Exigir verificación en dos pasos al Super Admin",
+  "platformSettingsTwoFactorDesc": "Recomendado para cuentas del equipo SINPE VERIFY.",
+  "platformSettingsLastUpdate": "Última actualización: {who} · {when}",
+  "@platformSettingsLastUpdate": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "platformSettingsErrorRequired": "Este dato es obligatorio.",
+  "platformSettingsErrorEmail": "El correo no parece válido.",
+  "platformSettingsErrorPhone": "El teléfono debe tener 8 dígitos.",
+  "platformSettingsErrorDays": "Indicá un número entre 1 y 90.",
+  "platformSettingsSaved": "Configuración guardada.",
+  "platformSettingsSaveError": "No pudimos guardar la configuración. Intentá de nuevo.",
+  "platformSettingsLoadError": "No pudimos cargar la configuración. Revisá tu conexión e intentá de nuevo.",
+  "platformSettingsTwoFactorOffTitle": "¿Quitar la verificación en dos pasos?",
+  "platformSettingsTwoFactorOffBody": "Las cuentas del equipo SINPE VERIFY podrán ingresar solo con su contraseña. Si una se filtra, quien la tenga entra al panel de todas las compañías.",
+  "platformSettingsAutoBlockOffTitle": "¿Dejar de bloquear al vencer la licencia?",
+  "platformSettingsAutoBlockOffBody": "Las compañías con la licencia vencida van a seguir entrando y usando la plataforma hasta que las suspendás a mano.",
+  "platformSettingsConfirmSave": "Guardar de todas formas"
 }

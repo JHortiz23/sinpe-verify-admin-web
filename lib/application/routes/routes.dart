@@ -195,10 +195,13 @@ class AppRouter {
             );
           },
         ),
-        _module(
-          RouteNames.adminSettings,
-          RoutePaths.adminSettings,
-          'platform_settings',
+        GoRoute(
+          name: RouteNames.adminSettings,
+          path: RoutePaths.adminSettings,
+          pageBuilder: (_, state) => NoTransitionPage(
+            key: state.pageKey,
+            child: const PlatformSettingsPage(),
+          ),
         ),
       ],
     ),

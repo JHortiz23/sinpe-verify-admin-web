@@ -12,6 +12,8 @@ import 'package:sinpe_verify_admin_web/core/mock/platform_mock_seed.dart';
 abstract final class PlatformMockDb {
   static List<Map<String, dynamic>>? _companies;
   static List<Map<String, dynamic>>? _platformActivity;
+  static List<Map<String, dynamic>>? _settings;
+  static Map<String, dynamic>? _settingsUpdate;
   static int _nextNumber = 1000;
 
   /// Quién hace las acciones en el mock (el Super Admin de prueba). El
@@ -30,6 +32,8 @@ abstract final class PlatformMockDb {
   static void reset() {
     _companies = null;
     _platformActivity = null;
+    _settings = null;
+    _settingsUpdate = null;
   }
 
   /// Número correlativo para armar IDs nuevos (`co-1000`, `u-1001`…).
@@ -79,6 +83,31 @@ abstract final class PlatformMockDb {
       'created_at': nowUtc.toIso8601String(),
     });
   }
+
+  /// Registra una acción de plataforma que no es de una compañía (ej.
+  /// cambiar la configuración).
+  static void logPlatform(String action, List<String> detail, DateTime nowUtc) {
+    _platformActivity ??= platformActivitySeed(nowUtc);
+    _platformActivity!.add({
+      'id': 'a-${nextNumber()}',
+      'action': action,
+      'actor_name': actorName,
+      'detail': detail,
+      'created_at': nowUtc.toIso8601String(),
+    });
+  }
+
+  /// Filas de `platform_settings` (`key`, `value`).
+  static List<Map<String, dynamic>> settings() =>
+      _settings ??= platformSettingsSeed();
+
+  /// Quién y cuándo cambió la configuración por última vez (nulo si nunca).
+  static Map<String, dynamic>? get settingsUpdate => _settingsUpdate;
+
+  static void markSettingsUpdated(DateTime nowUtc) => _settingsUpdate = {
+    'updated_at': nowUtc.toIso8601String(),
+    'updated_by': actorName,
+  };
 
   /// Contraseña temporal como la del prototipo (`Sv4821!k`). La genera el
   /// servidor; se debe cambiar en el primer ingreso.

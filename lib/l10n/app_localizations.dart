@@ -2471,6 +2471,204 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No pudimos cargar la actividad. Revisá tu conexión e intentá de nuevo.'**
   String get platformActivityLoadError;
+
+  /// No description provided for @auditActionSettingsUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Configuración actualizada'**
+  String get auditActionSettingsUpdated;
+
+  /// No description provided for @commonDiscard.
+  ///
+  /// In es, this message translates to:
+  /// **'Descartar'**
+  String get commonDiscard;
+
+  /// No description provided for @commonSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar'**
+  String get commonSave;
+
+  /// No description provided for @platformSettingsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Configuración de la plataforma'**
+  String get platformSettingsTitle;
+
+  /// No description provided for @platformSettingsSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Aplica a todas las compañías.'**
+  String get platformSettingsSubtitle;
+
+  /// No description provided for @platformSettingsSupportSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Soporte'**
+  String get platformSettingsSupportSection;
+
+  /// No description provided for @platformSettingsSupportHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Aparecen en los mensajes de bloqueo del ingreso (licencia vencida, compañía suspendida, usuario desactivado).'**
+  String get platformSettingsSupportHint;
+
+  /// No description provided for @platformSettingsSupportEmail.
+  ///
+  /// In es, this message translates to:
+  /// **'Correo de soporte'**
+  String get platformSettingsSupportEmail;
+
+  /// No description provided for @platformSettingsSupportEmailHint.
+  ///
+  /// In es, this message translates to:
+  /// **'soporte@sinpeverify.cr'**
+  String get platformSettingsSupportEmailHint;
+
+  /// No description provided for @platformSettingsSupportPhone.
+  ///
+  /// In es, this message translates to:
+  /// **'Teléfono de soporte'**
+  String get platformSettingsSupportPhone;
+
+  /// No description provided for @platformSettingsSupportPhoneHint.
+  ///
+  /// In es, this message translates to:
+  /// **'4000-1234'**
+  String get platformSettingsSupportPhoneHint;
+
+  /// No description provided for @platformSettingsLicensesSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Licencias'**
+  String get platformSettingsLicensesSection;
+
+  /// No description provided for @platformSettingsWarningDays.
+  ///
+  /// In es, this message translates to:
+  /// **'Avisar vencimientos con (días)'**
+  String get platformSettingsWarningDays;
+
+  /// No description provided for @platformSettingsAutoBlock.
+  ///
+  /// In es, this message translates to:
+  /// **'Bloquear el acceso al vencer la licencia'**
+  String get platformSettingsAutoBlock;
+
+  /// No description provided for @platformSettingsAutoBlockDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Los usuarios ven el aviso de licencia vencida al ingresar.'**
+  String get platformSettingsAutoBlockDesc;
+
+  /// No description provided for @platformSettingsNotifyAdmins.
+  ///
+  /// In es, this message translates to:
+  /// **'Avisar a los administradores de comercio antes del vencimiento'**
+  String get platformSettingsNotifyAdmins;
+
+  /// No description provided for @platformSettingsNotifyAdminsDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Se envía según los días configurados.'**
+  String get platformSettingsNotifyAdminsDesc;
+
+  /// No description provided for @platformSettingsSecuritySection.
+  ///
+  /// In es, this message translates to:
+  /// **'Seguridad'**
+  String get platformSettingsSecuritySection;
+
+  /// No description provided for @platformSettingsTwoFactor.
+  ///
+  /// In es, this message translates to:
+  /// **'Exigir verificación en dos pasos al Super Admin'**
+  String get platformSettingsTwoFactor;
+
+  /// No description provided for @platformSettingsTwoFactorDesc.
+  ///
+  /// In es, this message translates to:
+  /// **'Recomendado para cuentas del equipo SINPE VERIFY.'**
+  String get platformSettingsTwoFactorDesc;
+
+  /// No description provided for @platformSettingsLastUpdate.
+  ///
+  /// In es, this message translates to:
+  /// **'Última actualización: {who} · {when}'**
+  String platformSettingsLastUpdate(String who, String when);
+
+  /// No description provided for @platformSettingsErrorRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Este dato es obligatorio.'**
+  String get platformSettingsErrorRequired;
+
+  /// No description provided for @platformSettingsErrorEmail.
+  ///
+  /// In es, this message translates to:
+  /// **'El correo no parece válido.'**
+  String get platformSettingsErrorEmail;
+
+  /// No description provided for @platformSettingsErrorPhone.
+  ///
+  /// In es, this message translates to:
+  /// **'El teléfono debe tener 8 dígitos.'**
+  String get platformSettingsErrorPhone;
+
+  /// No description provided for @platformSettingsErrorDays.
+  ///
+  /// In es, this message translates to:
+  /// **'Indicá un número entre 1 y 90.'**
+  String get platformSettingsErrorDays;
+
+  /// No description provided for @platformSettingsSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Configuración guardada.'**
+  String get platformSettingsSaved;
+
+  /// No description provided for @platformSettingsSaveError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos guardar la configuración. Intentá de nuevo.'**
+  String get platformSettingsSaveError;
+
+  /// No description provided for @platformSettingsLoadError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos cargar la configuración. Revisá tu conexión e intentá de nuevo.'**
+  String get platformSettingsLoadError;
+
+  /// No description provided for @platformSettingsTwoFactorOffTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Quitar la verificación en dos pasos?'**
+  String get platformSettingsTwoFactorOffTitle;
+
+  /// No description provided for @platformSettingsTwoFactorOffBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Las cuentas del equipo SINPE VERIFY podrán ingresar solo con su contraseña. Si una se filtra, quien la tenga entra al panel de todas las compañías.'**
+  String get platformSettingsTwoFactorOffBody;
+
+  /// No description provided for @platformSettingsAutoBlockOffTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Dejar de bloquear al vencer la licencia?'**
+  String get platformSettingsAutoBlockOffTitle;
+
+  /// No description provided for @platformSettingsAutoBlockOffBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Las compañías con la licencia vencida van a seguir entrando y usando la plataforma hasta que las suspendás a mano.'**
+  String get platformSettingsAutoBlockOffBody;
+
+  /// No description provided for @platformSettingsConfirmSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar de todas formas'**
+  String get platformSettingsConfirmSave;
 }
 
 class _AppLocalizationsDelegate

@@ -378,3 +378,15 @@ List<Map<String, dynamic>> platformActivitySeed(DateTime nowUtc) => [
     'created_at': nowUtc.subtract(const Duration(minutes: 4)).toIso8601String(),
   },
 ];
+
+/// `platform_settings`: una fila por clave (`key`, `value`), como la tabla
+/// del SPEC. La verificación en dos pasos del Super Admin empieza activa
+/// (SPEC, pregunta 9: obligatoria para Super Admin en el MVP).
+List<Map<String, dynamic>> platformSettingsSeed() => [
+  {'key': 'support_email', 'value': 'soporte@sinpeverify.cr'},
+  {'key': 'support_phone', 'value': '40001234'},
+  {'key': 'expiry_warning_days', 'value': 30},
+  {'key': 'auto_block_on_expiry', 'value': true},
+  {'key': 'notify_company_admins', 'value': true},
+  {'key': 'require_2fa_super_admin', 'value': true},
+];

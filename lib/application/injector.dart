@@ -24,6 +24,10 @@ import 'package:sinpe_verify_admin_web/features/login/domain/use_cases/login_use
 import 'package:sinpe_verify_admin_web/features/platform_activity/data/datasources/platform_activity_mock_datasource.dart';
 import 'package:sinpe_verify_admin_web/features/platform_activity/data/repositories/platform_activity_repository_impl.dart';
 import 'package:sinpe_verify_admin_web/features/platform_activity/domain/use_cases/get_platform_activity_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/platform_settings/data/datasources/platform_settings_mock_datasource.dart';
+import 'package:sinpe_verify_admin_web/features/platform_settings/data/repositories/platform_settings_repository_impl.dart';
+import 'package:sinpe_verify_admin_web/features/platform_settings/domain/use_cases/get_platform_settings_use_case.dart';
+import 'package:sinpe_verify_admin_web/features/platform_settings/domain/use_cases/save_platform_settings_use_case.dart';
 import 'package:sinpe_verify_admin_web/features/platform_users/data/datasources/platform_users_mock_datasource.dart';
 import 'package:sinpe_verify_admin_web/features/platform_users/data/repositories/platform_users_repository_impl.dart';
 import 'package:sinpe_verify_admin_web/features/platform_users/domain/use_cases/get_platform_users_use_case.dart';
@@ -127,4 +131,12 @@ abstract final class Injector {
       GetPlatformActivityUseCase(
         PlatformActivityRepositoryImpl(PlatformActivityMockDataSource()),
       );
+
+  // ** Configuración de la plataforma ** //
+  static const PlatformSettingsRepositoryImpl _platformSettingsRepository =
+      PlatformSettingsRepositoryImpl(PlatformSettingsMockDataSource());
+  static const GetPlatformSettingsUseCase getPlatformSettingsUseCase =
+      GetPlatformSettingsUseCase(_platformSettingsRepository);
+  static const SavePlatformSettingsUseCase savePlatformSettingsUseCase =
+      SavePlatformSettingsUseCase(_platformSettingsRepository);
 }

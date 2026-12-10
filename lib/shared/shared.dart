@@ -30,6 +30,7 @@ export 'widgets/inputs/app_option_card.dart';
 export 'widgets/inputs/app_password_field.dart';
 export 'widgets/inputs/app_search_field.dart';
 export 'widgets/inputs/app_select_field.dart';
+export 'widgets/inputs/app_switch_tile.dart';
 export 'widgets/inputs/app_text_field.dart';
 export 'widgets/layout/app_card.dart';
 export 'widgets/layout/app_responsive_grid.dart';

@@ -17,6 +17,9 @@ export 'licenses/presentation/pages/licenses_page.dart';
 // Actividad (Super Admin)
 export 'platform_activity/presentation/pages/platform_activity_page.dart';
 
+// Configuración de la plataforma (Super Admin)
+export 'platform_settings/presentation/pages/platform_settings_page.dart';
+
 // Login
 export 'login/presentation/pages/login_page.dart';
 

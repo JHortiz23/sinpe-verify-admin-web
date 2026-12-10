@@ -1504,4 +1504,118 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get platformActivityLoadError =>
       'No pudimos cargar la actividad. Revisá tu conexión e intentá de nuevo.';
+
+  @override
+  String get auditActionSettingsUpdated => 'Configuración actualizada';
+
+  @override
+  String get commonDiscard => 'Descartar';
+
+  @override
+  String get commonSave => 'Guardar';
+
+  @override
+  String get platformSettingsTitle => 'Configuración de la plataforma';
+
+  @override
+  String get platformSettingsSubtitle => 'Aplica a todas las compañías.';
+
+  @override
+  String get platformSettingsSupportSection => 'Soporte';
+
+  @override
+  String get platformSettingsSupportHint =>
+      'Aparecen en los mensajes de bloqueo del ingreso (licencia vencida, compañía suspendida, usuario desactivado).';
+
+  @override
+  String get platformSettingsSupportEmail => 'Correo de soporte';
+
+  @override
+  String get platformSettingsSupportEmailHint => 'soporte@sinpeverify.cr';
+
+  @override
+  String get platformSettingsSupportPhone => 'Teléfono de soporte';
+
+  @override
+  String get platformSettingsSupportPhoneHint => '4000-1234';
+
+  @override
+  String get platformSettingsLicensesSection => 'Licencias';
+
+  @override
+  String get platformSettingsWarningDays => 'Avisar vencimientos con (días)';
+
+  @override
+  String get platformSettingsAutoBlock =>
+      'Bloquear el acceso al vencer la licencia';
+
+  @override
+  String get platformSettingsAutoBlockDesc =>
+      'Los usuarios ven el aviso de licencia vencida al ingresar.';
+
+  @override
+  String get platformSettingsNotifyAdmins =>
+      'Avisar a los administradores de comercio antes del vencimiento';
+
+  @override
+  String get platformSettingsNotifyAdminsDesc =>
+      'Se envía según los días configurados.';
+
+  @override
+  String get platformSettingsSecuritySection => 'Seguridad';
+
+  @override
+  String get platformSettingsTwoFactor =>
+      'Exigir verificación en dos pasos al Super Admin';
+
+  @override
+  String get platformSettingsTwoFactorDesc =>
+      'Recomendado para cuentas del equipo SINPE VERIFY.';
+
+  @override
+  String platformSettingsLastUpdate(String who, String when) {
+    return 'Última actualización: $who · $when';
+  }
+
+  @override
+  String get platformSettingsErrorRequired => 'Este dato es obligatorio.';
+
+  @override
+  String get platformSettingsErrorEmail => 'El correo no parece válido.';
+
+  @override
+  String get platformSettingsErrorPhone => 'El teléfono debe tener 8 dígitos.';
+
+  @override
+  String get platformSettingsErrorDays => 'Indicá un número entre 1 y 90.';
+
+  @override
+  String get platformSettingsSaved => 'Configuración guardada.';
+
+  @override
+  String get platformSettingsSaveError =>
+      'No pudimos guardar la configuración. Intentá de nuevo.';
+
+  @override
+  String get platformSettingsLoadError =>
+      'No pudimos cargar la configuración. Revisá tu conexión e intentá de nuevo.';
+
+  @override
+  String get platformSettingsTwoFactorOffTitle =>
+      '¿Quitar la verificación en dos pasos?';
+
+  @override
+  String get platformSettingsTwoFactorOffBody =>
+      'Las cuentas del equipo SINPE VERIFY podrán ingresar solo con su contraseña. Si una se filtra, quien la tenga entra al panel de todas las compañías.';
+
+  @override
+  String get platformSettingsAutoBlockOffTitle =>
+      '¿Dejar de bloquear al vencer la licencia?';
+
+  @override
+  String get platformSettingsAutoBlockOffBody =>
+      'Las compañías con la licencia vencida van a seguir entrando y usando la plataforma hasta que las suspendás a mano.';
+
+  @override
+  String get platformSettingsConfirmSave => 'Guardar de todas formas';
 }

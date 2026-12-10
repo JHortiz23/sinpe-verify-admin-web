@@ -1490,4 +1490,119 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get platformActivityLoadError =>
       'We couldn\'t load the activity. Check your connection and try again.';
+
+  @override
+  String get auditActionSettingsUpdated => 'Settings updated';
+
+  @override
+  String get commonDiscard => 'Discard';
+
+  @override
+  String get commonSave => 'Save';
+
+  @override
+  String get platformSettingsTitle => 'Platform settings';
+
+  @override
+  String get platformSettingsSubtitle => 'Applies to every company.';
+
+  @override
+  String get platformSettingsSupportSection => 'Support';
+
+  @override
+  String get platformSettingsSupportHint =>
+      'They appear in the sign-in block messages (expired license, suspended company, deactivated user).';
+
+  @override
+  String get platformSettingsSupportEmail => 'Support email';
+
+  @override
+  String get platformSettingsSupportEmailHint => 'support@sinpeverify.cr';
+
+  @override
+  String get platformSettingsSupportPhone => 'Support phone';
+
+  @override
+  String get platformSettingsSupportPhoneHint => '4000-1234';
+
+  @override
+  String get platformSettingsLicensesSection => 'Licenses';
+
+  @override
+  String get platformSettingsWarningDays =>
+      'Warn about expirations (days before)';
+
+  @override
+  String get platformSettingsAutoBlock =>
+      'Block access when the license expires';
+
+  @override
+  String get platformSettingsAutoBlockDesc =>
+      'Users see the expired license notice when signing in.';
+
+  @override
+  String get platformSettingsNotifyAdmins =>
+      'Notify merchant administrators before expiration';
+
+  @override
+  String get platformSettingsNotifyAdminsDesc =>
+      'Sent according to the configured days.';
+
+  @override
+  String get platformSettingsSecuritySection => 'Security';
+
+  @override
+  String get platformSettingsTwoFactor =>
+      'Require two-step verification for Super Admins';
+
+  @override
+  String get platformSettingsTwoFactorDesc =>
+      'Recommended for SINPE VERIFY team accounts.';
+
+  @override
+  String platformSettingsLastUpdate(String who, String when) {
+    return 'Last updated: $who · $when';
+  }
+
+  @override
+  String get platformSettingsErrorRequired => 'This field is required.';
+
+  @override
+  String get platformSettingsErrorEmail => 'That email doesn\'t look valid.';
+
+  @override
+  String get platformSettingsErrorPhone => 'The phone must have 8 digits.';
+
+  @override
+  String get platformSettingsErrorDays => 'Enter a number between 1 and 90.';
+
+  @override
+  String get platformSettingsSaved => 'Settings saved.';
+
+  @override
+  String get platformSettingsSaveError =>
+      'We couldn\'t save the settings. Try again.';
+
+  @override
+  String get platformSettingsLoadError =>
+      'We couldn\'t load the settings. Check your connection and try again.';
+
+  @override
+  String get platformSettingsTwoFactorOffTitle =>
+      'Turn off two-step verification?';
+
+  @override
+  String get platformSettingsTwoFactorOffBody =>
+      'SINPE VERIFY team accounts will be able to sign in with just their password. If one leaks, whoever has it gets into the panel for every company.';
+
+  @override
+  String get platformSettingsAutoBlockOffTitle =>
+      'Stop blocking access on expiration?';
+
+  @override
+  String get platformSettingsAutoBlockOffBody =>
+      'Companies with an expired license will keep signing in and using the platform until you suspend them manually.';
+
+  @override
+  String get platformSettingsConfirmSave => 'Save anyway';
 }
